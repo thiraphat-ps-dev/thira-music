@@ -42,6 +42,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 32 | Red Corridor       | tango              | 116 | heist, ballroom, duel of wits |
 | 33 | Carnival Gate      | samba              | 104 | parade, festival map, bonus round |
 | 34 | Cradle Moon        | lullaby, 3/4       | 64  | sleep scene, nursery, cozy ending |
+| 35 | Skankin' Pier      | ska                | 152 | arcade pier, minigame, cheerful chase |
+| 36 | Andalusian Fire    | flamenco, Phrygian | 120 | Spanish town, sword duel     |
+| 37 | Fault Line         | dubstep            | 140 | boss phase two, mech fight   |
+| 38 | Salt and Rope      | sea shanty, 6/8    | 112 | pirate ship, harbour tavern  |
+| 39 | Jade River         | guzheng, pentatonic | 80 | mountain temple, tea house   |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

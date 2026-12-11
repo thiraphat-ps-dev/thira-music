@@ -99,8 +99,8 @@ let selected = null;
 const GROUPS = {
   Game: ['chiptune', 'battle', 'action', 'dungeon', 'march', 'metal', 'epic', 'horror'],
   Chill: ['lofi', 'calm', 'ambient', 'bossa nova', 'jazz', 'waltz', 'acoustic', 'reggae', 'lullaby', 'city pop'],
-  Dance: ['synthwave', 'funk', 'drum & bass', 'house', 'EDM', 'eurobeat', 'trap'],
-  World: ['folk', 'celtic', 'western', 'desert', 'phin', 'mor lam', 'luk thung', 'tango', 'samba'],
+  Dance: ['synthwave', 'funk', 'drum & bass', 'house', 'EDM', 'eurobeat', 'trap', 'ska', 'dubstep'],
+  World: ['folk', 'celtic', 'western', 'desert', 'phin', 'mor lam', 'luk thung', 'tango', 'samba', 'flamenco', 'sea shanty', 'guzheng'],
   Jingles: ['jingle'],
 };
 const groupOf = t => Object.keys(GROUPS).find(k => GROUPS[k].includes(t.mood[0])) || 'Other';

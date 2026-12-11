@@ -36,6 +36,11 @@ import harborLights from './harbor-lights.js';
 import redCorridor from './red-corridor.js';
 import carnivalGate from './carnival-gate.js';
 import cradleMoon from './cradle-moon.js';
+import skankinPier from './skankin-pier.js';
+import andalusianFire from './andalusian-fire.js';
+import faultLine from './fault-line.js';
+import saltAndRope from './salt-and-rope.js';
+import jadeRiver from './jade-river.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -45,4 +50,5 @@ export default [
   sandKings, dropZone, porchLight, phinMoonlight, molamNightFair, jingleVictory,
   jingleDefeat, jingleLevelUp, jingleTreasure,
   lukThungBusStop, harborLights, redCorridor, carnivalGate, cradleMoon,
+  skankinPier, andalusianFire, faultLine, saltAndRope, jadeRiver,
 ];
