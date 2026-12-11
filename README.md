@@ -72,6 +72,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 62 | Canopy Drums       | jungle, adventure  | 110 | jungle level, lost temple    |
 | 63 | Cathedral of Ash   | final boss, gothic | 138 | final boss, last stand       |
 | 64 | Sugar Rush         | candy pop          | 132 | candy level, match-3 game    |
+| 65 | Lanna Mist         | Lanna (northern Thai) | 84 | northern mountains, hill village |
+| 66 | Nora Tide          | nora (southern Thai) | 138 | southern coast, festival dance |
+| 67 | Dust Road Song     | Thai songs-for-life folk rock | 100 | road trip, farmland |
+| 68 | Cassette Summer    | 90s string pop     | 104 | school days flashback, summer town |
+| 69 | Likay Stage        | likay (Thai folk opera) | 126 | village stage show, comedy scene |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

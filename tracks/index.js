@@ -66,6 +66,11 @@ import coralBubbles from './coral-bubbles.js';
 import canopyDrums from './canopy-drums.js';
 import cathedralOfAsh from './cathedral-of-ash.js';
 import sugarRush from './sugar-rush.js';
+import lannaMist from './lanna-mist.js';
+import noraTide from './nora-tide.js';
+import dustRoadSong from './dust-road-song.js';
+import cassette90s from './cassette-90s.js';
+import likayStage from './likay-stage.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -81,4 +86,5 @@ export default [
   kantrumSurin, mirrorBall, steelFurnace, quietLetters, cornerShop,
   barrelHop, starterPistol, windowRain, luteAndLantern, ramwongEvening,
   snowGlobe, coralBubbles, canopyDrums, cathedralOfAsh, sugarRush,
+  lannaMist, noraTide, dustRoadSong, cassette90s, likayStage,
 ];
