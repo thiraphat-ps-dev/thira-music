@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: andalusian-fire, brass-knuckle, carnival-gate, cellar-door, concrete-kings, cradle-moon, dead-lot, desk-lamp, drop-zone, dusty-boots, fault-line, gold-rush, golden-pavilion, harbor-lights, high-noon, hillside-jig, hollow-stairs, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, lagos-sunrise, last-banner, last-wave, luk-thung-bus-stop, molam-night-fair, music-box-waltz, neon-drive, neon-overdrive, overclock, paper-lanterns, phin-moonlight, pixel-parade, porch-light, red-corridor, rice-field-morning, rooftop-jazz, salt-and-rope, sand-kings, skankin-pier, sunday-choir, sunday-market, temple-bronze, tide-pool, toy-march */
+   Tracks: andalusian-fire, brass-knuckle, carnival-gate, cellar-door, concrete-kings, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dusty-boots, fault-line, gear-logic, gold-rush, golden-pavilion, harbor-lights, high-noon, hillside-jig, hollow-stairs, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, lagos-sunrise, last-banner, last-wave, luk-thung-bus-stop, molam-night-fair, music-box-waltz, neon-drive, neon-overdrive, orbit-hall, overclock, paper-lanterns, phin-moonlight, pixel-parade, plaza-cumbia, porch-light, red-corridor, rice-field-morning, rooftop-jazz, salt-and-rope, sand-kings, shadow-vent, skankin-pier, sunday-choir, sunday-market, temple-bronze, tide-pool, toy-march */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -997,6 +997,56 @@ return {
 
 })();
 
+tracks["dhol-rush"] = (() => {
+// Dhol Rush — bhangra in D: the dhol's chaal rhythm (dagga on the low head, tilli on the high), a tumbi riff, hey-shout synth stabs.
+
+const TUMBI = [
+  [[0, 'D5', 1], [2, 'D5', 1], [3, 'F5', 1], [4, 'G5', 2], [6, 'F5', 1], [7, 'D5', 1], [8, 'C5', 2], [10, 'D5', 2], [12, 'D5', 1], [14, 'A4', 2]],
+  [[0, 'D5', 1], [2, 'D5', 1], [3, 'F5', 1], [4, 'A5', 2], [6, 'G5', 1], [7, 'F5', 1], [8, 'G5', 2], [10, 'F5', 2], [12, 'D5', 4]],
+];
+const LEAD = [
+  [[0, 'A5', 4], [4, 'G5', 2], [6, 'F5', 2], [8, 'G5', 4], [12, 'A5', 4]],
+  [[0, 'C6', 4], [4, 'A5', 2], [6, 'G5', 2], [8, 'F5', 2], [10, 'G5', 2], [12, 'D5', 4]],
+];
+const BASS = { line: '0..0..0.0..0..c.', len: 1.2 };
+// chaal: dagga (low) on the long beats, tilli (high) filling
+const DHOL = { tom: ['l..h.hl.l..h.hl.', 'l..h.hl.l.hh.hhh'], kick: 'X.....X.X.....X.', hat: 'x.x.x.x.x.x.x.x.' };
+const STABS = { comp: [[0, 1, 1], [6, 1, 0.9]] };
+const PROG = ['Dm', 'Dm', 'C', 'Dm'];
+
+return {
+  id: 'dhol-rush',
+  title: 'Dhol Rush',
+  mood: ['bhangra', 'energetic'],
+  use: 'wedding party, festival race, celebration',
+  key: 'D Dorian',
+  bpm: 100,
+  humanize: 0.004,
+  master: { tone: 9500, drive: 1.4, duck: 0.4, reverb: 0.35, reverbTime: 1.5, drumTone: 10000 },
+  kit: {
+    kick: { from: 90, to: 45, sweep: 0.08, decay: 0.3, level: 0.9 },
+    tom: { from: 160, to: 90, decay: 0.2, level: 0.55, skin: 0.25 },
+    hat: { freq: 7000, level: 0.06, decay: 0.025 },
+  },
+  instruments: {
+    tumbi: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'square', gain: 0.5, octave: 1 }], cutoff: 2600, filterEnv: 3500, filterDecay: 0.03, q: 3, env: [0.001, 0.12, 0.1, 0.08], level: 0.6, pan: 0.2 },
+    bass: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'sine', gain: 1.2 }], cutoff: 500, filterEnv: 600, filterDecay: 0.05, env: [0.003, 0.2, 0.6, 0.05], level: 0.15 },
+    stabs: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -10 }, { wave: 'sawtooth', detune: 10 }], cutoff: 3000, env: [0.005, 0.15, 0.3, 0.08], level: 0.19, reverb: 0.3 },
+    lead: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'square', gain: 0.4 }], cutoff: 2800, env: [0.02, 0.2, 0.85, 0.1], level: 0.16, vibrato: { rate: 6, depth: 0.012, delay: 0.15 }, reverb: 0.3, echo: 0.2, gate: 0.92 },
+  },
+  chords: {
+    Dm: ['D2', 'D4', 'F4', 'A4'],
+    C: ['C2', 'C4', 'E4', 'G4'],
+  },
+  sections: [
+    { name: 'dhol', bars: 4, prog: PROG, parts: { bass: BASS }, drums: DHOL },
+    { name: 'tumbi', bars: 8, prog: PROG, parts: { tumbi: { notes: TUMBI }, bass: BASS, stabs: STABS }, drums: DHOL },
+    { name: 'balle', bars: 8, prog: PROG, parts: { tumbi: { notes: TUMBI }, bass: BASS, stabs: STABS, lead: { notes: LEAD } }, drums: DHOL },
+  ],
+};
+
+})();
+
 tracks["drop-zone"] = (() => {
 // Drop Zone — EDM festival track in C minor. Pluck verse, snare-roll build with a riser, pumping supersaw drop.
 
@@ -1159,6 +1209,54 @@ return {
     { name: 'drop', bars: 8, prog: PROG, parts: { wob: WOB, sub: SUB }, drums: HALF },
     { name: 'calm', bars: 4, prog: PROG, parts: { pad: PAD, bells: { notes: BELLS } }, drums: { hat: HALF.hat } },
     { name: 'drop, again', bars: 8, prog: PROG, parts: { wob: WOB, sub: SUB, bells: { notes: BELLS, octave: 1 } }, drums: HALF },
+  ],
+};
+
+})();
+
+tracks["gear-logic"] = (() => {
+// Gear Logic — puzzle music in C: a clockwork marimba ostinato, pizzicato bass, a curious clarinet, wood-block ticks.
+
+const MARIMBA = { arp: ['0213021302130213', '0312031203120312'], len: 0.8 };
+const BASS = { line: [[0, 0, 2, 1], [4, 7, 2, 0.8], [8, 0, 2, 0.9], [12, 4, 2, 0.8]] };
+const CLOCK = { tom: 'h...m...h...m...', hat: '..x...x...x...x.' };
+
+const CLARINET = [
+  [[0, 'E5', 2], [2, 'G5', 2], [4, 'C6', 4], [8, 'B5', 2], [10, 'G5', 2], [12, 'A5', 4]],
+  [[0, 'F5', 4], [4, 'A5', 2], [6, 'G5', 2], [8, 'E5', 8]],
+  [[0, 'D5', 2], [2, 'F5', 2], [4, 'A5', 4], [8, 'G#5', 2], [10, 'B5', 2], [12, 'D6', 4]],
+  [[0, 'C6', 4], [4, 'B5', 4], [8, 'G5', 8]],
+];
+const PROG = ['C', 'F', 'Dm', 'G'];
+
+return {
+  id: 'gear-logic',
+  title: 'Gear Logic',
+  mood: ['puzzle', 'curious'],
+  use: 'puzzle level, workshop, inventory screen',
+  key: 'C major',
+  bpm: 108,
+  humanize: 0.004,
+  master: { tone: 8500, drive: 1, duck: 0, reverb: 0.45, reverbTime: 1.8, drumTone: 9000 },
+  kit: {
+    tom: { from: 900, to: 850, decay: 0.05, level: 0.7, skin: 0.05 },
+    hat: { freq: 7000, level: 0.1, decay: 0.02 },
+  },
+  instruments: {
+    marimba: { type: 'epiano', ratio: 4, index: 0.5, indexDecay: 0.05, decay: 0.35, sustain: 0.02, release: 0.2, level: 0.175, reverb: 0.3 },
+    bass: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sine', gain: 0.6 }], cutoff: 700, env: [0.003, 0.18, 0.05, 0.1], level: 0.45 },
+    clarinet: { type: 'synth', oscs: [{ wave: 'square' }, { wave: 'triangle', gain: 0.5 }], cutoff: 1600, env: [0.04, 0.2, 0.85, 0.12], level: 0.2, vibrato: { rate: 5, depth: 0.004, delay: 0.4 }, reverb: 0.4, gate: 0.9, pan: 0.2 },
+  },
+  chords: {
+    C: ['C2', 'C4', 'E4', 'G4', 'C5'],
+    F: ['F2', 'F4', 'A4', 'C5', 'F5'],
+    Dm: ['D2', 'D4', 'F4', 'A4', 'D5'],
+    G: ['G1', 'G4', 'B4', 'D5', 'F5'],
+  },
+  sections: [
+    { name: 'wind up', bars: 4, prog: PROG, parts: { marimba: MARIMBA, bass: BASS }, drums: CLOCK },
+    { name: 'think', bars: 8, prog: PROG, parts: { marimba: MARIMBA, bass: BASS, clarinet: { notes: CLARINET } }, drums: CLOCK },
+    { name: 'click', bars: 8, prog: PROG, parts: { marimba: { arp: '0123401234012340', len: 0.8 }, bass: BASS, clarinet: { notes: CLARINET, octave: -1 } }, drums: CLOCK },
   ],
 };
 
@@ -2309,6 +2407,55 @@ return {
 
 })();
 
+tracks["orbit-hall"] = (() => {
+// Orbit Hall — space exploration in D Lydian: shimmering arpeggios, a huge slow pad, a soaring lead, distant pulses.
+
+const SHIMMER = { arp: '0123432101234321', len: 1.5, octave: 1 };
+const PAD = { comp: [[0, 16, 0.75]] };
+const BASS = { line: [[0, 0, 16, 1]] };
+const PULSE = { kick: 'x...............', hat: '........o.......' };
+
+const LEAD = [
+  [[0, 'A5', 8], [8, 'G#5', 4], [12, 'E5', 4]],
+  [[0, 'F#5', 12], [12, 'A5', 4]],
+  [[0, 'B5', 8], [8, 'C#6', 4], [12, 'E6', 4]],
+  [[0, 'D6', 16]],
+];
+const PROG = ['D', 'E', 'Bm', 'D'];
+
+return {
+  id: 'orbit-hall',
+  title: 'Orbit Hall',
+  mood: ['space', 'wonder'],
+  use: 'star map, spaceship hub, space exploration',
+  key: 'D Lydian',
+  bpm: 84,
+  humanize: 0.004,
+  master: { tone: 8000, drive: 1.1, duck: 0, reverb: 0.95, reverbTime: 5, echoSteps: 3, echoFeedback: 0.45, drumTone: 5000 },
+  kit: {
+    kick: { from: 60, to: 35, sweep: 0.15, decay: 0.6, level: 0.6 },
+    hat: { freq: 4000, level: 0.04, decay: 0.2, open: 0.6 },
+  },
+  instruments: {
+    shimmer: { type: 'epiano', ratio: 3, index: 0.6, decay: 0.8, sustain: 0.1, release: 1, level: 0.09, reverb: 0.8, echo: 0.4, pan: 0.3 },
+    pad: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -14 }, { wave: 'sawtooth', detune: 14 }, { wave: 'triangle', octave: 1, gain: 0.4 }], cutoff: 1400, env: [2.5, 1, 0.85, 3], level: 0.06, reverb: 0.9 },
+    bass: { type: 'synth', wave: 'sine', env: [1, 1, 0.9, 2], level: 0.15 },
+    lead: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -5 }, { wave: 'sawtooth', detune: 5 }], cutoff: 2600, env: [0.3, 0.5, 0.85, 1], level: 0.19, vibrato: { rate: 4.5, depth: 0.006, delay: 0.6 }, reverb: 0.8, echo: 0.35 },
+  },
+  chords: {
+    D: ['D2', 'D3', 'F#3', 'A3', 'E4'],
+    E: ['E2', 'E3', 'G#3', 'B3', 'F#4'],
+    Bm: ['B1', 'D3', 'F#3', 'B3', 'C#4'],
+  },
+  sections: [
+    { name: 'launch', bars: 4, prog: PROG, parts: { pad: PAD, bass: BASS, shimmer: SHIMMER } },
+    { name: 'drift', bars: 8, prog: PROG, parts: { pad: PAD, bass: BASS, shimmer: SHIMMER, lead: { notes: LEAD } }, drums: PULSE },
+    { name: 'deep field', bars: 8, prog: PROG, parts: { pad: PAD, bass: BASS, shimmer: SHIMMER, lead: { notes: LEAD, octave: -1 } }, drums: PULSE },
+  ],
+};
+
+})();
+
 tracks["overclock"] = (() => {
 // Overclock — liquid drum & bass in A minor. Two-step breakbeat, reese bass, airy pad and a bell hook.
 
@@ -2551,6 +2698,55 @@ return {
     { name: 'theme', bars: 8, prog: PROG_A, parts: { bass: BASS, arp: ARP, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
     { name: 'chorus', bars: 8, prog: PROG_B, parts: { bass: BASS, arp: ARP, lead: { notes: CHORUS } }, drums: DRUMS, fill: FILL },
     { name: 'theme, again', bars: 8, prog: PROG_A, parts: { bass: BASS, arp: ARP, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+  ],
+};
+
+})();
+
+tracks["plaza-cumbia"] = (() => {
+// Plaza Cumbia — cumbia in A minor: the scraped güira on every 8th, accordion melody, a two-note bass, off-beat keys.
+
+const KEYS = { comp: [[2, 1, 0.8], [6, 1, 0.7], [10, 1, 0.8], [14, 1, 0.7]] };
+const BASS = { line: [[0, 0, 3, 1], [6, 7, 2, 0.8], [8, 0, 3, 0.9], [14, 7, 2, 0.8]] };
+const PERC = { hat: 'xXxXxXxXxXxXxXxX', tom: '....m.......m.ll', kick: 'X.......X.......' };
+
+const ACCORDION = [
+  [[0, 'E5', 2], [2, 'A5', 2], [4, 'A5', 2], [6, 'G5', 1], [7, 'A5', 1], [8, 'C6', 4], [12, 'B5', 2], [14, 'A5', 2]],
+  [[0, 'G5', 2], [2, 'E5', 2], [4, 'D5', 2], [6, 'E5', 2], [8, 'G5', 8]],
+  [[0, 'F5', 2], [2, 'A5', 2], [4, 'C6', 2], [6, 'A5', 2], [8, 'G5', 2], [10, 'F5', 2], [12, 'E5', 4]],
+  [[0, 'D5', 2], [2, 'E5', 2], [4, 'G#5', 2], [6, 'B5', 2], [8, 'A5', 8]],
+];
+const PROG = ['Am', 'G', 'F', 'E'];
+
+return {
+  id: 'plaza-cumbia',
+  title: 'Plaza Cumbia',
+  mood: ['cumbia', 'sunny'],
+  use: 'town square, market, dance minigame',
+  key: 'A minor',
+  bpm: 96,
+  humanize: 0.005,
+  master: { tone: 8500, drive: 1.2, duck: 0, reverb: 0.4, reverbTime: 1.6, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 48, sweep: 0.07, decay: 0.3, level: 0.75 },
+    hat: { freq: 5000, level: 0.07, decay: 0.04 },
+    tom: { from: 180, to: 120, decay: 0.2, level: 0.4, skin: 0.15 },
+  },
+  instruments: {
+    keys: { type: 'synth', oscs: [{ wave: 'square' }, { wave: 'triangle', gain: 0.6 }], cutoff: 2000, env: [0.003, 0.1, 0.3, 0.05], level: 0.22, pan: -0.25 },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 500, env: [0.006, 0.25, 0.6, 0.08], level: 0.2 },
+    accordion: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -8 }, { wave: 'square', detune: 8, gain: 0.6 }], cutoff: 2200, env: [0.02, 0.2, 0.85, 0.08], level: 0.29, tremolo: 0.2, tremoloRate: 6.5, reverb: 0.3, gate: 0.9, pan: 0.2 },
+  },
+  chords: {
+    Am: ['A1', 'A3', 'C4', 'E4'],
+    G: ['G1', 'G3', 'B3', 'D4'],
+    F: ['F1', 'F3', 'A3', 'C4'],
+    E: ['E2', 'G#3', 'B3', 'E4'],
+  },
+  sections: [
+    { name: 'güira', bars: 4, prog: PROG, parts: { keys: KEYS, bass: BASS }, drums: PERC },
+    { name: 'accordion', bars: 8, prog: PROG, parts: { keys: KEYS, bass: BASS, accordion: { notes: ACCORDION } }, drums: PERC },
+    { name: 'accordion, high', bars: 8, prog: PROG, parts: { keys: KEYS, bass: BASS, accordion: { notes: ACCORDION, octave: 1 } }, drums: PERC },
   ],
 };
 
@@ -2901,6 +3097,55 @@ return {
     { name: 'bazaar', bars: 8, prog: PROG, parts: { oud: { arp: '0123210301232103', len: 0.9 }, bass: BASS }, drums: DARBUKA },
     { name: 'caravan, again', bars: 8, prog: PROG, parts: { drone: DRONE, oud: OUD, bass: BASS, ney: { notes: NEY } }, drums: DARBUKA },
     { name: 'mirage', bars: 4, prog: ['E', 'F', 'E', 'E'], parts: { drone: DRONE, ney: { notes: [[[0, 'E5', 16]], [[0, 'F5', 16]], [[0, 'G#5', 8], [8, 'F5', 8]], [[0, 'E5', 16]]] } } },
+  ],
+};
+
+})();
+
+tracks["shadow-vent"] = (() => {
+// Shadow Vent — stealth in E minor: muted pizzicato pulse, a low tense pad, ticking hats, sparse bass hits, a vibraphone motif.
+
+const PIZZ = { arp: '0.0.1.0.0.0.2.0.', len: 0.6 };
+const PAD = { comp: [[0, 16, 0.7]] };
+const BASS = { line: [[0, 0, 2, 1], [10, 0, 2, 0.7]] };
+const TICK = { hat: 'x.xx.x.xx.x.xx.x', kick: 'x.........x.....' };
+
+const VIBES = [
+  [[0, 'B4', 2], [4, 'G5', 2], [8, 'F#5', 4]],
+  [[0, 'E5', 2], [6, 'D5', 2], [8, 'C5', 6]],
+  [[0, 'B4', 2], [4, 'G5', 2], [8, 'A#5', 4]],
+  [[0, 'B5', 8]],
+];
+const PROG = ['Em', 'Cmaj7', 'Em', 'B7'];
+
+return {
+  id: 'shadow-vent',
+  title: 'Shadow Vent',
+  mood: ['stealth', 'tense'],
+  use: 'sneaking, infiltration, guard patrols',
+  key: 'E minor',
+  bpm: 96,
+  humanize: 0.004,
+  master: { tone: 6500, drive: 1.2, duck: 0, reverb: 0.6, reverbTime: 2.4, echoSteps: 3, echoFeedback: 0.35, drumTone: 9000 },
+  kit: {
+    kick: { from: 70, to: 40, sweep: 0.08, decay: 0.3, level: 1 },
+    hat: { freq: 8000, level: 0.1, decay: 0.02 },
+  },
+  instruments: {
+    pizz: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.3 }], cutoff: 1200, filterEnv: 1500, filterDecay: 0.03, env: [0.002, 0.1, 0.05, 0.06], level: 0.5, pan: -0.2 },
+    pad: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -12 }, { wave: 'sawtooth', detune: 12 }], cutoff: 600, q: 2, env: [1.5, 1, 0.8, 1.5], level: 0.07, reverb: 0.6 },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'sawtooth', gain: 0.3 }], cutoff: 300, env: [0.005, 0.4, 0.2, 0.3], level: 0.44 },
+    vibes: { type: 'epiano', ratio: 4, index: 0.5, decay: 1.2, sustain: 0.15, release: 0.8, level: 0.31, tremolo: 0.3, tremoloRate: 5, reverb: 0.5, echo: 0.4, pan: 0.2 },
+  },
+  chords: {
+    Em: ['E1', 'E3', 'G3', 'B3'],
+    Cmaj7: ['C2', 'E3', 'G3', 'B3'],
+    B7: ['B1', 'D#3', 'A3', 'B3'],
+  },
+  sections: [
+    { name: 'lights off', bars: 4, prog: PROG, parts: { pad: PAD, bass: BASS }, drums: { hat: TICK.hat } },
+    { name: 'crawl', bars: 8, prog: PROG, parts: { pizz: PIZZ, pad: PAD, bass: BASS }, drums: TICK },
+    { name: 'close call', bars: 8, prog: PROG, parts: { pizz: PIZZ, pad: PAD, bass: BASS, vibes: { notes: VIBES } }, drums: TICK },
   ],
 };
 

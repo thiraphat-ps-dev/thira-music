@@ -46,6 +46,11 @@ import lagosSunrise from './lagos-sunrise.js';
 import dustyBoots from './dusty-boots.js';
 import sundayChoir from './sunday-choir.js';
 import templeBronze from './temple-bronze.js';
+import shadowVent from './shadow-vent.js';
+import gearLogic from './gear-logic.js';
+import orbitHall from './orbit-hall.js';
+import dholRush from './dhol-rush.js';
+import plazaCumbia from './plaza-cumbia.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -57,4 +62,5 @@ export default [
   lukThungBusStop, harborLights, redCorridor, carnivalGate, cradleMoon,
   skankinPier, andalusianFire, faultLine, saltAndRope, jadeRiver,
   goldenPavilion, lagosSunrise, dustyBoots, sundayChoir, templeBronze,
+  shadowVent, gearLogic, orbitHall, dholRush, plazaCumbia,
 ];

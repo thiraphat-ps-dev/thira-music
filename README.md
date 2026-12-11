@@ -52,6 +52,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 42 | Dusty Boots        | bluegrass          | 132 | farm, county fair, train ride |
 | 43 | Sunday Choir       | gospel, 12/8       | 81  | revival, hub town, happy ending |
 | 44 | Temple Bronze      | gamelan            | 92  | island temple, puzzle shrine |
+| 45 | Shadow Vent        | stealth, tense     | 96  | sneaking, infiltration, guard patrols |
+| 46 | Gear Logic         | puzzle, curious    | 108 | puzzle level, workshop, inventory |
+| 47 | Orbit Hall         | space, Lydian      | 84  | star map, spaceship hub      |
+| 48 | Dhol Rush          | bhangra            | 100 | wedding party, festival race |
+| 49 | Plaza Cumbia       | cumbia             | 96  | town square, dance minigame  |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
