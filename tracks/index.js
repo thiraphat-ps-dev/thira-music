@@ -31,6 +31,11 @@ import jingleVictory from './jingle-victory.js';
 import jingleDefeat from './jingle-defeat.js';
 import jingleLevelUp from './jingle-level-up.js';
 import jingleTreasure from './jingle-treasure.js';
+import lukThungBusStop from './luk-thung-bus-stop.js';
+import harborLights from './harbor-lights.js';
+import redCorridor from './red-corridor.js';
+import carnivalGate from './carnival-gate.js';
+import cradleMoon from './cradle-moon.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -39,4 +44,5 @@ export default [
   concreteKings, lastBanner, hillsideJig, highNoon, cellarDoor, neonOverdrive,
   sandKings, dropZone, porchLight, phinMoonlight, molamNightFair, jingleVictory,
   jingleDefeat, jingleLevelUp, jingleTreasure,
+  lukThungBusStop, harborLights, redCorridor, carnivalGate, cradleMoon,
 ];

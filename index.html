@@ -98,9 +98,9 @@ let selected = null;
 // first mood word -> group shown as a filter chip
 const GROUPS = {
   Game: ['chiptune', 'battle', 'action', 'dungeon', 'march', 'metal', 'epic', 'horror'],
-  Chill: ['lofi', 'calm', 'ambient', 'bossa nova', 'jazz', 'waltz', 'acoustic', 'reggae'],
+  Chill: ['lofi', 'calm', 'ambient', 'bossa nova', 'jazz', 'waltz', 'acoustic', 'reggae', 'lullaby', 'city pop'],
   Dance: ['synthwave', 'funk', 'drum & bass', 'house', 'EDM', 'eurobeat', 'trap'],
-  World: ['folk', 'celtic', 'western', 'desert', 'phin', 'mor lam'],
+  World: ['folk', 'celtic', 'western', 'desert', 'phin', 'mor lam', 'luk thung', 'tango', 'samba'],
   Jingles: ['jingle'],
 };
 const groupOf = t => Object.keys(GROUPS).find(k => GROUPS[k].includes(t.mood[0])) || 'Other';

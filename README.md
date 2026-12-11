@@ -37,6 +37,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 27 | Porch Light        | acoustic, warm     | 92  | home base, crafting, credits |
 | 28 | Phin Under the Moon | phin (Isan lute)  | 124 | village festival, night market |
 | 29 | Mor Lam Night Fair | mor lam, dance     | 142 | temple fair, festival stage  |
+| 30 | Bus Stop Ballad    | luk thung (Thai country) | 108 | Thai town, bus station, homecoming |
+| 31 | Harbor Lights      | city pop           | 112 | driving at dusk, seaside town |
+| 32 | Red Corridor       | tango              | 116 | heist, ballroom, duel of wits |
+| 33 | Carnival Gate      | samba              | 104 | parade, festival map, bonus round |
+| 34 | Cradle Moon        | lullaby, 3/4       | 64  | sleep scene, nursery, cozy ending |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
