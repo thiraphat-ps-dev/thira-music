@@ -41,6 +41,11 @@ import andalusianFire from './andalusian-fire.js';
 import faultLine from './fault-line.js';
 import saltAndRope from './salt-and-rope.js';
 import jadeRiver from './jade-river.js';
+import goldenPavilion from './golden-pavilion.js';
+import lagosSunrise from './lagos-sunrise.js';
+import dustyBoots from './dusty-boots.js';
+import sundayChoir from './sunday-choir.js';
+import templeBronze from './temple-bronze.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -51,4 +56,5 @@ export default [
   jingleDefeat, jingleLevelUp, jingleTreasure,
   lukThungBusStop, harborLights, redCorridor, carnivalGate, cradleMoon,
   skankinPier, andalusianFire, faultLine, saltAndRope, jadeRiver,
+  goldenPavilion, lagosSunrise, dustyBoots, sundayChoir, templeBronze,
 ];

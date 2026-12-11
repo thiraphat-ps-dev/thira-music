@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: andalusian-fire, brass-knuckle, carnival-gate, cellar-door, concrete-kings, cradle-moon, dead-lot, desk-lamp, drop-zone, fault-line, gold-rush, harbor-lights, high-noon, hillside-jig, hollow-stairs, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, last-banner, last-wave, luk-thung-bus-stop, molam-night-fair, music-box-waltz, neon-drive, neon-overdrive, overclock, paper-lanterns, phin-moonlight, pixel-parade, porch-light, red-corridor, rice-field-morning, rooftop-jazz, salt-and-rope, sand-kings, skankin-pier, sunday-market, tide-pool, toy-march */
+   Tracks: andalusian-fire, brass-knuckle, carnival-gate, cellar-door, concrete-kings, cradle-moon, dead-lot, desk-lamp, drop-zone, dusty-boots, fault-line, gold-rush, golden-pavilion, harbor-lights, high-noon, hillside-jig, hollow-stairs, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, lagos-sunrise, last-banner, last-wave, luk-thung-bus-stop, molam-night-fair, music-box-waltz, neon-drive, neon-overdrive, overclock, paper-lanterns, phin-moonlight, pixel-parade, porch-light, red-corridor, rice-field-morning, rooftop-jazz, salt-and-rope, sand-kings, skankin-pier, sunday-choir, sunday-market, temple-bronze, tide-pool, toy-march */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -1063,6 +1063,56 @@ return {
 
 })();
 
+tracks["dusty-boots"] = (() => {
+// Dusty Boots — bluegrass in G: banjo rolls, boom-chick guitar and upright bass, a fast fiddle breakdown.
+
+const ROLL = { arp: '0214021402140214', len: 0.9, octave: 1 };
+const CHICK = { comp: [[4, 2, 0.8], [12, 2, 0.8]], strum: 0.01 };
+const BOOM = { line: [[0, 0, 3, 1], [8, 7, 3, 0.9]] };
+const SNARE = { snare: '....x.......x...', kick: 'o.......o.......' };
+
+const FIDDLE = [
+  [[0, 'D5', 1], [1, 'E5', 1], [2, 'G5', 2], [4, 'G5', 1], [5, 'A5', 1], [6, 'B5', 2], [8, 'A5', 1], [9, 'G5', 1], [10, 'E5', 2], [12, 'D5', 4]],
+  [[0, 'E5', 1], [1, 'G5', 1], [2, 'C6', 2], [4, 'B5', 1], [5, 'A5', 1], [6, 'G5', 2], [8, 'E5', 2], [10, 'C5', 2], [12, 'E5', 4]],
+  [[0, 'D5', 1], [1, 'E5', 1], [2, 'G5', 2], [4, 'B5', 2], [6, 'D6', 2], [8, 'B5', 1], [9, 'A5', 1], [10, 'G5', 2], [12, 'B5', 4]],
+  [[0, 'A5', 1], [1, 'B5', 1], [2, 'A5', 1], [3, 'F#5', 1], [4, 'D5', 2], [6, 'E5', 2], [8, 'F#5', 2], [10, 'A5', 2], [12, 'G5', 4]],
+];
+const PROG = ['G', 'C', 'G', 'D'];
+
+return {
+  id: 'dusty-boots',
+  title: 'Dusty Boots',
+  mood: ['bluegrass', 'hoedown'],
+  use: 'farm, county fair, train ride',
+  key: 'G major',
+  bpm: 132,
+  humanize: 0.005,
+  master: { tone: 8500, drive: 1.1, duck: 0, reverb: 0.35, reverbTime: 1.5, drumTone: 7000 },
+  kit: {
+    kick: { from: 90, to: 50, sweep: 0.06, decay: 0.2, level: 1 },
+    snare: { freq: 3000, q: 1, level: 0.6, decay: 0.06, body: 250, bodyLevel: 0.05, late: 0 },
+  },
+  instruments: {
+    banjo: { type: 'synth', oscs: [{ wave: 'square' }, { wave: 'sawtooth', gain: 0.4 }], cutoff: 3000, filterEnv: 3000, filterDecay: 0.02, q: 2, env: [0.001, 0.12, 0.05, 0.08], level: 0.25, pan: 0.25 },
+    guitar: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.25 }], cutoff: 1800, filterEnv: 2500, filterDecay: 0.04, env: [0.002, 0.2, 0.1, 0.1], level: 0.3, pan: -0.25 },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.6 }], cutoff: 500, env: [0.006, 0.25, 0.3, 0.1], level: 0.34 },
+    fiddle: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'sawtooth', detune: 6, gain: 0.6 }], cutoff: 2800, q: 1.5, env: [0.02, 0.2, 0.85, 0.06], level: 0.27, vibrato: { rate: 6, depth: 0.006, delay: 0.15 }, reverb: 0.3, gate: 0.9 },
+  },
+  chords: {
+    G: ['G1', 'G3', 'B3', 'D4'],
+    C: ['C2', 'G3', 'C4', 'E4'],
+    D: ['D2', 'F#3', 'A3', 'D4'],
+  },
+  sections: [
+    { name: 'banjo kicks off', bars: 4, prog: PROG, parts: { banjo: ROLL, bass: BOOM, guitar: CHICK } },
+    { name: 'fiddle', bars: 8, prog: PROG, parts: { banjo: { arp: '0...0...0...0...', len: 1, octave: 1 }, bass: BOOM, guitar: CHICK, fiddle: { notes: FIDDLE } }, drums: SNARE },
+    { name: 'banjo break', bars: 8, prog: PROG, parts: { banjo: ROLL, bass: BOOM, guitar: CHICK }, drums: SNARE },
+    { name: 'everyone', bars: 8, prog: PROG, parts: { banjo: ROLL, bass: BOOM, guitar: CHICK, fiddle: { notes: FIDDLE, octave: 1 } }, drums: SNARE },
+  ],
+};
+
+})();
+
 tracks["fault-line"] = (() => {
 // Fault Line — dubstep in F minor, 140 half-time. Wobble bass faked with re-triggered filter sweeps on a triplet-ish grid.
 
@@ -1163,6 +1213,54 @@ return {
     { name: 'break', bars: 4, prog: PROG, parts: { piano: PIANO, pad: PAD }, drums: { hat: '..O...O...O...O.' }, fill: { snare: 'x.x.x.x.XxXxXXXX' } },
     { name: 'hook, again', bars: 8, prog: PROG, parts: { bass: BASS, piano: PIANO, pad: PAD, hook: { notes: HOOK } }, drums: DRUMS, fill: FILL },
     { name: 'out', bars: 4, prog: PROG, parts: { bass: BASS }, drums: DRUMS },
+  ],
+};
+
+})();
+
+tracks["golden-pavilion"] = (() => {
+// Golden Pavilion — an original piece in the style of Thai classical piphat: running ranat (xylophone) lines in octaves,
+// a gong-circle answer, ching on the off-beat and chap on the beat, a taphon-like drum, on a five-note scale in G.
+
+const GONGS = { arp: '0...2...1...3...', len: 3 };
+const CHING = { hat: '..O...x...O...x.', tom: 'l...m...l.l.m...', kick: 'x.......x.......' };
+
+const RANAT = [
+  [[0, 'D5', 1], [1, 'E5', 1], [2, 'G5', 1], [3, 'A5', 1], [4, 'B5', 2], [6, 'A5', 2], [8, 'G5', 1], [9, 'A5', 1], [10, 'G5', 1], [11, 'E5', 1], [12, 'D5', 4]],
+  [[0, 'E5', 1], [1, 'G5', 1], [2, 'A5', 1], [3, 'G5', 1], [4, 'E5', 2], [6, 'D5', 2], [8, 'B4', 1], [9, 'D5', 1], [10, 'E5', 1], [11, 'D5', 1], [12, 'B4', 2], [14, 'A4', 2]],
+  [[0, 'G4', 1], [1, 'A4', 1], [2, 'B4', 1], [3, 'D5', 1], [4, 'E5', 1], [5, 'G5', 1], [6, 'A5', 2], [8, 'B5', 1], [9, 'A5', 1], [10, 'G5', 1], [11, 'E5', 1], [12, 'G5', 4]],
+  [[0, 'A5', 1], [1, 'G5', 1], [2, 'E5', 1], [3, 'D5', 1], [4, 'B4', 1], [5, 'D5', 1], [6, 'E5', 2], [8, 'D5', 1], [9, 'B4', 1], [10, 'A4', 1], [11, 'B4', 1], [12, 'G4', 4]],
+];
+const PROG = ['G', 'Em', 'G', 'D'];
+
+return {
+  id: 'golden-pavilion',
+  title: 'Golden Pavilion',
+  mood: ['thai classical', 'thai', 'graceful'],
+  use: 'palace, temple courtyard, Thai heritage scene',
+  key: 'G pentatonic',
+  bpm: 100,
+  humanize: 0.006,
+  master: { tone: 9000, drive: 1.1, duck: 0, reverb: 0.55, reverbTime: 2.2, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 55, sweep: 0.06, decay: 0.25, level: 0.5 },
+    hat: { freq: 6500, level: 0.09, decay: 0.03, open: 0.5 },
+    tom: { from: 130, to: 95, decay: 0.25, level: 0.45, skin: 0.2 },
+  },
+  instruments: {
+    ranat: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }, { wave: 'sine', octave: 2, gain: 0.15 }], cutoff: 3000, filterEnv: 2000, filterDecay: 0.03, env: [0.001, 0.18, 0.05, 0.12], level: 0.44, reverb: 0.35 },
+    gongs: { type: 'epiano', ratio: 2.76, index: 0.8, decay: 1.5, sustain: 0.15, release: 1, level: 0.14, reverb: 0.5, pan: -0.25 },
+    pi: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'square', gain: 0.5 }], cutoff: 2200, q: 2, env: [0.03, 0.2, 0.85, 0.1], level: 0.2, vibrato: { rate: 6, depth: 0.012, delay: 0.15 }, reverb: 0.4, gate: 0.92, pan: 0.25 },
+  },
+  chords: {
+    G: ['G2', 'G4', 'B4', 'D5', 'E5'],
+    Em: ['E2', 'E4', 'G4', 'B4', 'D5'],
+    D: ['D2', 'D4', 'E4', 'A4', 'B4'],
+  },
+  sections: [
+    { name: 'overture', bars: 4, prog: PROG, parts: { gongs: GONGS, ranat: { notes: RANAT } } },
+    { name: 'ranat', bars: 8, prog: PROG, parts: { gongs: GONGS, ranat: { notes: RANAT } }, drums: CHING },
+    { name: 'pi joins', bars: 8, prog: PROG, parts: { gongs: GONGS, ranat: { notes: RANAT }, pi: { notes: RANAT.map(b => b.filter(n => n[2] >= 2)) } }, drums: CHING },
   ],
 };
 
@@ -1703,6 +1801,52 @@ return {
     },
     drums: { tom: ['l.l.l.m.....l.ll', 'l...............'], crash: ['................', 'X...............'] },
   }],
+};
+
+})();
+
+tracks["lagos-sunrise"] = (() => {
+// Lagos Sunrise — afrobeat in A minor: interlocking guitars, a long bass ostinato, horn riffs, shekere and busy toms.
+
+const GUITAR_A = { arp: '0.1.0.1.0.1.0.1.', len: 0.5 };
+const GUITAR_B = { arp: '.2.2..2..2.2..2.', len: 0.5 };
+const BASS = { line: ['0..7.0..a..7.5..', '0..7.0..c.a.7...'], len: 1.4 };
+const DRUMS = { kick: 'X.....X...X.....', snare: '....x.......x..x', hat: 'xxxxxxxxxxxxxxxx', tom: '......m.....l...' };
+const HORN_RIFF = [
+  [[0, 'E5', 2], [3, 'G5', 2], [6, 'A5', 4]],
+  [[0, 'C6', 2], [3, 'A5', 2], [6, 'G5', 2], [8, 'E5', 4]],
+];
+
+return {
+  id: 'lagos-sunrise',
+  title: 'Lagos Sunrise',
+  mood: ['afrobeat', 'groove'],
+  use: 'market city, crafting loop, open world travel',
+  key: 'A minor (Dorian)',
+  bpm: 112,
+  humanize: 0.005,
+  master: { tone: 9000, drive: 1.3, duck: 0, reverb: 0.35, reverbTime: 1.6, drumTone: 10000 },
+  kit: {
+    kick: { from: 110, to: 48, sweep: 0.06, decay: 0.25, level: 0.85 },
+    snare: { freq: 2200, q: 1, level: 0.35, decay: 0.1, body: 230, bodyLevel: 0.2, late: 0 },
+    hat: { freq: 6500, level: 0.06, decay: 0.025 },
+    tom: { from: 150, to: 95, decay: 0.25, level: 0.4 },
+  },
+  instruments: {
+    gtrA: { type: 'synth', oscs: [{ wave: 'square' }, { wave: 'sawtooth', gain: 0.3 }], cutoff: 2500, filterEnv: 1500, filterDecay: 0.03, env: [0.002, 0.08, 0.2, 0.04], level: 0.27, pan: -0.35 },
+    gtrB: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.3 }], cutoff: 2800, filterEnv: 1500, filterDecay: 0.03, env: [0.002, 0.08, 0.2, 0.04], level: 0.4, pan: 0.35 },
+    bass: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'sine', gain: 1 }], cutoff: 550, env: [0.004, 0.2, 0.6, 0.05], level: 0.15 },
+    horns: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -6 }, { wave: 'sawtooth', detune: 6 }, { wave: 'square', octave: -1, gain: 0.4 }], cutoff: 2200, filterEnv: 1400, filterDecay: 0.1, env: [0.02, 0.2, 0.8, 0.1], level: 0.26, reverb: 0.3, gate: 0.88 },
+  },
+  chords: {
+    Am7: ['A1', 'G3', 'C4', 'E4'],
+    D9: ['D2', 'F#3', 'C4', 'E4'],
+  },
+  sections: [
+    { name: 'groove', bars: 4, prog: ['Am7', 'Am7', 'D9', 'Am7'], parts: { gtrA: GUITAR_A, bass: BASS }, drums: DRUMS },
+    { name: 'interlock', bars: 8, prog: ['Am7', 'Am7', 'D9', 'Am7'], parts: { gtrA: GUITAR_A, gtrB: GUITAR_B, bass: BASS }, drums: DRUMS },
+    { name: 'horns', bars: 8, prog: ['Am7', 'Am7', 'D9', 'Am7'], parts: { gtrA: GUITAR_A, gtrB: GUITAR_B, bass: BASS, horns: { notes: HORN_RIFF } }, drums: DRUMS },
+  ],
 };
 
 })();
@@ -2814,6 +2958,59 @@ return {
 
 })();
 
+tracks["sunday-choir"] = (() => {
+// Sunday Choir — gospel in Ab, 12/8 shuffle (12 steps): church organ with swell, piano gospel chords, choir pad, claps on 2 and 4.
+
+const ORGAN = { comp: [[0, 12, 0.8]] };
+const PIANO = { comp: [[0, 2, 0.9], [3, 1, 0.6], [5, 1, 0.7], [6, 2, 0.9], [9, 1, 0.6], [11, 1, 0.7]], strum: 0.01 };
+const BASS = { line: [[0, 0, 3, 1], [5, 7, 1, 0.7], [6, 12, 3, 0.9], [11, 10, 1, 0.7]] };
+const DRUMS = { kick: 'X.....X.....', clap: '...X.....X..', hat: 'x.xx.xx.xx.x' };
+
+const CALL = [
+  [[0, 'Eb5', 3], [3, 'C5', 3], [6, 'Eb5', 2], [8, 'F5', 1], [9, 'Ab5', 3]],
+  [[0, 'Bb5', 6], [6, 'Ab5', 3], [9, 'F5', 3]],
+  [[0, 'Eb5', 3], [3, 'F5', 3], [6, 'Ab5', 3], [9, 'C6', 3]],
+  [[0, 'Bb5', 3], [3, 'Ab5', 3], [6, 'Ab5', 6]],
+];
+const PROG = ['Ab', 'Db', 'Ab', 'Eb7', 'Fm7', 'Db', 'Eb7', 'Ab'];
+
+return {
+  id: 'sunday-choir',
+  title: 'Sunday Choir',
+  mood: ['gospel', 'uplifting'],
+  use: 'revival, hub town, happy ending',
+  key: 'Ab major',
+  bpm: 81,
+  displayBpm: 81,
+  stepsPerBar: 12,
+  humanize: 0.006,
+  master: { tone: 8000, drive: 1.2, duck: 0, reverb: 0.7, reverbTime: 2.6, drumTone: 8000 },
+  kit: {
+    kick: { from: 100, to: 48, sweep: 0.07, decay: 0.3, level: 0.8 },
+    clap: { freq: 1300, level: 0.45, decay: 0.18 },
+    hat: { freq: 7000, level: 0.06, decay: 0.03 },
+  },
+  instruments: {
+    organ: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'sine', octave: 1, gain: 0.6 }, { wave: 'sine', octave: 2, gain: 0.3 }, { wave: 'square', octave: 1, gain: 0.05 }], env: [0.15, 0.5, 0.9, 0.3], level: 0.06, tremolo: 0.3, tremoloRate: 6.5, reverb: 0.4, pan: -0.2 },
+    piano: { type: 'epiano', ratio: 1, index: 1, decay: 0.8, sustain: 0.15, release: 0.2, level: 0.11, reverb: 0.3, pan: 0.2 },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 500, env: [0.01, 0.3, 0.6, 0.1], level: 0.19 },
+    choir: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.25, detune: 8 }, { wave: 'triangle', detune: -8 }], cutoff: 1800, env: [0.08, 0.4, 0.85, 0.4], level: 0.17, vibrato: { rate: 5, depth: 0.008, delay: 0.25 }, reverb: 0.7, gate: 0.95 },
+  },
+  chords: {
+    Ab: ['Ab1', 'Eb3', 'Ab3', 'C4', 'Eb4'],
+    Db: ['Db2', 'F3', 'Ab3', 'Db4', 'F4'],
+    Eb7: ['Eb2', 'G3', 'Db4', 'Eb4', 'Bb4'],
+    Fm7: ['F1', 'Eb3', 'Ab3', 'C4', 'F4'],
+  },
+  sections: [
+    { name: 'organ call', bars: 4, prog: ['Ab', 'Db', 'Eb7', 'Ab'], parts: { organ: ORGAN, bass: BASS } },
+    { name: 'choir', bars: 8, prog: PROG, parts: { organ: ORGAN, piano: PIANO, bass: BASS, choir: { notes: CALL } }, drums: DRUMS },
+    { name: 'choir, lifted', bars: 8, prog: PROG, parts: { organ: ORGAN, piano: PIANO, bass: BASS, choir: { notes: CALL, octave: 1 } }, drums: DRUMS },
+  ],
+};
+
+})();
+
 tracks["sunday-market"] = (() => {
 // Sunday Market — bossa nova in F. Nylon-style plucked chords, root-fifth bass, rim clave, shaker, soft flute.
 
@@ -2875,6 +3072,53 @@ return {
     { name: 'stalls', bars: 8, prog: ['Bbmaj7', 'Am7', 'Gm7', 'C7'], parts: { guitar: GUITAR, bass: BASS, keys: KEYS, flute: { notes: B } }, drums: PERC },
     { name: 'stroll, again', bars: 8, prog: ['Fmaj7', 'Dm7', 'Gm7', 'C7'], parts: { guitar: GUITAR, bass: BASS, keys: KEYS, flute: { notes: A } }, drums: PERC },
     { name: 'packing up', bars: 4, prog: ['Fmaj7', 'Dm7', 'Gm7', 'Fmaj7'], parts: { guitar: GUITAR, bass: BASS }, drums: { hat: PERC.hat } },
+  ],
+};
+
+})();
+
+tracks["temple-bronze"] = (() => {
+// Temple Bronze — gamelan-inspired: interlocking metallophones on a five-note pelog-like scale (C Db Eb G Ab),
+// a big gong every phrase, kempul strokes, a slow kendang drum.
+
+const SARON = { arp: ['0123210301232103', '1234321412343214'], len: 1.6 };
+const KEMPUL = { line: [[0, 0, 8, 0.8], [8, 7, 8, 0.7]] };
+const GONG = { notes: [[[0, 'C2', 16]], [], [], []] };
+const KENDANG = { tom: 'l.....m.l.m.....', hat: '................' };
+
+const MELODY = [
+  [[0, 'Eb5', 4], [4, 'G5', 4], [8, 'Ab5', 4], [12, 'G5', 4]],
+  [[0, 'Eb5', 4], [4, 'Db5', 4], [8, 'C5', 8]],
+  [[0, 'G5', 4], [4, 'Ab5', 4], [8, 'C6', 4], [12, 'Ab5', 4]],
+  [[0, 'G5', 4], [4, 'Eb5', 4], [8, 'C5', 8]],
+];
+
+return {
+  id: 'temple-bronze',
+  title: 'Temple Bronze',
+  mood: ['gamelan', 'hypnotic'],
+  use: 'island temple, ritual, puzzle shrine',
+  key: 'C pelog-like',
+  bpm: 92,
+  humanize: 0.004,
+  master: { tone: 8000, drive: 1.1, duck: 0, reverb: 0.7, reverbTime: 3, drumTone: 6000 },
+  kit: {
+    tom: { from: 110, to: 80, decay: 0.3, level: 0.45, skin: 0.2 },
+  },
+  instruments: {
+    saron: { type: 'epiano', ratio: 3.9, index: 0.7, decay: 0.7, sustain: 0.1, release: 0.5, level: 0.135, reverb: 0.4, pan: 0.2 },
+    bonang: { type: 'epiano', ratio: 2.4, index: 0.9, decay: 1.2, sustain: 0.2, release: 0.8, level: 0.3, reverb: 0.5, pan: -0.2 },
+    kempul: { type: 'epiano', ratio: 1.41, index: 0.6, decay: 2, sustain: 0.3, release: 1.5, level: 0.25, reverb: 0.5 },
+    gong: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'sine', detune: 4, octave: 1, gain: 0.3 }], env: [0.02, 4, 0.2, 3], level: 0.3, tremolo: 0.3, tremoloRate: 3, reverb: 0.6 },
+  },
+  chords: {
+    C: ['C3', 'C5', 'Db5', 'Eb5', 'G5', 'Ab5'],
+    Ab: ['Ab2', 'C5', 'Db5', 'Eb5', 'G5', 'Ab5'],
+  },
+  sections: [
+    { name: 'gong', bars: 4, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL } },
+    { name: 'saron', bars: 8, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL, saron: SARON }, drums: KENDANG },
+    { name: 'bonang sings', bars: 8, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL, saron: SARON, bonang: { notes: MELODY } }, drums: KENDANG },
   ],
 };
 

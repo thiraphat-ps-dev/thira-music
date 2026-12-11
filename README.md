@@ -47,6 +47,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 37 | Fault Line         | dubstep            | 140 | boss phase two, mech fight   |
 | 38 | Salt and Rope      | sea shanty, 6/8    | 112 | pirate ship, harbour tavern  |
 | 39 | Jade River         | guzheng, pentatonic | 80 | mountain temple, tea house   |
+| 40 | Golden Pavilion    | Thai classical (ranat) | 100 | palace, temple courtyard |
+| 41 | Lagos Sunrise      | afrobeat           | 112 | market city, open world travel |
+| 42 | Dusty Boots        | bluegrass          | 132 | farm, county fair, train ride |
+| 43 | Sunday Choir       | gospel, 12/8       | 81  | revival, hub town, happy ending |
+| 44 | Temple Bronze      | gamelan            | 92  | island temple, puzzle shrine |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
