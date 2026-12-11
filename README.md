@@ -13,6 +13,17 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 03 | Last Wave          | battle, intense    | 150 | combat, boss wave, countdown |
 | 04 | Paper Lanterns     | calm, warm         | 66  | village, shop, save room     |
 | 05 | Hollow Stairs      | dungeon, dark, 6/8 | 84  | dungeon, cave, mystery       |
+| 06 | Dead Lot           | action, tense      | 124 | survival run, waves          |
+| 07 | Neon Drive         | synthwave          | 100 | racing, night city           |
+| 08 | Sunday Market      | bossa nova         | 136 | shop, cafe, casual puzzle    |
+| 09 | Rooftop Jazz       | jazz, swing        | 120 | lounge, detective, level map |
+| 10 | Tide Pool          | ambient            | 60  | title screen, pause, underwater |
+| 11 | Brass Knuckle      | funk               | 104 | heist, sports, upgrade shop  |
+| 12 | Rice Field Morning | folk, pentatonic   | 96  | farm, village, travel map    |
+| 13 | Overclock          | drum & bass        | 172 | chase, speedrun, timer level |
+| 14 | Toy March          | march              | 116 | kids game, tutorial          |
+| 15 | Music Box Waltz    | waltz, eerie, 3/4  | 144 | haunted house, puzzle room   |
+| 16 | Gold Rush          | house              | 122 | reward screen, endless runner |
 
 Open `index.html` through any static server to listen (ES modules do not load from `file://`):
 
@@ -20,7 +31,7 @@ Open `index.html` through any static server to listen (ES modules do not load fr
 python3 -m http.server 8000
 ```
 
-The page can also render any track to a WAV file in the browser.
+The page filters tracks by style, renders any track to a WAV file in the browser, and has a pad for every sound effect.
 
 ## Use a track in your page
 
@@ -37,13 +48,33 @@ The page can also render any track to a WAV file in the browser.
 
 | Call                          | What it does                                                        |
 | ----------------------------- | ------------------------------------------------------------------- |
-| `createPlayer()`              | Makes a player. One track at a time; the track loops.               |
+| `createPlayer(opts)`          | Makes a player. One track at a time; the track loops. Pass `{ context, destination }` to play inside your own AudioContext (a game's); `fadeIn` in seconds. |
 | `player.play(track)`          | Starts a track (stops the current one first).                       |
-| `player.stop()`               | Stops with a short fade.                                            |
+| `player.stop(fade)`           | Stops with a fade (seconds). A shared context stays open.           |
 | `player.setVolume(0..1)`      | Master volume.                                                      |
 | `player.position()`           | `{ bar, loop, section }` for what is sounding now.                  |
 | `player.analyser`             | An `AnalyserNode` for visualizers.                                  |
 | `renderWav(track, { loops })` | Renders offline and resolves to a 16-bit stereo WAV `Blob`.         |
+
+## Sound effects
+
+```js
+import { createSfx } from './src/sfx.js';
+
+const ctx = new AudioContext();
+const sfx = createSfx(ctx);   // or createSfx(ctx, yourVolumeGain)
+sfx.explosion();
+sfx.coin({ v: 0.5 });         // v scales the volume
+```
+
+| Group  | Sounds                                                                       |
+| ------ | ---------------------------------------------------------------------------- |
+| ui     | click, tick, confirm, back, error, equip                                     |
+| pickup | coin, gem, heal, powerup                                                     |
+| combat | shot, laser, hit, kill, hurt, impact, explosion, dash, jump, missile         |
+| event  | levelup, unlock, alarm, win, lose                                            |
+
+Each sound is a few nodes that free themselves, so they are cheap enough to fire many times a second. Throttle the busiest ones (shots, kills) in your game anyway.
 
 ## Track format
 
@@ -53,7 +84,8 @@ A track is a plain object:
 export default {
   id: 'my-track', title: 'My Track', bpm: 120,
   swing: 0,            // 0..0.3, delays every second 16th
-  stepsPerBar: 16,     // 12 gives 6/8
+  stepsPerBar: 16,     // 12 gives 6/8 or 3/4, or a triplet grid for swing
+  displayBpm: 120,     // optional: the tempo to show when bpm counts triplets
   master: { tone: 5200, reverb: 0.5, wobble: false, crackle: 0 },
   instruments: {
     keys: { type: 'epiano' },

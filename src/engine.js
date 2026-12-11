@@ -50,14 +50,15 @@ class Session {
     this.g = g;
 
     // master chain: (tape wobble) -> lowpass -> soft saturation -> compressor -> out
+    this.loops = [];
     this.bus = g(1);
     let head = this.bus;
     if (m.wobble) {
       const w = ctx.createDelay(0.05); w.delayTime.value = 0.012;
       const wow = ctx.createOscillator(); wow.frequency.value = 0.35;
-      wow.connect(g(0.0012)).connect(w.delayTime); wow.start();
+      wow.connect(g(0.0012)).connect(w.delayTime); wow.start(); this.loops.push(wow);
       const fl = ctx.createOscillator(); fl.frequency.value = 3.1;
-      fl.connect(g(0.00015)).connect(w.delayTime); fl.start();
+      fl.connect(g(0.00015)).connect(w.delayTime); fl.start(); this.loops.push(fl);
       head.connect(w); head = w;
     }
     const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = m.tone;
@@ -88,6 +89,7 @@ class Session {
       const cr = ctx.createBufferSource(); cr.buffer = this.crackleBuffer(); cr.loop = true;
       const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
       cr.connect(hp).connect(g(m.crackle)).connect(this.bus); cr.start();
+      this.loops.push(cr);
     }
 
     // one channel per instrument
@@ -99,7 +101,7 @@ class Session {
       if (def.echo) ch.connect(g(def.echo)).connect(this.echo);
       if (def.tremolo) {
         const lfo = ctx.createOscillator(); lfo.frequency.value = def.tremoloRate || 4.3;
-        lfo.connect(g(def.tremolo)).connect(ch.gain); lfo.start();
+        lfo.connect(g(def.tremolo)).connect(ch.gain); lfo.start(); this.loops.push(lfo);
       }
       this.ch[name] = ch;
     }
@@ -289,7 +291,11 @@ class Session {
   }
 
   start(t0) { this.step = 0; this.next = t0; this.marks = []; }
+  /** Stops the sources that run for the whole track (LFOs, crackle). */
+  dispose(at) { for (const o of this.loops) try { o.stop(at); } catch (e) {} this.loops = []; }
   pump(until, limit = Infinity) {
+    // after a stall (background tab, long frame) skip the missed steps instead of playing them all at once
+    if (limit === Infinity) while (this.next < this.ctx.currentTime) { this.step++; this.next += this.stepDur; }
     while (this.next < until && this.step < limit) {
       this.scheduleStep(this.step, this.next);
       this.step++; this.next += this.stepDur;
@@ -297,33 +303,44 @@ class Session {
   }
 }
 
-/** Live player. One track at a time; the track loops until stop(). */
-export function createPlayer() {
+/**
+ * Live player. One track at a time; the track loops until stop().
+ * Options: context and destination to play inside an existing AudioContext (a game's), fadeIn in seconds.
+ * Without a context the player makes its own and closes it on stop().
+ */
+export function createPlayer({ context = null, destination = null, fadeIn = 0 } = {}) {
   let ctx = null, session = null, timer = null, out = null, analyser = null, volume = 0.8, last = null, current = null;
   return {
     get playing() { return !!timer; },
     get track() { return current; },
     get analyser() { return analyser; },
-    play(track) {
-      this.stop();
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      out = ctx.createGain(); out.gain.value = volume;
+    play(track, opts = {}) {
+      this.stop(0.05);
+      ctx = context || new (window.AudioContext || window.webkitAudioContext)();
+      const fade = opts.fadeIn ?? fadeIn;
+      out = ctx.createGain();
+      out.gain.setValueAtTime(fade > 0 ? 0 : volume, ctx.currentTime);
+      if (fade > 0) out.gain.setTargetAtTime(volume, ctx.currentTime, fade / 3);
       analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.8;
-      out.connect(analyser).connect(ctx.destination);
+      out.connect(analyser).connect(destination || ctx.destination);
       session = new Session(ctx, track, out);
       session.start(ctx.currentTime + 0.12);
       const pump = () => session.pump(ctx.currentTime + 0.15);
       pump(); timer = setInterval(pump, 25);
       current = track; last = null;
     },
-    stop() {
+    /** Stops with a fade (seconds). A shared context stays open; the player's own context is closed. */
+    stop(fade = 0.12) {
       if (!timer) return;
       clearInterval(timer); timer = null;
-      const c = ctx; out.gain.setTargetAtTime(0, c.currentTime, 0.04);
-      setTimeout(() => c.close(), 250);
+      const c = ctx, o = out, own = !context, s = session;
+      o.gain.cancelScheduledValues(c.currentTime);
+      o.gain.setTargetAtTime(0, c.currentTime, Math.max(fade, 0.01) / 3);
+      s.dispose(c.currentTime + fade + 3);
+      setTimeout(() => { if (own) c.close(); else o.disconnect(); }, fade * 1000 + 3200);
       ctx = session = analyser = current = last = null;
     },
-    setVolume(v) { volume = v; if (out) out.gain.setTargetAtTime(v, ctx.currentTime, 0.03); },
+    setVolume(v, ramp = 0.1) { volume = v; if (out) out.gain.setTargetAtTime(v, ctx.currentTime, ramp / 3); },
     /** { bar, loop, section } for what is sounding right now, or null. */
     position() {
       if (!session) return null;

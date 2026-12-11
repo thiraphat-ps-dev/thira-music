@@ -43,6 +43,18 @@
   .btn:disabled { opacity: .45; cursor: default; }
   .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 10px; overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .chip { font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--dim); cursor: pointer; }
+  .chip:hover { color: var(--text); }
+  .chip[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+  h2 { font-size: 18px; font-weight: 600; margin: 44px 0 6px; color: var(--accent); }
+  .sub2 { color: var(--dim); margin: 0 0 16px; font-size: 13px; }
+  .sfx { display: grid; gap: 14px; }
+  .sfx h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .sfx .pads { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pad { font: inherit; font-size: 13px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .pad:hover { border-color: #4a4460; }
+  .pad:active, .pad.hit { border-color: var(--accent); color: var(--accent); }
   .foot { margin-top: 28px; color: #6f6786; font-size: 12px; }
   .foot a { color: var(--dim); }
 </style>
@@ -52,7 +64,12 @@
   <div class="tag">thira-music</div>
   <h1>Game music written as code</h1>
   <p class="lede">Original tracks for games and web pages. Every sound is synthesized live with Web Audio: no samples, no audio files. Each track is a small data file you can read and edit.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by style"></div>
   <ol id="list"></ol>
+
+  <h2 id="sfx-h">Sound effects</h2>
+  <p class="sub2">Short sounds for game events and UI, made the same way. Press one to hear it.</p>
+  <div class="sfx" id="sfx" aria-labelledby="sfx-h"></div>
   <p class="foot">Part of the thira family: <a href="https://github.com/thiraphat-ps-dev/thira-games">thira-games</a> · <a href="https://github.com/thiraphat-ps-dev/thira-tools">thira-tools</a> · <a href="https://github.com/thiraphat-ps-dev/thira-ui">thira-ui</a> · <a href="https://github.com/thiraphat-ps-dev/thira-icons">thira-icons</a> · <a href="https://github.com/thiraphat-ps-dev/thira-sans">thira-sans</a></p>
 </main>
 
@@ -70,6 +87,7 @@
 
 <script type="module">
 import { createPlayer, renderWav, renderBuffer, trackSeconds, trackBars } from './src/engine.js';
+import { createSfx, SFX_GROUPS } from './src/sfx.js';
 import tracks from './tracks/index.js';
 
 const $ = id => document.getElementById(id);
@@ -83,13 +101,52 @@ tracks.forEach((t, i) => {
   b.className = 'track'; b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.id = t.id;
   b.innerHTML = `<span class="icon" aria-hidden="true">▶</span>
     <span><span class="title"></span><br><span class="sub"></span></span>
-    <span class="len">${fmt(trackSeconds(t))}<br>${t.bpm} BPM</span>`;
+    <span class="len">${fmt(trackSeconds(t))}<br>${t.displayBpm || t.bpm} BPM</span>`;
   b.querySelector('.title').textContent = String(i + 1).padStart(2, '0') + '  ' + t.title;
   b.querySelector('.sub').textContent = t.mood.join(' · ') + ' — ' + t.use;
   b.setAttribute('aria-label', (player.track === t ? 'Stop ' : 'Play ') + t.title);
   b.addEventListener('click', () => toggle(t));
+  li.dataset.style = t.mood[0];
   li.append(b); list.append(li);
 });
+
+// style filter: one chip per first mood word
+const chips = $('chips'), styles = ['all', ...new Set(tracks.map(t => t.mood[0]))];
+let style = 'all';
+for (const st of styles) {
+  const c = document.createElement('button');
+  c.type = 'button'; c.className = 'chip'; c.textContent = st === 'all' ? 'All ' + tracks.length : st;
+  c.setAttribute('aria-pressed', st === style);
+  c.addEventListener('click', () => {
+    style = st;
+    for (const x of chips.children) x.setAttribute('aria-pressed', x === c);
+    for (const li of list.children) li.hidden = st !== 'all' && li.dataset.style !== st;
+  });
+  chips.append(c);
+}
+
+// sound effect pads
+let sfxCtx = null, sfx = null;
+const sfxBox = $('sfx');
+for (const [group, names] of Object.entries(SFX_GROUPS)) {
+  const sec = document.createElement('div'), h = document.createElement('h3'), pads = document.createElement('div');
+  h.textContent = group; pads.className = 'pads';
+  for (const n of names) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pad'; b.textContent = n;
+    b.addEventListener('click', () => {
+      if (!sfxCtx) {
+        sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const g = sfxCtx.createGain(); g.gain.value = +$('vol').value; g.connect(sfxCtx.destination);
+        sfx = createSfx(sfxCtx, g); window.thiraMusic.sfx = sfx; window.thiraMusic.sfxGain = g;
+      }
+      sfxCtx.resume(); sfx[n]();
+      b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 150);
+    });
+    pads.append(b);
+  }
+  sec.append(h, pads); sfxBox.append(sec);
+}
 
 function toggle(t) {
   if (player.track === t) player.stop(); else { player.play(t); selected = t; }
@@ -107,7 +164,7 @@ function refresh() {
   $('wav').disabled = !selected;
 }
 
-$('vol').addEventListener('input', e => player.setVolume(+e.target.value));
+$('vol').addEventListener('input', e => { player.setVolume(+e.target.value); if (window.thiraMusic.sfxGain) window.thiraMusic.sfxGain.gain.value = +e.target.value; });
 $('wav').addEventListener('click', async () => {
   const t = selected, btn = $('wav');
   btn.disabled = true; btn.textContent = 'Rendering…';
