@@ -67,6 +67,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 57 | Window Rain        | chillhop, rainy    | 84  | rainy room, study, idle menu |
 | 58 | Lute and Lantern   | medieval, 6/8      | 90  | tavern, castle town, RPG inn |
 | 59 | Ramwong Evening    | ramwong (Thai circle dance) | 112 | temple fair, garden party |
+| 60 | Snow Globe         | winter, festive    | 104 | snow level, holiday event    |
+| 61 | Coral Bubbles      | underwater, playful | 92 | reef level, aquarium         |
+| 62 | Canopy Drums       | jungle, adventure  | 110 | jungle level, lost temple    |
+| 63 | Cathedral of Ash   | final boss, gothic | 138 | final boss, last stand       |
+| 64 | Sugar Rush         | candy pop          | 132 | candy level, match-3 game    |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

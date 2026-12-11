@@ -61,6 +61,11 @@ import starterPistol from './starter-pistol.js';
 import windowRain from './window-rain.js';
 import luteAndLantern from './lute-and-lantern.js';
 import ramwongEvening from './ramwong-evening.js';
+import snowGlobe from './snow-globe.js';
+import coralBubbles from './coral-bubbles.js';
+import canopyDrums from './canopy-drums.js';
+import cathedralOfAsh from './cathedral-of-ash.js';
+import sugarRush from './sugar-rush.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -75,4 +80,5 @@ export default [
   shadowVent, gearLogic, orbitHall, dholRush, plazaCumbia,
   kantrumSurin, mirrorBall, steelFurnace, quietLetters, cornerShop,
   barrelHop, starterPistol, windowRain, luteAndLantern, ramwongEvening,
+  snowGlobe, coralBubbles, canopyDrums, cathedralOfAsh, sugarRush,
 ];
