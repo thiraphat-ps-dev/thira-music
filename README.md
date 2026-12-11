@@ -57,6 +57,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 47 | Orbit Hall         | space, Lydian      | 84  | star map, spaceship hub      |
 | 48 | Dhol Rush          | bhangra            | 100 | wedding party, festival race |
 | 49 | Plaza Cumbia       | cumbia             | 96  | town square, dance minigame  |
+| 50 | Surin Nights       | kantrum (southern Isan) | 118 | Isan village night, festival dance |
+| 51 | Mirror Ball        | 80s synth-pop      | 118 | arcade, roller rink, retro menu |
+| 52 | Steel Furnace      | industrial         | 128 | factory level, robot boss, boss rush |
+| 53 | Quiet Letters      | piano ballad       | 72  | memories, credits, farewell  |
+| 54 | Corner Shop        | shop, cheerful     | 116 | item shop, upgrade menu, merchant |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

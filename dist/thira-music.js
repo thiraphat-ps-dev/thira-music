@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: andalusian-fire, brass-knuckle, carnival-gate, cellar-door, concrete-kings, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dusty-boots, fault-line, gear-logic, gold-rush, golden-pavilion, harbor-lights, high-noon, hillside-jig, hollow-stairs, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, lagos-sunrise, last-banner, last-wave, luk-thung-bus-stop, molam-night-fair, music-box-waltz, neon-drive, neon-overdrive, orbit-hall, overclock, paper-lanterns, phin-moonlight, pixel-parade, plaza-cumbia, porch-light, red-corridor, rice-field-morning, rooftop-jazz, salt-and-rope, sand-kings, shadow-vent, skankin-pier, sunday-choir, sunday-market, temple-bronze, tide-pool, toy-march */
+   Tracks: andalusian-fire, brass-knuckle, carnival-gate, cellar-door, concrete-kings, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dusty-boots, fault-line, gear-logic, gold-rush, golden-pavilion, harbor-lights, high-noon, hillside-jig, hollow-stairs, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, lagos-sunrise, last-banner, last-wave, luk-thung-bus-stop, mirror-ball, molam-night-fair, music-box-waltz, neon-drive, neon-overdrive, orbit-hall, overclock, paper-lanterns, phin-moonlight, pixel-parade, plaza-cumbia, porch-light, quiet-letters, red-corridor, rice-field-morning, rooftop-jazz, salt-and-rope, sand-kings, shadow-vent, skankin-pier, steel-furnace, sunday-choir, sunday-market, temple-bronze, tide-pool, toy-march */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -798,6 +798,54 @@ return {
     { name: 'verse', bars: 8, prog: ['Fm', 'Db', 'Bbm', 'C'], parts: { bell: { notes: BELL }, pad: PAD, sub: B808 }, drums: DRUMS },
     { name: 'break', bars: 4, prog: ['Fm', 'Db', 'Bbm', 'C'], parts: { bell: { notes: BELL, octave: -1 }, sub: B808 }, drums: { hat: 'x.......x.......x.......x.......' } },
     { name: 'verse, again', bars: 8, prog: ['Fm', 'Db', 'Bbm', 'C'], parts: { bell: { notes: BELL }, pad: PAD, sub: B808 }, drums: DRUMS },
+  ],
+};
+
+})();
+
+tracks["corner-shop"] = (() => {
+// Corner Shop — a cheerful shop theme in F: bouncy bass, glockenspiel melody, ukulele strums, a light shaker. Loops seamlessly.
+
+const UKE = { comp: [[0, 2, 0.9], [3, 1, 0.6], [4, 2, 0.8], [8, 2, 0.9], [11, 1, 0.6], [12, 2, 0.8]], strum: 0.012 };
+const BASS = { line: [[0, 0, 2, 1], [4, 7, 2, 0.8], [8, 12, 2, 0.9], [12, 7, 2, 0.8]] };
+const SHAKE = { hat: 'x.xox.xox.xox.xo', kick: 'x.......x.......' };
+
+const GLOCK = [
+  [[0, 'C6', 2], [2, 'A5', 2], [4, 'F5', 2], [6, 'A5', 2], [8, 'C6', 4], [12, 'D6', 4]],
+  [[0, 'C6', 2], [2, 'Bb5', 2], [4, 'G5', 2], [6, 'Bb5', 2], [8, 'A5', 8]],
+  [[0, 'G5', 2], [2, 'A5', 2], [4, 'Bb5', 2], [6, 'D6', 2], [8, 'C6', 4], [12, 'A5', 4]],
+  [[0, 'G5', 2], [2, 'E5', 2], [4, 'C5', 2], [6, 'E5', 2], [8, 'F5', 8]],
+];
+const PROG = ['F', 'Bb', 'Gm', 'C'];
+
+return {
+  id: 'corner-shop',
+  title: 'Corner Shop',
+  mood: ['shop', 'cheerful'],
+  use: 'item shop, upgrade menu, merchant',
+  key: 'F major',
+  bpm: 116,
+  swing: 0.1,
+  humanize: 0.004,
+  master: { tone: 9000, drive: 1, duck: 0, reverb: 0.35, reverbTime: 1.5, drumTone: 8000 },
+  kit: {
+    kick: { from: 100, to: 50, sweep: 0.05, decay: 0.2, level: 0.6 },
+    hat: { freq: 6000, level: 0.16, decay: 0.04 },
+  },
+  instruments: {
+    uke: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'square', gain: 0.2 }], cutoff: 2400, filterEnv: 2500, filterDecay: 0.03, env: [0.002, 0.18, 0.1, 0.08], level: 0.3, pan: -0.2 },
+    bass: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sine', gain: 0.6 }], cutoff: 700, env: [0.004, 0.2, 0.3, 0.08], level: 0.32 },
+    glock: { type: 'epiano', ratio: 5, index: 0.6, decay: 0.6, sustain: 0.08, release: 0.5, level: 0.31, reverb: 0.4, pan: 0.2 },
+  },
+  chords: {
+    F: ['F2', 'F3', 'A3', 'C4'],
+    Bb: ['Bb1', 'F3', 'Bb3', 'D4'],
+    Gm: ['G1', 'G3', 'Bb3', 'D4'],
+    C: ['C2', 'E3', 'G3', 'C4'],
+  },
+  sections: [
+    { name: 'welcome', bars: 8, prog: PROG, parts: { uke: UKE, bass: BASS, glock: { notes: GLOCK } }, drums: SHAKE },
+    { name: 'browsing', bars: 8, prog: PROG, parts: { uke: UKE, bass: BASS, glock: { notes: GLOCK, octave: -1 } }, drums: SHAKE },
   ],
 };
 
@@ -1903,6 +1951,54 @@ return {
 
 })();
 
+tracks["kantrum-surin"] = (() => {
+// Surin Nights — an original tune in the style of kantrum (southern Isan, Khmer-Thai): a bowed tro fiddle with slides,
+// skor drums in a steady trot, ching and chap, a plucked kse diev-like drone, on an A minor pentatonic.
+
+const DRONE = { arp: '0...0...0...0...', len: 3.5 };
+const BASS = { line: [[0, 0, 3, 1], [6, 7, 2, 0.7], [8, 0, 3, 0.9], [14, 7, 2, 0.7]] };
+const SKOR = { tom: ['l.m.l.m.l.mml.m.', 'l.m.l.m.l.m.hhmm'], hat: 'O...x...O...x...', kick: 'X.......X.......' };
+
+const TRO = [
+  [[0, 'E5', 3], [3, 'D5', 1], [4, 'C5', 2], [6, 'D5', 2], [8, 'E5', 2], [10, 'G5', 2], [12, 'E5', 4]],
+  [[0, 'D5', 2], [2, 'C5', 2], [4, 'A4', 4], [8, 'C5', 2], [10, 'D5', 2], [12, 'A4', 4]],
+  [[0, 'A5', 3], [3, 'G5', 1], [4, 'E5', 2], [6, 'G5', 2], [8, 'A5', 2], [10, 'C6', 2], [12, 'A5', 4]],
+  [[0, 'G5', 2], [2, 'E5', 2], [4, 'D5', 2], [6, 'C5', 2], [8, 'A4', 8]],
+];
+const PROG = ['Am', 'G', 'Am', 'Am'];
+
+return {
+  id: 'kantrum-surin',
+  title: 'Surin Nights',
+  mood: ['kantrum', 'thai', 'trance-like'],
+  use: 'Isan village night, ritual, festival dance',
+  key: 'A minor pentatonic',
+  bpm: 118,
+  humanize: 0.006,
+  master: { tone: 8500, drive: 1.2, duck: 0, reverb: 0.5, reverbTime: 2, echoSteps: 3, echoFeedback: 0.25, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 50, sweep: 0.07, decay: 0.3, level: 0.6 },
+    hat: { freq: 6500, level: 0.08, decay: 0.03, open: 0.4 },
+    tom: { from: 150, to: 95, decay: 0.22, level: 0.4, skin: 0.2 },
+  },
+  instruments: {
+    tro: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'sawtooth', detune: 9, gain: 0.5 }], cutoff: 2200, q: 2.5, env: [0.06, 0.2, 0.85, 0.12], level: 0.28, vibrato: { rate: 6, depth: 0.016, delay: 0.1 }, reverb: 0.4, gate: 0.95 },
+    drone: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.3 }], cutoff: 1400, filterEnv: 2000, filterDecay: 0.06, env: [0.002, 0.8, 0.2, 0.5], level: 0.2, reverb: 0.4, pan: -0.3 },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 500, env: [0.01, 0.3, 0.6, 0.1], level: 0.2 },
+  },
+  chords: {
+    Am: ['A1', 'A3', 'E4'],
+    G: ['G1', 'G3', 'D4'],
+  },
+  sections: [
+    { name: 'call', bars: 4, prog: PROG, parts: { drone: DRONE, tro: { notes: TRO.slice(2) } } },
+    { name: 'trot', bars: 8, prog: PROG, parts: { drone: DRONE, bass: BASS, tro: { notes: TRO } }, drums: SKOR },
+    { name: 'trot, higher', bars: 8, prog: PROG, parts: { drone: DRONE, bass: BASS, tro: { notes: TRO, octave: 1 } }, drums: SKOR },
+  ],
+};
+
+})();
+
 tracks["lagos-sunrise"] = (() => {
 // Lagos Sunrise — afrobeat in A minor: interlocking guitars, a long bass ostinato, horn riffs, shekere and busy toms.
 
@@ -2142,6 +2238,57 @@ return {
     { name: 'intro', bars: 4, prog: ['Dm', 'C', 'A', 'Dm'], parts: { reed: REED, bass: BASS, trumpet: { notes: [[[0, 'D5', 2], [2, 'F5', 2], [4, 'A5', 4], [8, 'G5', 2], [10, 'F5', 2], [12, 'E5', 4]], [[0, 'D5', 16]]] } }, drums: BONGO },
     { name: 'verse', bars: 8, prog: PROG, parts: { reed: REED, bass: BASS, voice: { notes: VOICE }, trumpet: { notes: TRUMPET } }, drums: BONGO },
     { name: 'verse, again', bars: 8, prog: PROG, parts: { reed: REED, bass: BASS, voice: { notes: VOICE, octave: 1 }, trumpet: { notes: TRUMPET } }, drums: BONGO },
+  ],
+};
+
+})();
+
+tracks["mirror-ball"] = (() => {
+// Mirror Ball — 80s synth-pop in C# minor: gated-reverb snare, sequenced octave bass, bright poly-synth chords, a hooky lead.
+
+const SEQ = { line: '0c0c0c0c0c0c0c0c', len: 0.8 };
+const CHORDS = { comp: [[0, 3, 0.9], [6, 2, 0.7], [10, 4, 0.9]] };
+const DRUMS = { kick: 'X.......X.X.....', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.' };
+const FILL = { tom: '........hhmmllll', snare: '....X...........' };
+
+const HOOK = [
+  [[0, 'G#5', 2], [2, 'E5', 2], [4, 'C#5', 2], [6, 'E5', 2], [8, 'G#5', 4], [12, 'F#5', 2], [14, 'E5', 2]],
+  [[0, 'F#5', 2], [2, 'E5', 2], [4, 'D#5', 2], [6, 'E5', 2], [8, 'B4', 8]],
+  [[0, 'A5', 2], [2, 'G#5', 2], [4, 'E5', 2], [6, 'C#5', 2], [8, 'E5', 4], [12, 'F#5', 4]],
+  [[0, 'G#5', 12], [12, 'D#5', 4]],
+];
+const PROG = ['C#m', 'A', 'E', 'B'];
+
+return {
+  id: 'mirror-ball',
+  title: 'Mirror Ball',
+  mood: ['synth-pop', '80s'],
+  use: 'arcade, roller rink, retro menu',
+  key: 'C# minor',
+  bpm: 118,
+  humanize: 0.001,
+  master: { tone: 10000, drive: 1.3, duck: 0.3, reverb: 0.6, reverbTime: 1.2, echoSteps: 3, drumTone: 11000 },
+  kit: {
+    kick: { from: 130, to: 48, sweep: 0.05, decay: 0.25, level: 0.95 },
+    snare: { freq: 1600, q: 0.6, level: 0.55, decay: 0.3, body: 190, bodyLevel: 0.3, late: 0 },
+    hat: { freq: 8500, level: 0.07, decay: 0.03 },
+    tom: { from: 220, to: 110, decay: 0.3, level: 0.5 },
+  },
+  instruments: {
+    seq: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'square', gain: 0.5 }], cutoff: 800, filterEnv: 1500, filterDecay: 0.05, q: 3, env: [0.002, 0.1, 0.5, 0.04], level: 0.14, duck: true },
+    poly: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -9 }, { wave: 'pulse25', detune: 9 }], cutoff: 3200, filterEnv: 1500, filterDecay: 0.2, env: [0.01, 0.3, 0.6, 0.2], level: 0.155, reverb: 0.4, pan: -0.2, duck: true },
+    lead: { type: 'synth', oscs: [{ wave: 'square' }, { wave: 'sawtooth', gain: 0.5, detune: 7 }], cutoff: 3500, env: [0.01, 0.3, 0.8, 0.12], level: 0.24, vibrato: { rate: 5.5, depth: 0.005, delay: 0.3 }, echo: 0.35, reverb: 0.3, gate: 0.9, pan: 0.15 },
+  },
+  chords: {
+    'C#m': ['C#2', 'G#3', 'C#4', 'E4'],
+    A: ['A1', 'A3', 'C#4', 'E4'],
+    E: ['E2', 'G#3', 'B3', 'E4'],
+    B: ['B1', 'F#3', 'B3', 'D#4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG, parts: { seq: SEQ, poly: CHORDS }, drums: DRUMS, fill: FILL },
+    { name: 'verse', bars: 8, prog: PROG, parts: { seq: SEQ, lead: { notes: HOOK } }, drums: DRUMS, fill: FILL },
+    { name: 'chorus', bars: 8, prog: PROG, parts: { seq: SEQ, poly: CHORDS, lead: { notes: HOOK, octave: 1 } }, drums: DRUMS, fill: FILL },
   ],
 };
 
@@ -2815,6 +2962,56 @@ return {
 
 })();
 
+tracks["quiet-letters"] = (() => {
+// Quiet Letters — a piano ballad in Eb: broken-chord left hand, a singing right-hand melody, soft strings later.
+
+const LEFT = { arp: '0.1.2.1.0.1.2.1.', len: 2.5, octave: -1 };
+const STRINGS = { comp: [[0, 16, 0.7]] };
+const BASS = { line: [[0, 0, 16, 0.9]] };
+
+const RIGHT = [
+  [[0, 'G5', 4], [4, 'F5', 2], [6, 'Eb5', 2], [8, 'Bb5', 6], [14, 'G5', 2]],
+  [[0, 'Ab5', 6], [6, 'G5', 2], [8, 'F5', 4], [12, 'C5', 4]],
+  [[0, 'Eb5', 4], [4, 'F5', 2], [6, 'G5', 2], [8, 'C6', 4], [12, 'Bb5', 4]],
+  [[0, 'Ab5', 4], [4, 'G5', 2], [6, 'F5', 2], [8, 'G5', 8]],
+  [[0, 'G5', 4], [4, 'Bb5', 2], [6, 'Eb6', 2], [8, 'D6', 6], [14, 'C6', 2]],
+  [[0, 'C6', 6], [6, 'Bb5', 2], [8, 'Ab5', 4], [12, 'F5', 4]],
+  [[0, 'G5', 4], [4, 'Ab5', 2], [6, 'Bb5', 2], [8, 'F5', 4], [12, 'D5', 4]],
+  [[0, 'Eb5', 16]],
+];
+const PROG = ['Eb', 'Ab', 'Cm', 'Bb', 'Eb', 'Fm', 'Bb', 'Eb'];
+
+return {
+  id: 'quiet-letters',
+  title: 'Quiet Letters',
+  mood: ['ballad', 'piano'],
+  use: 'memories, ending credits, farewell scene',
+  key: 'Eb major',
+  bpm: 72,
+  humanize: 0.01,
+  master: { tone: 7000, drive: 1, duck: 0, reverb: 0.7, reverbTime: 3 },
+  instruments: {
+    left: { type: 'epiano', ratio: 1, index: 0.6, decay: 2, sustain: 0.2, release: 0.6, level: 0.14, reverb: 0.5, pan: -0.15 },
+    right: { type: 'epiano', ratio: 1, index: 0.9, decay: 2.2, sustain: 0.25, release: 0.8, level: 0.26, reverb: 0.5, pan: 0.15 },
+    strings: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -8 }, { wave: 'sawtooth', detune: 8 }], cutoff: 1500, env: [1.2, 1, 0.85, 1.5], level: 0.088, vibrato: { rate: 5, depth: 0.004, delay: 0.5 }, reverb: 0.8 },
+    bass: { type: 'synth', wave: 'sine', env: [0.05, 1, 0.6, 1], level: 0.18 },
+  },
+  chords: {
+    Eb: ['Eb2', 'Eb4', 'G4', 'Bb4'],
+    Ab: ['Ab1', 'Eb4', 'Ab4', 'C5'],
+    Cm: ['C2', 'Eb4', 'G4', 'C5'],
+    Bb: ['Bb1', 'D4', 'F4', 'Bb4'],
+    Fm: ['F1', 'F4', 'Ab4', 'C5'],
+  },
+  sections: [
+    { name: 'opening', bars: 4, prog: ['Eb', 'Ab', 'Bb', 'Eb'], parts: { left: LEFT } },
+    { name: 'letter', bars: 8, prog: PROG, parts: { left: LEFT, bass: BASS, right: { notes: RIGHT } } },
+    { name: 'reply', bars: 8, prog: PROG, parts: { left: LEFT, bass: BASS, strings: STRINGS, right: { notes: RIGHT } } },
+  ],
+};
+
+})();
+
 tracks["red-corridor"] = (() => {
 // Red Corridor — tango in A minor: marcato piano on every beat, a bandoneon lead, a 3-3-2 bass, staccato strings.
 
@@ -3198,6 +3395,51 @@ return {
     { name: 'horns', bars: 8, prog: PROG, parts: { guitar: UPS, organ: UPS, bass: BASS, horns: { notes: HORNS } }, drums: DRUMS, fill: FILL },
     { name: 'organ break', bars: 4, prog: PROG, parts: { organ: { comp: [[2, 1, 1], [6, 1, 0.9], [10, 1, 1], [12, 1, 0.8], [14, 1, 0.9]] }, bass: BASS }, drums: { kick: DRUMS.kick, hat: DRUMS.hat } },
     { name: 'horns, again', bars: 8, prog: PROG, parts: { guitar: UPS, organ: UPS, bass: BASS, horns: { notes: HORNS, octave: 1 } }, drums: DRUMS, fill: FILL },
+  ],
+};
+
+})();
+
+tracks["steel-furnace"] = (() => {
+// Steel Furnace — industrial in D minor: distorted machine bass, metallic clangs, stomping kick and clap, a cold siren lead.
+
+const MACHINE = { line: '0.00.0.00.00.0.3', len: 0.7 };
+const CLANG = { notes: [[[4, 'G#5', 1], [12, 'D6', 1]], [[4, 'G#5', 1], [10, 'A5', 1], [12, 'D6', 1]]] };
+const STOMP = { kick: 'X...X...X...X...', clap: '....X.......X...', hat: 'xxXxxxXxxxXxxxXx' };
+const SIREN = [
+  [[0, 'D5', 8], [8, 'F5', 8]],
+  [[0, 'E5', 8], [8, 'C#5', 8]],
+];
+const PROG = ['Dm', 'Dm', 'Bb', 'A'];
+
+return {
+  id: 'steel-furnace',
+  title: 'Steel Furnace',
+  mood: ['industrial', 'grinding'],
+  use: 'factory level, robot boss, boss rush',
+  key: 'D minor',
+  bpm: 128,
+  humanize: 0,
+  master: { tone: 9000, drive: 1.7, duck: 0.6, reverb: 0.35, reverbTime: 1.6, drumTone: 11000 },
+  kit: {
+    kick: { from: 150, to: 40, sweep: 0.04, decay: 0.22, level: 1 },
+    clap: { freq: 1600, level: 0.5, decay: 0.15 },
+    hat: { freq: 6000, level: 0.07, decay: 0.03 },
+  },
+  instruments: {
+    machine: { volume: 0.235, type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'square', detune: 10 }], cutoff: 700, filterEnv: 1500, filterDecay: 0.05, q: 4, env: [0.002, 0.1, 0.5, 0.03], level: 0.25, dist: 5, cab: 3000, duck: true },
+    clang: { type: 'epiano', ratio: 3.73, index: 2.5, decay: 0.4, sustain: 0.05, release: 0.4, level: 0.22, reverb: 0.4, echo: 0.3, pan: 0.3 },
+    siren: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -8 }, { wave: 'sawtooth', detune: 8 }], cutoff: 2400, q: 3, env: [0.3, 0.5, 0.85, 0.5], level: 0.14, vibrato: { rate: 3, depth: 0.012, delay: 0.3 }, reverb: 0.5, duck: true },
+  },
+  chords: {
+    Dm: ['D2', 'D3', 'F3', 'A3'],
+    Bb: ['Bb1', 'D3', 'F3', 'Bb3'],
+    A: ['A1', 'C#3', 'E3', 'A3'],
+  },
+  sections: [
+    { name: 'ignite', bars: 4, prog: PROG, parts: { machine: MACHINE, clang: CLANG }, drums: { kick: STOMP.kick, hat: STOMP.hat } },
+    { name: 'press', bars: 8, prog: PROG, parts: { machine: MACHINE, clang: CLANG, siren: { notes: SIREN } }, drums: STOMP },
+    { name: 'press, harder', bars: 8, prog: PROG, parts: { machine: MACHINE, clang: CLANG, siren: { notes: SIREN, octave: 1 } }, drums: STOMP },
   ],
 };
 

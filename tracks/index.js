@@ -51,6 +51,11 @@ import gearLogic from './gear-logic.js';
 import orbitHall from './orbit-hall.js';
 import dholRush from './dhol-rush.js';
 import plazaCumbia from './plaza-cumbia.js';
+import kantrumSurin from './kantrum-surin.js';
+import mirrorBall from './mirror-ball.js';
+import steelFurnace from './steel-furnace.js';
+import quietLetters from './quiet-letters.js';
+import cornerShop from './corner-shop.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -63,4 +68,5 @@ export default [
   skankinPier, andalusianFire, faultLine, saltAndRope, jadeRiver,
   goldenPavilion, lagosSunrise, dustyBoots, sundayChoir, templeBronze,
   shadowVent, gearLogic, orbitHall, dholRush, plazaCumbia,
+  kantrumSurin, mirrorBall, steelFurnace, quietLetters, cornerShop,
 ];
