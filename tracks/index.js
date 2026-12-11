@@ -56,6 +56,11 @@ import mirrorBall from './mirror-ball.js';
 import steelFurnace from './steel-furnace.js';
 import quietLetters from './quiet-letters.js';
 import cornerShop from './corner-shop.js';
+import barrelHop from './barrel-hop.js';
+import starterPistol from './starter-pistol.js';
+import windowRain from './window-rain.js';
+import luteAndLantern from './lute-and-lantern.js';
+import ramwongEvening from './ramwong-evening.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -69,4 +74,5 @@ export default [
   goldenPavilion, lagosSunrise, dustyBoots, sundayChoir, templeBronze,
   shadowVent, gearLogic, orbitHall, dholRush, plazaCumbia,
   kantrumSurin, mirrorBall, steelFurnace, quietLetters, cornerShop,
+  barrelHop, starterPistol, windowRain, luteAndLantern, ramwongEvening,
 ];

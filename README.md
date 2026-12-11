@@ -62,6 +62,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 52 | Steel Furnace      | industrial         | 128 | factory level, robot boss, boss rush |
 | 53 | Quiet Letters      | piano ballad       | 72  | memories, credits, farewell  |
 | 54 | Corner Shop        | shop, cheerful     | 116 | item shop, upgrade menu, merchant |
+| 55 | Barrel Hop         | polka              | 124 | beer hall, village fair, comedy chase |
+| 56 | Starter Pistol     | power pop          | 168 | opening credits, race start, hero montage |
+| 57 | Window Rain        | chillhop, rainy    | 84  | rainy room, study, idle menu |
+| 58 | Lute and Lantern   | medieval, 6/8      | 90  | tavern, castle town, RPG inn |
+| 59 | Ramwong Evening    | ramwong (Thai circle dance) | 112 | temple fair, garden party |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
