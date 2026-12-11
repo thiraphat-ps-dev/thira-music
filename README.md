@@ -77,6 +77,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 67 | Dust Road Song     | Thai songs-for-life folk rock | 100 | road trip, farmland |
 | 68 | Cassette Summer    | 90s string pop     | 104 | school days flashback, summer town |
 | 69 | Likay Stage        | likay (Thai folk opera) | 126 | village stage show, comedy scene |
+| 70 | Mall Fountain      | vaporwave          | 80  | empty mall, retro menu, surreal level |
+| 71 | Velvet Floor       | disco              | 120 | night club, dance battle     |
+| 72 | Slow Signal        | trip-hop, noir     | 82  | detective office, spy briefing |
+| 73 | Bit Crusher        | chiptune boss      | 168 | 8-bit boss fight, arcade final stage |
+| 74 | Saloon Keys        | honky-tonk piano   | 132 | saloon, poker table, frontier town |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

@@ -71,6 +71,11 @@ import noraTide from './nora-tide.js';
 import dustRoadSong from './dust-road-song.js';
 import cassette90s from './cassette-90s.js';
 import likayStage from './likay-stage.js';
+import mallFountain from './mall-fountain.js';
+import velvetFloor from './velvet-floor.js';
+import slowSignal from './slow-signal.js';
+import bitCrusher from './bit-crusher.js';
+import honkyTonk from './honky-tonk.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -87,4 +92,5 @@ export default [
   barrelHop, starterPistol, windowRain, luteAndLantern, ramwongEvening,
   snowGlobe, coralBubbles, canopyDrums, cathedralOfAsh, sugarRush,
   lannaMist, noraTide, dustRoadSong, cassette90s, likayStage,
+  mallFountain, velvetFloor, slowSignal, bitCrusher, honkyTonk,
 ];
