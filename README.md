@@ -76,6 +76,16 @@ sfx.coin({ v: 0.5 });         // v scales the volume
 
 Each sound is a few nodes that free themselves, so they are cheap enough to fire many times a second. Throttle the busiest ones (shots, kills) in your game anyway.
 
+## Single-file games
+
+A game that is one HTML file cannot import modules. Build one plain script with only the tracks it needs and paste it into a `<script>` tag; it sets a global `ThiraMusic`:
+
+```sh
+node scripts/build.mjs --tracks hollow-stairs,dead-lot,last-wave --out my-game-music.js
+```
+
+`dist/thira-music.js` is the same build with every track. [Horde Breaker](https://thiraphat-ps-dev.github.io/thira-games/games/horde-breaker/) plays this way: one player per track sharing the game's AudioContext, crossfaded by game state.
+
 ## Track format
 
 A track is a plain object:
