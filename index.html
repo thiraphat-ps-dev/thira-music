@@ -95,6 +95,16 @@ const player = createPlayer();
 const fmt = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 let selected = null;
 
+// first mood word -> group shown as a filter chip
+const GROUPS = {
+  Game: ['chiptune', 'battle', 'action', 'dungeon', 'march', 'metal', 'epic', 'horror'],
+  Chill: ['lofi', 'calm', 'ambient', 'bossa nova', 'jazz', 'waltz', 'acoustic', 'reggae'],
+  Dance: ['synthwave', 'funk', 'drum & bass', 'house', 'EDM', 'eurobeat', 'trap'],
+  World: ['folk', 'celtic', 'western', 'desert', 'phin', 'mor lam'],
+  Jingles: ['jingle'],
+};
+const groupOf = t => Object.keys(GROUPS).find(k => GROUPS[k].includes(t.mood[0])) || 'Other';
+
 const list = $('list');
 tracks.forEach((t, i) => {
   const li = document.createElement('li'), b = document.createElement('button');
@@ -106,16 +116,16 @@ tracks.forEach((t, i) => {
   b.querySelector('.sub').textContent = t.mood.join(' · ') + ' — ' + t.use;
   b.setAttribute('aria-label', (player.track === t ? 'Stop ' : 'Play ') + t.title);
   b.addEventListener('click', () => toggle(t));
-  li.dataset.style = t.mood[0];
+  li.dataset.style = groupOf(t);
   li.append(b); list.append(li);
 });
 
-// style filter: one chip per first mood word
-const chips = $('chips'), styles = ['all', ...new Set(tracks.map(t => t.mood[0]))];
+// style filter: one chip per group of styles, with a count
+const chips = $('chips'), styles = ['all', ...Object.keys(GROUPS).filter(gr => tracks.some(t => groupOf(t) === gr))];
 let style = 'all';
 for (const st of styles) {
   const c = document.createElement('button');
-  c.type = 'button'; c.className = 'chip'; c.textContent = st === 'all' ? 'All ' + tracks.length : st;
+  c.type = 'button'; c.className = 'chip'; c.textContent = (st === 'all' ? 'All' : st) + ' ' + tracks.filter(t => st === 'all' || groupOf(t) === st).length;
   c.setAttribute('aria-pressed', st === style);
   c.addEventListener('click', () => {
     style = st;
@@ -178,7 +188,7 @@ $('wav').addEventListener('click', async () => {
 const cv = $('viz'), g = cv.getContext('2d');
 function draw() {
   g.clearRect(0, 0, cv.width, cv.height);
-  if (!player.playing) return;
+  if (!player.playing) return refresh(); // one-shot jingles stop by themselves
   const pos = player.position(), t = player.track;
   if (pos) {
     const total = trackBars(t);

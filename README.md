@@ -2,7 +2,7 @@
 
 Original music for games and web pages, written as code. Every sound is synthesized live with the Web Audio API: no samples, no audio files, no dependencies, no build step.
 
-Each track is a small JavaScript data file (chords, patterns, melody). The engine is one file, about 360 lines.
+Each track is a small JavaScript data file (chords, patterns, melody). The engine is one file, about 420 lines.
 
 ## Tracks
 
@@ -24,6 +24,23 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 14 | Toy March          | march              | 116 | kids game, tutorial          |
 | 15 | Music Box Waltz    | waltz, eerie, 3/4  | 144 | haunted house, puzzle room   |
 | 16 | Gold Rush          | house              | 122 | reward screen, endless runner |
+| 17 | Iron Gate          | metal, heavy       | 150 | boss fight, arena, final level |
+| 18 | Island Time        | reggae, laid-back  | 76  | beach, island hub, fishing   |
+| 19 | Concrete Kings     | trap, dark         | 140 | city, street, character select |
+| 20 | Last Banner        | epic, orchestral   | 90  | opening, war map, final boss |
+| 21 | Hillside Jig       | celtic jig, 6/8    | 128 | adventure, forest, tavern    |
+| 22 | High Noon          | western, dusty     | 100 | desert town, duel, bounty board |
+| 23 | The Cellar Door    | horror, dread      | 60  | haunted level, dark corridor |
+| 24 | Neon Overdrive     | eurobeat, trance   | 155 | racing, drift, rhythm game   |
+| 25 | Sand Kings         | desert, Phrygian   | 92  | desert, ruins, bazaar, tomb  |
+| 26 | Drop Zone          | EDM, festival      | 128 | arena, high score chase, trailer |
+| 27 | Porch Light        | acoustic, warm     | 92  | home base, crafting, credits |
+| 28 | Phin Under the Moon | phin (Isan lute)  | 124 | village festival, night market |
+| 29 | Mor Lam Night Fair | mor lam, dance     | 142 | temple fair, festival stage  |
+
+Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
+
+Phin Under the Moon and Mor Lam Night Fair are original tunes in the style of Isan (northeast Thai) music: the phin, a plucked lute, over open-string drones; the khaen, a free-reed mouth organ, with its constant drone; minor-pentatonic melodies and ching-chap cymbals.
 
 Open `index.html` through any static server to listen (ES modules do not load from `file://`):
 
@@ -120,7 +137,11 @@ export default {
 
 Drum characters: `X` accent, `x` normal, `o` soft, `O` open hat, `.` rest.
 
-Instrument types: `epiano` (two-operator FM; raise `ratio` for bells) and `synth` (one or more oscillators, optional lowpass with envelope, ADSR, vibrato). Waves: `sine`, `triangle`, `square`, `sawtooth`, and `pulse12` / `pulse25` for chiptune.
+Drum lanes: `kick`, `snare`, `hat`, `crash`, `clap`, `tom` (characters `h` `m` `l` pick a high, mid or low tom) and `riser` (filtered noise that sweeps up over `kit.riser.len` bars, for builds). Tune any lane in `kit`, for example `kit: { tom: { from: 150, decay: 0.3 } }`.
+
+Set `loop: false` for a cue that plays once; `tail` is how long the player waits for the echo before it stops.
+
+Instrument types: `epiano` (two-operator FM; raise `ratio` for bells) and `synth` (one or more oscillators, optional lowpass with envelope, ADSR, vibrato). Waves: `sine`, `triangle`, `square`, `sawtooth`, and `pulse12` / `pulse25` for chiptune. Add `dist` (drive, about 2 to 10) for an amp-style distortion and `cab` for its cabinet lowpass; `volume` sets the channel level after the amp.
 
 ## License
 

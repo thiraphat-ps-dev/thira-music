@@ -22,7 +22,12 @@ const KIT = {
   snare: { freq: 1800, q: 0.7, level: 0.42, decay: 0.17, body: 200, bodyLevel: 0.2, late: 0.012 },
   hat: { freq: 7000, level: 0.13, decay: 0.04, open: 0.2 },
   crash: { freq: 5000, level: 0.2, decay: 1.2 },
+  tom: { from: 180, to: 90, decay: 0.35, level: 0.55, skin: 0.12 },
+  clap: { freq: 1300, level: 0.4, decay: 0.16 },
+  riser: { len: 4, level: 0.12, from: 300, to: 9000 },
 };
+// tom lane characters pick the drum: h high, m mid, l low (X x o O stay velocities on a mid tom)
+const TOM = { h: 1.45, m: 1, l: 0.68 };
 
 export const trackBars = track => track.sections.reduce((n, s) => n + s.bars, 0);
 export const trackSeconds = track => trackBars(track) * (track.stepsPerBar || 16) * 60 / track.bpm / 4;
@@ -93,9 +98,19 @@ class Session {
     }
 
     // one channel per instrument
-    this.ch = {};
+    this.ch = {}; this.inp = {};
     for (const [name, def] of Object.entries(track.instruments)) {
       const ch = g(def.volume ?? 1);
+      this.inp[name] = ch;
+      if (def.dist) {
+        // amp: drive into tanh, then a cabinet lowpass so the fizz stays out
+        const sh = ctx.createWaveShaper(), curve = new Float32Array(2048), k = def.dist;
+        for (let i = 0; i < 2048; i++) curve[i] = Math.tanh((i / 1023.5 - 1) * k) / Math.tanh(k);
+        sh.curve = curve; sh.oversample = '2x';
+        const cab = ctx.createBiquadFilter(); cab.type = 'lowpass'; cab.frequency.value = def.cab || 3400; cab.Q.value = 0.8;
+        sh.connect(cab).connect(ch);
+        this.inp[name] = sh;
+      }
       ch.connect(def.duck ? this.duck : this.bus);
       if (def.reverb) ch.connect(g(def.reverb)).connect(this.verb);
       if (def.echo) ch.connect(g(def.echo)).connect(this.echo);
@@ -144,8 +159,8 @@ class Session {
     const def = this.tr.instruments[name];
     if (!def) return;
     dur *= def.gate ?? 1;
-    if (def.type === 'epiano') this.epiano(def, this.ch[name], t, m, dur, vel);
-    else this.synth(def, this.ch[name], t, m, dur, vel);
+    if (def.type === 'epiano') this.epiano(def, this.inp[name], t, m, dur, vel);
+    else this.synth(def, this.inp[name], t, m, dur, vel);
   }
 
   // FM pair: the modulation index decays, so the attack is bright and the tail is round
@@ -214,7 +229,7 @@ class Session {
     src.start(t, Math.random() * 0.5); src.stop(t + decay + 0.02);
   }
   drum(lane, t, ch) {
-    const ctx = this.ctx, k = this.kit[lane], vel = VEL[ch];
+    const ctx = this.ctx, k = this.kit[lane], vel = lane === 'tom' && TOM[ch] ? 1 : VEL[ch];
     if (!k || !vel) return;
     if (lane === 'kick') {
       const o = ctx.createOscillator(), amp = ctx.createGain();
@@ -236,6 +251,25 @@ class Session {
       this.noiseHit(t, 'highpass', k.freq, 0.5, k.level * vel, ch === 'O' ? k.open : k.decay);
     } else if (lane === 'crash') {
       this.noiseHit(t, 'highpass', k.freq, 0.5, k.level * vel, k.decay);
+    } else if (lane === 'tom') {
+      const f = k.from * (TOM[ch] || 1), o = ctx.createOscillator(), amp = ctx.createGain();
+      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * k.to / k.from, t + k.decay * 0.6);
+      amp.gain.setValueAtTime(k.level * vel, t); amp.gain.exponentialRampToValueAtTime(0.001, t + k.decay);
+      o.connect(amp).connect(this.drums); o.start(t); o.stop(t + k.decay + 0.02);
+      if (k.skin) this.noiseHit(t, 'bandpass', f * 6, 1, k.skin * vel, 0.05);
+    } else if (lane === 'clap') {
+      // three quick bursts then the tail
+      for (let i = 0; i < 3; i++) this.noiseHit(t + i * 0.011, 'bandpass', k.freq, 1.2, k.level * vel * 0.7, 0.02);
+      this.noiseHit(t + 0.033, 'bandpass', k.freq, 1, k.level * vel, k.decay);
+    } else if (lane === 'riser') {
+      // filtered noise sweeping up over k.len bars, cut at the end
+      const dur = k.len * this.spb * this.stepDur, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), amp = ctx.createGain();
+      src.buffer = this.noise; src.loop = true;
+      f.type = 'bandpass'; f.Q.value = 2.5;
+      f.frequency.setValueAtTime(k.from, t); f.frequency.exponentialRampToValueAtTime(k.to, t + dur);
+      amp.gain.setValueAtTime(0.0001, t); amp.gain.exponentialRampToValueAtTime(k.level * vel, t + dur * 0.95);
+      amp.gain.linearRampToValueAtTime(0, t + dur);
+      src.connect(f).connect(amp).connect(this.drums); src.start(t); src.stop(t + dur + 0.02);
     }
   }
 
@@ -323,9 +357,14 @@ export function createPlayer({ context = null, destination = null, fadeIn = 0 } 
       if (fade > 0) out.gain.setTargetAtTime(volume, ctx.currentTime, fade / 3);
       analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.8;
       out.connect(analyser).connect(destination || ctx.destination);
-      session = new Session(ctx, track, out);
-      session.start(ctx.currentTime + 0.12);
-      const pump = () => session.pump(ctx.currentTime + 0.15);
+      const s = session = new Session(ctx, track, out);
+      s.start(ctx.currentTime + 0.12);
+      // loop: false plays the track once (jingles), then stops by itself
+      const limit = track.loop === false ? s.totalBars * s.spb : Infinity;
+      const pump = () => {
+        s.pump(ctx.currentTime + 0.15, limit);
+        if (s.step >= limit && ctx.currentTime > s.next + (track.tail ?? 1.5) && session === s) this.stop(0.3);
+      };
       pump(); timer = setInterval(pump, 25);
       current = track; last = null;
     },

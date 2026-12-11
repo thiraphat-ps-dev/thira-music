@@ -14,9 +14,29 @@ import overclock from './overclock.js';
 import toyMarch from './toy-march.js';
 import musicBoxWaltz from './music-box-waltz.js';
 import goldRush from './gold-rush.js';
+import ironGate from './iron-gate.js';
+import islandTime from './island-time.js';
+import concreteKings from './concrete-kings.js';
+import lastBanner from './last-banner.js';
+import hillsideJig from './hillside-jig.js';
+import highNoon from './high-noon.js';
+import cellarDoor from './cellar-door.js';
+import neonOverdrive from './neon-overdrive.js';
+import sandKings from './sand-kings.js';
+import dropZone from './drop-zone.js';
+import porchLight from './porch-light.js';
+import phinMoonlight from './phin-moonlight.js';
+import molamNightFair from './molam-night-fair.js';
+import jingleVictory from './jingle-victory.js';
+import jingleDefeat from './jingle-defeat.js';
+import jingleLevelUp from './jingle-level-up.js';
+import jingleTreasure from './jingle-treasure.js';
 
 export default [
-  deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs,
-  deadLot, neonDrive, sundayMarket, rooftopJazz, tidePool, brassKnuckle,
-  riceFieldMorning, overclock, toyMarch, musicBoxWaltz, goldRush,
+  deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
+  neonDrive, sundayMarket, rooftopJazz, tidePool, brassKnuckle, riceFieldMorning,
+  overclock, toyMarch, musicBoxWaltz, goldRush, ironGate, islandTime,
+  concreteKings, lastBanner, hillsideJig, highNoon, cellarDoor, neonOverdrive,
+  sandKings, dropZone, porchLight, phinMoonlight, molamNightFair, jingleVictory,
+  jingleDefeat, jingleLevelUp, jingleTreasure,
 ];
