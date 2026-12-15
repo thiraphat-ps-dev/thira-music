@@ -1,0 +1,64 @@
+// Rooftop Tea — lofi in C major: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a vibes melody.
+
+const KEYS = { comp: [[0, 7, 0.9], [8, 3, 0.55], [12, 4, 0.6]], strum: 0.022 };
+const BASS = { line: [[0, 0, 6, 1], [8, 7, 3, 0.7], [12, 0, 3, 0.85]] };
+const DRUMS = { kick: ['X.......X.x.....', 'X.....x.X.......'], snare: '....X.......X...', hat: 'x.xxx.xxx.xxx.xx' };
+const FILL = { kick: 'X.......X.x.x...', snare: '....X.......X.xx' };
+
+const PROG_A = ['Cmaj9', 'Am9', 'Fmaj9', 'G9'];
+const PROG_B = ['Dm9', 'G9', 'Cmaj9', 'Am9', 'Fmaj9', 'Em7', 'Dm9', 'G9'];
+
+const THEME = [
+  [[0, 'E5', 4], [4, 'G5', 4], [8, 'C6', 8]],
+  [[0, 'B5', 4], [4, 'A5', 4], [8, 'E5', 8]],
+  [[0, 'A5', 4], [4, 'C6', 4], [8, 'F5', 8]],
+  [[0, 'D5', 4], [4, 'F5', 4], [8, 'B5', 8]],
+];
+const BRIDGE = [
+  [[0, 'F5', 4], [4, 'A5', 4], [8, 'D6', 8]],
+  [[0, 'B5', 4], [4, 'G5', 4], [8, 'D5', 8]],
+  [[0, 'E5', 4], [4, 'G5', 4], [8, 'C6', 8]],
+  [[0, 'C6', 4], [4, 'A5', 4], [8, 'E5', 8]],
+  [[0, 'A5', 4], [4, 'C6', 4], [8, 'F5', 8]],
+  [[0, 'B5', 4], [4, 'G5', 4], [8, 'E5', 8]],
+  [[0, 'A5', 4], [4, 'F5', 4], [8, 'D5', 8]],
+  [[0, 'G5', 8], [8, 'B5', 8]],
+];
+
+export default {
+  id: 'rooftop-tea',
+  title: 'Rooftop Tea',
+  mood: ['lofi', 'airy'],
+  use: 'afternoon break, city rooftop, friendly menu',
+  key: 'C major',
+  bpm: 79,
+  swing: 0.2,
+  humanize: 0.008,
+  master: { wobble: true, crackle: 0.35, tone: 5300, drive: 1.5, duck: 0.45, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 6000 },
+  kit: {
+    kick: { from: 105, to: 46, sweep: 0.08, decay: 0.32, level: 0.9 },
+    snare: { freq: 1600, q: 0.7, level: 0.4, decay: 0.16, body: 190, bodyLevel: 0.2, late: 0.015 },
+    hat: { freq: 4500, level: 0.1, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.6, sustain: 0.3, release: 0.4, level: 0.115, tremolo: 0.2, tremoloRate: 3.5, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.15 },
+    lead: { type: 'epiano', ratio: 4, index: 0.5, decay: 1.2, sustain: 0.2, release: 0.8, level: 0.28, tremolo: 0.3, tremoloRate: 4.5, reverb: 0.5, echo: 0.4, duck: true },
+  },
+  chords: {
+    Cmaj9: ['C2', 'E3', 'G3', 'B3', 'D4'],
+    Am9: ['A1', 'G3', 'C4', 'E4', 'B4'],
+    Fmaj9: ['F1', 'E3', 'G3', 'A3', 'C4'],
+    G9: ['G1', 'F3', 'B3', 'D4', 'A4'],
+    Dm9: ['D2', 'F3', 'A3', 'C4', 'E4'],
+    Em7: ['E2', 'D3', 'G3', 'B3', 'D4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: 1 } }, drums: DRUMS, fill: FILL },
+    { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
+  ],
+};

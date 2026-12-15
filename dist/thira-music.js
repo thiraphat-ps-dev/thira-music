@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, candy-drop, canopy-drums, carnival-gate, cassette-90s, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, fault-line, future-bloom, gear-logic, glass-ceiling, gold-rush, golden-pavilion, greenhouse, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, lagoon-sway, lagos-sunrise, lanna-mist, last-banner, last-train-glow, last-wave, late-bus-home, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, mirror-ball, molam-night-fair, moonlit-rave, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, nora-tide, orbit-hall, overclock, paper-lanterns, paper-planes, phin-moonlight, pixel-parade, plaza-cumbia, porch-light, quiet-letters, quiet-library, ramwong-evening, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, salt-and-rope, sand-kings, shadow-vent, skankin-pier, sky-lantern, slow-elevator, slow-signal, snow-day, snow-globe, starter-pistol, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, window-rain, wub-temple */
+   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, candy-drop, canopy-drums, carnival-gate, cassette-90s, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, fault-line, fishbowl, future-bloom, gear-logic, glass-ceiling, gold-rush, golden-pavilion, greenhouse, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-train-glow, last-wave, late-bus-home, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, mirror-ball, molam-night-fair, moonlit-rave, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, nora-tide, orange-peel, orbit-hall, overclock, paper-lanterns, paper-planes, phin-moonlight, pixel-parade, plaza-cumbia, porch-light, quiet-letters, quiet-library, ramwong-evening, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, shadow-vent, skankin-pier, sky-lantern, slow-elevator, slow-signal, snow-day, snow-globe, starter-pistol, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, window-rain, wub-temple */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -2170,6 +2170,74 @@ return {
 
 })();
 
+tracks["fishbowl"] = (() => {
+// Fishbowl — lofi in A major: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a musicbox melody.
+
+const KEYS = { comp: [[0, 7, 0.9], [8, 3, 0.55], [12, 4, 0.6]], strum: 0.022 };
+const BASS = { line: [[0, 0, 6, 1], [8, 7, 3, 0.7], [12, 0, 3, 0.85]] };
+const DRUMS = { kick: 'X.........x.....', snare: '........X.......', hat: 'x...x...x...x.x.' };
+const FILL = { kick: 'X.........x.x...', snare: '........X.....xo' };
+
+const PROG_A = ['Amaj9', 'F#m9', 'Dmaj9', 'E9'];
+const PROG_B = ['Dmaj9', 'E9', 'C#m7', 'F#m9', 'Bm7', 'E9', 'Amaj9', 'E9'];
+
+const THEME = [
+  [[0, 'C#6', 4], [4, 'E6', 4], [8, 'A5', 8]],
+  [[0, 'A5', 4], [4, 'C#6', 4], [8, 'F#5', 8]],
+  [[0, 'D6', 4], [4, 'A5', 4], [8, 'F#5', 8]],
+  [[0, 'G#5', 4], [4, 'B5', 4], [8, 'E6', 8]],
+];
+const BRIDGE = [
+  [[0, 'A5', 4], [4, 'C#6', 4], [8, 'F#5', 8]],
+  [[0, 'G#5', 4], [4, 'B5', 4], [8, 'D6', 8]],
+  [[0, 'B5', 4], [4, 'G#5', 4], [8, 'E5', 8]],
+  [[0, 'F#5', 4], [4, 'A5', 4], [8, 'C#6', 8]],
+  [[0, 'D6', 4], [4, 'B5', 4], [8, 'F#5', 8]],
+  [[0, 'G#5', 4], [4, 'B5', 4], [8, 'E6', 8]],
+  [[0, 'C#6', 4], [4, 'A5', 4], [8, 'E5', 8]],
+  [[0, 'B5', 8], [8, 'G#5', 8]],
+];
+
+return {
+  id: 'fishbowl',
+  title: 'Fishbowl',
+  mood: ['lofi', 'dreamy'],
+  use: 'aquarium level, lazy afternoon, shop window',
+  key: 'A major',
+  bpm: 77,
+  swing: 0.17,
+  humanize: 0.008,
+  master: { wobble: true, crackle: 0.55, tone: 4400, drive: 1.5, duck: 0.45, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 6000 },
+  kit: {
+    kick: { from: 105, to: 46, sweep: 0.08, decay: 0.32, level: 0.9 },
+    snare: { freq: 1600, q: 0.7, level: 0.4, decay: 0.16, body: 190, bodyLevel: 0.2, late: 0.015 },
+    hat: { freq: 4500, level: 0.1, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.6, sustain: 0.3, release: 0.4, level: 0.115, tremolo: 0.2, tremoloRate: 3.5, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.15 },
+    lead: { type: 'epiano', ratio: 5, index: 0.6, decay: 0.9, sustain: 0.1, release: 0.7, level: 0.3, reverb: 0.6, echo: 0.35, duck: true },
+  },
+  chords: {
+    Amaj9: ['A1', 'G#3', 'B3', 'C#4', 'E4'],
+    'F#m9': ['F#1', 'E3', 'A3', 'C#4', 'G#4'],
+    Dmaj9: ['D2', 'F#3', 'A3', 'C#4', 'E4'],
+    E9: ['E2', 'D3', 'G#3', 'B3', 'F#4'],
+    Bm7: ['B1', 'A3', 'D4', 'F#4', 'A4'],
+    'C#m7': ['C#2', 'B3', 'E4', 'G#4', 'B4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: 1 } }, drums: DRUMS, fill: FILL },
+    { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
+  ],
+};
+
+})();
+
 tracks["future-bloom"] = (() => {
 // Future Bloom — future bass in Eb: chopped pitched vocal-style chords, a huge supersaw drop, a half-time trap-ish beat, a sweet lead.
 
@@ -3339,6 +3407,74 @@ return {
 
 })();
 
+tracks["lantern-alley"] = (() => {
+// Lantern Alley — lofi in D minor: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a guitar melody.
+
+const KEYS = { comp: [[0, 7, 0.9], [8, 3, 0.55], [12, 4, 0.6]], strum: 0.022 };
+const BASS = { line: [[0, 0, 6, 1], [8, 7, 3, 0.7], [12, 0, 3, 0.85]] };
+const DRUMS = { kick: ['X.....x...x.....', 'X.......x.x.....'], snare: '....X.......X...', hat: ['x.x.x.x.x.x.x.xo', 'x.x.x.x.x.x.x.x.'] };
+const FILL = { kick: 'X.....x...xx....', snare: '....X.......X.xo' };
+
+const PROG_A = ['Dm9', 'Bbmaj9', 'Gm9', 'A7'];
+const PROG_B = ['Fmaj7', 'C9', 'Bbmaj9', 'A7', 'Dm9', 'Gm9', 'Bbmaj9', 'A7'];
+
+const THEME = [
+  [[0, 'F5', 4], [4, 'A5', 4], [8, 'D6', 8]],
+  [[0, 'D6', 4], [4, 'A5', 4], [8, 'F5', 8]],
+  [[0, 'D5', 4], [4, 'F5', 4], [8, 'Bb5', 8]],
+  [[0, 'C#5', 4], [4, 'E5', 4], [8, 'A5', 8]],
+];
+const BRIDGE = [
+  [[0, 'E5', 4], [4, 'A5', 4], [8, 'C6', 8]],
+  [[0, 'G5', 4], [4, 'E5', 4], [8, 'C5', 8]],
+  [[0, 'F5', 4], [4, 'A5', 4], [8, 'D6', 8]],
+  [[0, 'E5', 4], [4, 'A5', 4], [8, 'C#6', 8]],
+  [[0, 'A5', 4], [4, 'F5', 4], [8, 'D5', 8]],
+  [[0, 'Bb5', 4], [4, 'G5', 4], [8, 'D5', 8]],
+  [[0, 'D6', 4], [4, 'F5', 4], [8, 'Bb5', 8]],
+  [[0, 'A5', 8], [8, 'C#6', 8]],
+];
+
+return {
+  id: 'lantern-alley',
+  title: 'Lantern Alley',
+  mood: ['lofi', 'moody'],
+  use: 'night market, back street, quiet detective scene',
+  key: 'D minor',
+  bpm: 73,
+  swing: 0.19,
+  humanize: 0.008,
+  master: { wobble: true, crackle: 0.5, tone: 4500, drive: 1.5, duck: 0.45, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 6000 },
+  kit: {
+    kick: { from: 105, to: 46, sweep: 0.08, decay: 0.32, level: 0.9 },
+    snare: { freq: 1600, q: 0.7, level: 0.4, decay: 0.16, body: 190, bodyLevel: 0.2, late: 0.015 },
+    hat: { freq: 4500, level: 0.1, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.6, sustain: 0.3, release: 0.4, level: 0.115, tremolo: 0.2, tremoloRate: 3.5, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.15 },
+    lead: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.15 }, { wave: 'sine', octave: 1, gain: 0.2 }], cutoff: 1400, filterEnv: 1800, filterDecay: 0.08, env: [0.003, 0.7, 0.2, 0.3], level: 0.31, vibrato: { rate: 4.8, depth: 0.003, delay: 0.4 }, reverb: 0.45, echo: 0.3, gate: 0.95, duck: true },
+  },
+  chords: {
+    Dm9: ['D2', 'F3', 'A3', 'C4', 'E4'],
+    Bbmaj9: ['Bb1', 'A3', 'C4', 'D4', 'F4'],
+    Gm9: ['G1', 'Bb3', 'D4', 'F4', 'A4'],
+    A7: ['A1', 'G3', 'C#4', 'E4', 'A4'],
+    Fmaj7: ['F1', 'E3', 'A3', 'C4', 'E4'],
+    C9: ['C2', 'E3', 'Bb3', 'D4', 'G4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: 1 } }, drums: DRUMS, fill: FILL },
+    { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
+  ],
+};
+
+})();
+
 tracks["last-banner"] = (() => {
 // Last Banner — epic orchestral in D minor. String ostinato, war drums, brass theme, choir pad.
 
@@ -4437,6 +4573,74 @@ return {
 
 })();
 
+tracks["orange-peel"] = (() => {
+// Orange Peel — lofi in G major: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a pluck melody.
+
+const KEYS = { comp: [[0, 7, 0.9], [8, 3, 0.55], [12, 4, 0.6]], strum: 0.022 };
+const BASS = { line: [[0, 0, 6, 1], [8, 7, 3, 0.7], [12, 0, 3, 0.85]] };
+const DRUMS = { kick: ['X.......X.x.....', 'X.....x.X.......'], snare: '....X.......X...', hat: 'x.xxx.xxx.xxx.xx' };
+const FILL = { kick: 'X.......X.x.x...', snare: '....X.......X.xx' };
+
+const PROG_A = ['Gmaj7', 'Bm7', 'Cmaj9', 'D13'];
+const PROG_B = ['Em9', 'Am7', 'Cmaj9', 'D13', 'Gmaj7', 'Bm7', 'Am7', 'D13'];
+
+const THEME = [
+  [[0, 'D5', 4], [4, 'G5', 4], [8, 'B5', 8]],
+  [[0, 'F#5', 4], [4, 'D5', 4], [8, 'B4', 8]],
+  [[0, 'E5', 4], [4, 'G5', 4], [8, 'C6', 8]],
+  [[0, 'B5', 4], [4, 'A5', 4], [8, 'F#5', 8]],
+];
+const BRIDGE = [
+  [[0, 'G5', 4], [4, 'B5', 4], [8, 'E6', 8]],
+  [[0, 'C6', 4], [4, 'A5', 4], [8, 'E5', 8]],
+  [[0, 'G5', 4], [4, 'E5', 4], [8, 'C5', 8]],
+  [[0, 'A5', 4], [4, 'F#5', 4], [8, 'D5', 8]],
+  [[0, 'D6', 4], [4, 'B5', 4], [8, 'G5', 8]],
+  [[0, 'F#5', 4], [4, 'A5', 4], [8, 'D6', 8]],
+  [[0, 'E5', 4], [4, 'A5', 4], [8, 'C6', 8]],
+  [[0, 'B5', 8], [8, 'A5', 8]],
+];
+
+return {
+  id: 'orange-peel',
+  title: 'Orange Peel',
+  mood: ['lofi', 'bright'],
+  use: 'kitchen scene, morning stretch, cheerful hub',
+  key: 'G major',
+  bpm: 84,
+  swing: 0.21,
+  humanize: 0.008,
+  master: { wobble: true, crackle: 0.3, tone: 5600, drive: 1.5, duck: 0.45, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 6000 },
+  kit: {
+    kick: { from: 105, to: 46, sweep: 0.08, decay: 0.32, level: 0.9 },
+    snare: { freq: 1600, q: 0.7, level: 0.4, decay: 0.16, body: 190, bodyLevel: 0.2, late: 0.015 },
+    hat: { freq: 4500, level: 0.1, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.6, sustain: 0.3, release: 0.4, level: 0.115, tremolo: 0.2, tremoloRate: 3.5, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.15 },
+    lead: { type: 'epiano', ratio: 4, index: 0.5, decay: 1.2, sustain: 0.2, release: 0.8, level: 0.28, tremolo: 0.3, tremoloRate: 4.5, reverb: 0.5, echo: 0.4, duck: true },
+  },
+  chords: {
+    Gmaj7: ['G1', 'F#3', 'B3', 'D4', 'F#4'],
+    Bm7: ['B1', 'A3', 'D4', 'F#4', 'A4'],
+    Cmaj9: ['C2', 'E3', 'G3', 'B3', 'D4'],
+    D13: ['D2', 'C4', 'F#4', 'A4', 'B4'],
+    Em9: ['E2', 'G3', 'B3', 'D4', 'F#4'],
+    Am7: ['A1', 'G3', 'C4', 'E4', 'G4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: 1 } }, drums: DRUMS, fill: FILL },
+    { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
+  ],
+};
+
+})();
+
 tracks["orbit-hall"] = (() => {
 // Orbit Hall — space exploration in D Lydian: shimmering arpeggios, a huge slow pad, a soaring lead, distant pulses.
 
@@ -5306,6 +5510,74 @@ return {
     { name: 'piano chorus', bars: 8, prog: PROG, parts: { piano: { comp: [[0, 2, 0.8], [5, 1, 0.65], [8, 1, 0.55], [11, 1, 0.6]], strum: 0.01 }, bass: { notes: WALK } }, drums: RIDE },
     { name: 'head, again', bars: 8, prog: PROG, parts: { piano: PIANO, bass: { notes: WALK }, vibes: { notes: HEAD } }, drums: RIDE },
     { name: 'tag', bars: 4, prog: ['Cm7', 'F7', 'Bbmaj7', 'Bbmaj7'], parts: { piano: { comp: [[0, 11, 0.7]] }, bass: { notes: [WALK[2], walk('F1', 'A1', 'C2', 'A1'), [[0, 'Bb1', 12, 1]], [[0, 'Bb1', 12, 0.01]]] } }, drums: NO_RIDE },
+  ],
+};
+
+})();
+
+tracks["rooftop-tea"] = (() => {
+// Rooftop Tea — lofi in C major: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a vibes melody.
+
+const KEYS = { comp: [[0, 7, 0.9], [8, 3, 0.55], [12, 4, 0.6]], strum: 0.022 };
+const BASS = { line: [[0, 0, 6, 1], [8, 7, 3, 0.7], [12, 0, 3, 0.85]] };
+const DRUMS = { kick: ['X.......X.x.....', 'X.....x.X.......'], snare: '....X.......X...', hat: 'x.xxx.xxx.xxx.xx' };
+const FILL = { kick: 'X.......X.x.x...', snare: '....X.......X.xx' };
+
+const PROG_A = ['Cmaj9', 'Am9', 'Fmaj9', 'G9'];
+const PROG_B = ['Dm9', 'G9', 'Cmaj9', 'Am9', 'Fmaj9', 'Em7', 'Dm9', 'G9'];
+
+const THEME = [
+  [[0, 'E5', 4], [4, 'G5', 4], [8, 'C6', 8]],
+  [[0, 'B5', 4], [4, 'A5', 4], [8, 'E5', 8]],
+  [[0, 'A5', 4], [4, 'C6', 4], [8, 'F5', 8]],
+  [[0, 'D5', 4], [4, 'F5', 4], [8, 'B5', 8]],
+];
+const BRIDGE = [
+  [[0, 'F5', 4], [4, 'A5', 4], [8, 'D6', 8]],
+  [[0, 'B5', 4], [4, 'G5', 4], [8, 'D5', 8]],
+  [[0, 'E5', 4], [4, 'G5', 4], [8, 'C6', 8]],
+  [[0, 'C6', 4], [4, 'A5', 4], [8, 'E5', 8]],
+  [[0, 'A5', 4], [4, 'C6', 4], [8, 'F5', 8]],
+  [[0, 'B5', 4], [4, 'G5', 4], [8, 'E5', 8]],
+  [[0, 'A5', 4], [4, 'F5', 4], [8, 'D5', 8]],
+  [[0, 'G5', 8], [8, 'B5', 8]],
+];
+
+return {
+  id: 'rooftop-tea',
+  title: 'Rooftop Tea',
+  mood: ['lofi', 'airy'],
+  use: 'afternoon break, city rooftop, friendly menu',
+  key: 'C major',
+  bpm: 79,
+  swing: 0.2,
+  humanize: 0.008,
+  master: { wobble: true, crackle: 0.35, tone: 5300, drive: 1.5, duck: 0.45, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 6000 },
+  kit: {
+    kick: { from: 105, to: 46, sweep: 0.08, decay: 0.32, level: 0.9 },
+    snare: { freq: 1600, q: 0.7, level: 0.4, decay: 0.16, body: 190, bodyLevel: 0.2, late: 0.015 },
+    hat: { freq: 4500, level: 0.1, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.6, sustain: 0.3, release: 0.4, level: 0.115, tremolo: 0.2, tremoloRate: 3.5, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.15 },
+    lead: { type: 'epiano', ratio: 4, index: 0.5, decay: 1.2, sustain: 0.2, release: 0.8, level: 0.28, tremolo: 0.3, tremoloRate: 4.5, reverb: 0.5, echo: 0.4, duck: true },
+  },
+  chords: {
+    Cmaj9: ['C2', 'E3', 'G3', 'B3', 'D4'],
+    Am9: ['A1', 'G3', 'C4', 'E4', 'B4'],
+    Fmaj9: ['F1', 'E3', 'G3', 'A3', 'C4'],
+    G9: ['G1', 'F3', 'B3', 'D4', 'A4'],
+    Dm9: ['D2', 'F3', 'A3', 'C4', 'E4'],
+    Em7: ['E2', 'D3', 'G3', 'B3', 'D4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: 1 } }, drums: DRUMS, fill: FILL },
+    { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
   ],
 };
 
@@ -6311,6 +6583,74 @@ return {
     { name: 'gong', bars: 4, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL } },
     { name: 'saron', bars: 8, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL, saron: SARON }, drums: KENDANG },
     { name: 'bonang sings', bars: 8, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL, saron: SARON, bonang: { notes: MELODY } }, drums: KENDANG },
+  ],
+};
+
+})();
+
+tracks["ticket-stub"] = (() => {
+// Ticket Stub — lofi in Bb minor: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a sax melody.
+
+const KEYS = { comp: [[0, 7, 0.9], [8, 3, 0.55], [12, 4, 0.6]], strum: 0.022 };
+const BASS = { line: [[0, 0, 6, 1], [8, 7, 3, 0.7], [12, 0, 3, 0.85]] };
+const DRUMS = { kick: ['X.....x...x.....', 'X.......x.x.....'], snare: '....X.......X...', hat: ['x.x.x.x.x.x.x.xo', 'x.x.x.x.x.x.x.x.'] };
+const FILL = { kick: 'X.....x...xx....', snare: '....X.......X.xo' };
+
+const PROG_A = ['Bbm9', 'Gbmaj9', 'Ebm9', 'F7b9'];
+const PROG_B = ['Dbmaj7', 'Ab13', 'Gbmaj9', 'F7b9', 'Bbm9', 'Ebm9', 'Dbmaj7', 'F7b9'];
+
+const THEME = [
+  [[0, 'F5', 6], [6, 'Ab5', 2], [8, 'Bb5', 8]],
+  [[0, 'Db6', 4], [4, 'Bb5', 4], [8, 'F5', 8]],
+  [[0, 'Gb5', 4], [4, 'Bb5', 4], [8, 'Db6', 8]],
+  [[0, 'A5', 4], [4, 'C6', 4], [8, 'F5', 8]],
+];
+const BRIDGE = [
+  [[0, 'F5', 4], [4, 'Ab5', 4], [8, 'Db6', 8]],
+  [[0, 'C6', 4], [4, 'Ab5', 4], [8, 'Eb5', 8]],
+  [[0, 'Db5', 4], [4, 'Gb5', 4], [8, 'Bb5', 8]],
+  [[0, 'A5', 4], [4, 'F5', 4], [8, 'Eb5', 8]],
+  [[0, 'Bb5', 4], [4, 'Db6', 4], [8, 'F5', 8]],
+  [[0, 'Gb5', 4], [4, 'Bb5', 4], [8, 'Db6', 8]],
+  [[0, 'Ab5', 4], [4, 'F5', 4], [8, 'Db5', 8]],
+  [[0, 'C6', 8], [8, 'A5', 8]],
+];
+
+return {
+  id: 'ticket-stub',
+  title: 'Ticket Stub',
+  mood: ['lofi', 'wistful'],
+  use: 'old cinema, memory scene, end credits',
+  key: 'Bb minor',
+  bpm: 69,
+  swing: 0.2,
+  humanize: 0.008,
+  master: { wobble: true, crackle: 0.6, tone: 4300, drive: 1.5, duck: 0.45, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 6000 },
+  kit: {
+    kick: { from: 105, to: 46, sweep: 0.08, decay: 0.32, level: 0.9 },
+    snare: { freq: 1600, q: 0.7, level: 0.4, decay: 0.16, body: 190, bodyLevel: 0.2, late: 0.015 },
+    hat: { freq: 4500, level: 0.1, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.6, sustain: 0.3, release: 0.4, level: 0.115, tremolo: 0.2, tremoloRate: 3.5, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.15 },
+    lead: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.45 }], cutoff: 1300, q: 1.2, env: [0.08, 0.3, 0.8, 0.25], level: 0.14, vibrato: { rate: 4.8, depth: 0.007, delay: 0.35 }, reverb: 0.55, echo: 0.3, gate: 0.95, duck: true },
+  },
+  chords: {
+    Bbm9: ['Bb1', 'Ab3', 'Db4', 'F4', 'C5'],
+    Gbmaj9: ['Gb1', 'F3', 'Ab3', 'Bb3', 'Db4'],
+    Ebm9: ['Eb2', 'Gb3', 'Bb3', 'Db4', 'F4'],
+    F7b9: ['F1', 'Eb3', 'A3', 'C4', 'Gb4'],
+    Dbmaj7: ['Db2', 'Ab3', 'C4', 'F4', 'Ab4'],
+    Ab13: ['Ab1', 'Gb3', 'C4', 'F4', 'Bb4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: 1 } }, drums: DRUMS, fill: FILL },
+    { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
   ],
 };
 

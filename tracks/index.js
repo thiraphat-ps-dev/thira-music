@@ -108,6 +108,11 @@ import tidalPulse from './tidal-pulse.js';
 import candyDrop from './candy-drop.js';
 import moonlitRave from './moonlit-rave.js';
 import afterglow from './afterglow.js';
+import rooftopTea from './rooftop-tea.js';
+import lanternAlley from './lantern-alley.js';
+import fishbowl from './fishbowl.js';
+import ticketStub from './ticket-stub.js';
+import orangePeel from './orange-peel.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -133,4 +138,5 @@ export default [
   cornerBakery, midnightDiner, snowDay, bikeRideHome, quietLibrary,
   neonRunner, skyLantern, wubTemple, sunsetDeep, hardReset,
   chromeRave, tidalPulse, candyDrop, moonlitRave, afterglow,
+  rooftopTea, lanternAlley, fishbowl, ticketStub, orangePeel,
 ];

@@ -114,6 +114,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 104 | Candy Drop | EDM, hardcore | 170 | speed run, arcade rush, happy final stage |
 | 105 | Moonlit Rave | EDM, psytrance | 145 | jungle rave, alien temple, night chase |
 | 106 | Afterglow | house, melodic | 122 | credits roll, sunrise scene, victory lap |
+| 107 | Rooftop Tea | lofi, airy | 79 | afternoon break, city rooftop, friendly menu |
+| 108 | Lantern Alley | lofi, moody | 73 | night market, back street, quiet detective scene |
+| 109 | Fishbowl | lofi, dreamy | 77 | aquarium level, lazy afternoon, shop window |
+| 110 | Ticket Stub | lofi, wistful | 69 | old cinema, memory scene, end credits |
+| 111 | Orange Peel | lofi, bright | 84 | kitchen scene, morning stretch, cheerful hub |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
