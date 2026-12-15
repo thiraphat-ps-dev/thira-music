@@ -98,6 +98,11 @@ import midnightDiner from './midnight-diner.js';
 import snowDay from './snow-day.js';
 import bikeRideHome from './bike-ride-home.js';
 import quietLibrary from './quiet-library.js';
+import neonRunner from './neon-runner.js';
+import skyLantern from './sky-lantern.js';
+import wubTemple from './wub-temple.js';
+import sunsetDeep from './sunset-deep.js';
+import hardReset from './hard-reset.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -121,4 +126,5 @@ export default [
   store3am, paperPlanes, slowElevator, tinRoofRain, catOnKeys,
   nightFerry, sundayLaundry, lastTrainGlow, greenhouse, bedroomWindow,
   cornerBakery, midnightDiner, snowDay, bikeRideHome, quietLibrary,
+  neonRunner, skyLantern, wubTemple, sunsetDeep, hardReset,
 ];

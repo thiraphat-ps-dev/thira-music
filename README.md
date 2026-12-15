@@ -104,6 +104,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 94 | Snow Day | lofi, hushed | 70 | winter village, day off, pillow-fort menu |
 | 95 | Bike Ride Home | lofi, breezy | 88 | after school, easy travel, open road |
 | 96 | Quiet Library | lofi, studious | 76 | study mode, archive menu, reading room |
+| 97 | Neon Runner | EDM, progressive house | 124 | night race, endless runner, city dash |
+| 98 | Sky Lantern | EDM, trance | 138 | ascent, festival finale, flying level |
+| 99 | Wub Temple | dubstep, heavy | 140 | boss arena, dark ruins, drop moment |
+| 100 | Sunset Deep | house, deep | 120 | beach club, sunset drive, lounge level |
+| 101 | Hard Reset | EDM, big room | 150 | final wave, arena opener, power-up rush |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
