@@ -99,6 +99,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 89 | Last Train Glow | lofi, nostalgic | 78 | night commute, city credits, wistful scene |
 | 90 | Greenhouse | lofi, warm | 84 | garden scene, farming hub, plant shop |
 | 91 | Bedroom Window | lofi, dreamy | 68 | sleepy scene, pillow-fort menu, late evening |
+| 92 | Corner Bakery | lofi, sweet | 80 | morning shop, cafe menu, friendly town |
+| 93 | Midnight Diner | lofi, smoky | 74 | late-night cafe, noir hub, quiet bar |
+| 94 | Snow Day | lofi, hushed | 70 | winter village, day off, pillow-fort menu |
+| 95 | Bike Ride Home | lofi, breezy | 88 | after school, easy travel, open road |
+| 96 | Quiet Library | lofi, studious | 76 | study mode, archive menu, reading room |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

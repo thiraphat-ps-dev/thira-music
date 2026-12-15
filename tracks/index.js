@@ -93,6 +93,11 @@ import sundayLaundry from './sunday-laundry.js';
 import lastTrainGlow from './last-train-glow.js';
 import greenhouse from './greenhouse.js';
 import bedroomWindow from './bedroom-window.js';
+import cornerBakery from './corner-bakery.js';
+import midnightDiner from './midnight-diner.js';
+import snowDay from './snow-day.js';
+import bikeRideHome from './bike-ride-home.js';
+import quietLibrary from './quiet-library.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -115,4 +120,5 @@ export default [
   blockGarden,
   store3am, paperPlanes, slowElevator, tinRoofRain, catOnKeys,
   nightFerry, sundayLaundry, lastTrainGlow, greenhouse, bedroomWindow,
+  cornerBakery, midnightDiner, snowDay, bikeRideHome, quietLibrary,
 ];
