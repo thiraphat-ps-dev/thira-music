@@ -89,6 +89,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 79 | Lagoon Sway        | hawaiian, 6/8      | 88  | beach resort, island hub     |
 | 80 | Rice Moon Lam      | mor lam (slow)     | 88  | night paddy fields, quiet Isan village |
 | 81 | Block Garden       | ambient, gentle    | 66  | building mode, creative world, calm exploration |
+| 82 | Convenience Store, 3 a.m. | lofi, hushed | 76 | night shift, shop menu, quiet city |
+| 83 | Paper Planes | lofi, sunny | 80 | daydreaming, study break, loading screen |
+| 84 | Slow Elevator | lofi, jazzy | 70 | hotel lobby, noir menu, waiting room |
+| 85 | Tin Roof Rain | lofi, rainy | 74 | rainy day, reading nook, sleepy village |
+| 86 | Cat on the Keyboard | lofi, playful | 86 | cozy home, pet scene, light puzzle |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

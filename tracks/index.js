@@ -83,6 +83,11 @@ import futureBloom from './future-bloom.js';
 import lagoonSway from './lagoon-sway.js';
 import riceMoonLam from './rice-moon-lam.js';
 import blockGarden from './block-garden.js';
+import store3am from './store-3am.js';
+import paperPlanes from './paper-planes.js';
+import slowElevator from './slow-elevator.js';
+import tinRoofRain from './tin-roof-rain.js';
+import catOnKeys from './cat-on-keys.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -103,4 +108,5 @@ export default [
   lateBusHome,
   bigBandNight, glassCeiling, futureBloom, lagoonSway, riceMoonLam,
   blockGarden,
+  store3am, paperPlanes, slowElevator, tinRoofRain, catOnKeys,
 ];
