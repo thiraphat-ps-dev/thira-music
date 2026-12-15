@@ -88,6 +88,11 @@ import paperPlanes from './paper-planes.js';
 import slowElevator from './slow-elevator.js';
 import tinRoofRain from './tin-roof-rain.js';
 import catOnKeys from './cat-on-keys.js';
+import nightFerry from './night-ferry.js';
+import sundayLaundry from './sunday-laundry.js';
+import lastTrainGlow from './last-train-glow.js';
+import greenhouse from './greenhouse.js';
+import bedroomWindow from './bedroom-window.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -109,4 +114,5 @@ export default [
   bigBandNight, glassCeiling, futureBloom, lagoonSway, riceMoonLam,
   blockGarden,
   store3am, paperPlanes, slowElevator, tinRoofRain, catOnKeys,
+  nightFerry, sundayLaundry, lastTrainGlow, greenhouse, bedroomWindow,
 ];

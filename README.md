@@ -94,6 +94,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 84 | Slow Elevator | lofi, jazzy | 70 | hotel lobby, noir menu, waiting room |
 | 85 | Tin Roof Rain | lofi, rainy | 74 | rainy day, reading nook, sleepy village |
 | 86 | Cat on the Keyboard | lofi, playful | 86 | cozy home, pet scene, light puzzle |
+| 87 | Night Ferry | lofi, drifting | 72 | harbor at night, travel menu, calm sea |
+| 88 | Sunday Laundry | lofi, cozy | 82 | home chores, slow morning, relaxed hub |
+| 89 | Last Train Glow | lofi, nostalgic | 78 | night commute, city credits, wistful scene |
+| 90 | Greenhouse | lofi, warm | 84 | garden scene, farming hub, plant shop |
+| 91 | Bedroom Window | lofi, dreamy | 68 | sleepy scene, pillow-fort menu, late evening |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
