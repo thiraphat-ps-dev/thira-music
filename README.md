@@ -83,6 +83,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 73 | Bit Crusher        | chiptune boss      | 168 | 8-bit boss fight, arcade final stage |
 | 74 | Saloon Keys        | honky-tonk piano   | 132 | saloon, poker table, frontier town |
 | 75 | Late Bus Home      | lofi, drowsy       | 72  | night study, idle menu, travel montage |
+| 76 | Big Band Night     | big band, swing    | 168 | jazz club, 1940s heist, ballroom |
+| 77 | Glass Ceiling      | shoegaze           | 118 | dream sequence, rooftop at dawn |
+| 78 | Future Bloom       | future bass        | 150 | festival level, anime opening |
+| 79 | Lagoon Sway        | hawaiian, 6/8      | 88  | beach resort, island hub     |
+| 80 | Rice Moon Lam      | mor lam (slow)     | 88  | night paddy fields, quiet Isan village |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

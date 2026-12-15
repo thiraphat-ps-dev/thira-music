@@ -77,6 +77,11 @@ import slowSignal from './slow-signal.js';
 import bitCrusher from './bit-crusher.js';
 import honkyTonk from './honky-tonk.js';
 import lateBusHome from './late-bus-home.js';
+import bigBandNight from './big-band-night.js';
+import glassCeiling from './glass-ceiling.js';
+import futureBloom from './future-bloom.js';
+import lagoonSway from './lagoon-sway.js';
+import riceMoonLam from './rice-moon-lam.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -95,4 +100,5 @@ export default [
   lannaMist, noraTide, dustRoadSong, cassette90s, likayStage,
   mallFountain, velvetFloor, slowSignal, bitCrusher, honkyTonk,
   lateBusHome,
+  bigBandNight, glassCeiling, futureBloom, lagoonSway, riceMoonLam,
 ];
