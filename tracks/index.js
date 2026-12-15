@@ -103,6 +103,11 @@ import skyLantern from './sky-lantern.js';
 import wubTemple from './wub-temple.js';
 import sunsetDeep from './sunset-deep.js';
 import hardReset from './hard-reset.js';
+import chromeRave from './chrome-rave.js';
+import tidalPulse from './tidal-pulse.js';
+import candyDrop from './candy-drop.js';
+import moonlitRave from './moonlit-rave.js';
+import afterglow from './afterglow.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -127,4 +132,5 @@ export default [
   nightFerry, sundayLaundry, lastTrainGlow, greenhouse, bedroomWindow,
   cornerBakery, midnightDiner, snowDay, bikeRideHome, quietLibrary,
   neonRunner, skyLantern, wubTemple, sunsetDeep, hardReset,
+  chromeRave, tidalPulse, candyDrop, moonlitRave, afterglow,
 ];

@@ -109,6 +109,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 99 | Wub Temple | dubstep, heavy | 140 | boss arena, dark ruins, drop moment |
 | 100 | Sunset Deep | house, deep | 120 | beach club, sunset drive, lounge level |
 | 101 | Hard Reset | EDM, big room | 150 | final wave, arena opener, power-up rush |
+| 102 | Chrome Rave | EDM, electro house | 128 | chase scene, neon garage, rival race |
+| 103 | Tidal Pulse | EDM, melodic techno | 126 | underground club, tense exploration, night heist |
+| 104 | Candy Drop | EDM, hardcore | 170 | speed run, arcade rush, happy final stage |
+| 105 | Moonlit Rave | EDM, psytrance | 145 | jungle rave, alien temple, night chase |
+| 106 | Afterglow | house, melodic | 122 | credits roll, sunrise scene, victory lap |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
