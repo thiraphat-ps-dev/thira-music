@@ -82,6 +82,7 @@ import glassCeiling from './glass-ceiling.js';
 import futureBloom from './future-bloom.js';
 import lagoonSway from './lagoon-sway.js';
 import riceMoonLam from './rice-moon-lam.js';
+import blockGarden from './block-garden.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -101,4 +102,5 @@ export default [
   mallFountain, velvetFloor, slowSignal, bitCrusher, honkyTonk,
   lateBusHome,
   bigBandNight, glassCeiling, futureBloom, lagoonSway, riceMoonLam,
+  blockGarden,
 ];

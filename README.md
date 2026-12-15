@@ -88,6 +88,7 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 78 | Future Bloom       | future bass        | 150 | festival level, anime opening |
 | 79 | Lagoon Sway        | hawaiian, 6/8      | 88  | beach resort, island hub     |
 | 80 | Rice Moon Lam      | mor lam (slow)     | 88  | night paddy fields, quiet Isan village |
+| 81 | Block Garden       | ambient, gentle    | 66  | building mode, creative world, calm exploration |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
