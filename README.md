@@ -82,6 +82,7 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 72 | Slow Signal        | trip-hop, noir     | 82  | detective office, spy briefing |
 | 73 | Bit Crusher        | chiptune boss      | 168 | 8-bit boss fight, arcade final stage |
 | 74 | Saloon Keys        | honky-tonk piano   | 132 | saloon, poker table, frontier town |
+| 75 | Late Bus Home      | lofi, drowsy       | 72  | night study, idle menu, travel montage |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

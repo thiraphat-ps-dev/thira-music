@@ -76,6 +76,7 @@ import velvetFloor from './velvet-floor.js';
 import slowSignal from './slow-signal.js';
 import bitCrusher from './bit-crusher.js';
 import honkyTonk from './honky-tonk.js';
+import lateBusHome from './late-bus-home.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -93,4 +94,5 @@ export default [
   snowGlobe, coralBubbles, canopyDrums, cathedralOfAsh, sugarRush,
   lannaMist, noraTide, dustRoadSong, cassette90s, likayStage,
   mallFountain, velvetFloor, slowSignal, bitCrusher, honkyTonk,
+  lateBusHome,
 ];
