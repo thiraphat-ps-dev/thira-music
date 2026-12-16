@@ -152,6 +152,9 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 142 | Porch Strings | lofi, folk | 74 | farmhouse, road trip, campfire, slow sunny day |
 | 143 | Slow Waltz Home | lofi, waltz | 52 | walking home at dusk, old music box scene, tender credits |
 | 144 | Velvet Operator | lofi, quiet-storm | 116 | night drive, hotel lounge, slick heist planning, late radio |
+| 145 | Koto Rain | lofi, japanese | 68 | rainy shrine, tea house, quiet town level, night study |
+| 146 | Shibuya Nights | lofi, japanese | 98 | neon city, night taxi, retro shop, 80s-style drive |
+| 147 | Hanami Walk | lofi, japanese | 78 | spring festival, school path, cherry-blossom scene, gentle credits |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

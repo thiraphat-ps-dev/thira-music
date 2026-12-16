@@ -146,6 +146,9 @@ import glassRain from './glass-rain.js';
 import porchStrings from './porch-strings.js';
 import slowWaltzHome from './slow-waltz-home.js';
 import velvetOperator from './velvet-operator.js';
+import kotoRain from './koto-rain.js';
+import shibuyaNights from './shibuya-nights.js';
+import hanamiWalk from './hanami-walk.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -180,4 +183,5 @@ export default [
   lemonWindow, moonBus, quietArcade, gardenHose, lastPage,
   velvetTrio, dustyBreak, glassRain, porchStrings, slowWaltzHome,
   velvetOperator,
+  kotoRain, shibuyaNights, hanamiWalk,
 ];

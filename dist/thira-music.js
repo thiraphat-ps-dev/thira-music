@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, bus-stop-sun, candy-drop, canopy-drums, carnival-gate, cassette-90s, cassette-summer, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, dusty-break, dusty-records, event-horizon, fault-line, fishbowl, future-bloom, garden-hose, gear-logic, glass-ceiling, glass-rain, gold-rush, golden-pavilion, greenhouse, hammock-hour, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, khlui-dawn, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-page, last-train-glow, last-wave, late-bus-home, lemon-window, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moon-bus, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, noodle-steam, nora-tide, orange-peel, orbit-hall, overclock, paper-boats, paper-lanterns, paper-planes, phin-and-ranat, phin-moonlight, pillow-talk, pixel-parade, plaza-cumbia, pocket-radio, porch-light, porch-strings, quiet-arcade, quiet-letters, quiet-library, ramwong-evening, ranat-chase, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, saw-u-river, shadow-vent, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, slow-waltz-home, snow-day, snow-globe, soft-launch, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, temple-rain, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, velvet-operator, velvet-trio, window-rain, window-seat, winter-kitchen, wub-temple */
+   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, bus-stop-sun, candy-drop, canopy-drums, carnival-gate, cassette-90s, cassette-summer, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, dusty-break, dusty-records, event-horizon, fault-line, fishbowl, future-bloom, garden-hose, gear-logic, glass-ceiling, glass-rain, gold-rush, golden-pavilion, greenhouse, hammock-hour, hanami-walk, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, khlui-dawn, koto-rain, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-page, last-train-glow, last-wave, late-bus-home, lemon-window, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moon-bus, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, noodle-steam, nora-tide, orange-peel, orbit-hall, overclock, paper-boats, paper-lanterns, paper-planes, phin-and-ranat, phin-moonlight, pillow-talk, pixel-parade, plaza-cumbia, pocket-radio, porch-light, porch-strings, quiet-arcade, quiet-letters, quiet-library, ramwong-evening, ranat-chase, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, saw-u-river, shadow-vent, shibuya-nights, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, slow-waltz-home, snow-day, snow-globe, soft-launch, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, temple-rain, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, velvet-operator, velvet-trio, window-rain, window-seat, winter-kitchen, wub-temple */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -3113,6 +3113,60 @@ return {
 
 })();
 
+tracks["hanami-walk"] = (() => {
+// Hanami Walk — spring cherry-blossom lofi in D major pentatonic: a music-box arpeggio, a warm Rhodes, a shakuhachi-style tune and a very light shaker beat.
+
+const BOX = { arp: '0.1.2.3.2.1.2.3.', len: 2 };
+const KEYS = { comp: [[0, 8, 0.7], [8, 8, 0.6]], strum: 0.015 };
+const BASS = { line: [[0, 0, 6, 0.9], [8, 7, 6, 0.6]] };
+const FLUTE = [
+  [[0, 'F#5', 6], [6, 'A5', 2], [8, 'B5', 8]],
+  [[0, 'A5', 4], [4, 'F#5', 4], [8, 'D5', 8]],
+  [[0, 'B4', 4], [4, 'D5', 4], [8, 'F#5', 8]],
+  [[0, 'E5', 6], [6, 'F#5', 2], [8, 'A5', 4], [12, 'E5', 4]],
+];
+const SHAKE = { hat: 'x.x.x.x.x.x.x.x.' };
+const WALK = { kick: 'X.......X.......', snare: '....o.......o...', hat: 'x.x.x.x.x.x.x.x.' };
+const PROG = ['Dmaj9', 'Bm7', 'Gmaj7', 'Asus'];
+
+return {
+  id: 'hanami-walk',
+  title: 'Hanami Walk',
+  mood: ['lofi', 'japanese'],
+  use: 'spring festival, school path, cherry-blossom scene, gentle credits',
+  key: 'D major pentatonic',
+  bpm: 78,
+  swing: 0.12,
+  humanize: 0.012,
+  master: { crackle: 0.3, tone: 6500, drive: 1.1, duck: 0.1, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 9000 },
+  kit: {
+    kick: { from: 95, to: 52, sweep: 0.07, decay: 0.24, level: 0.6 },
+    snare: { freq: 2800, q: 0.6, level: 0.15, decay: 0.1, body: 220, bodyLevel: 0.06, late: 0 },
+    hat: { freq: 5000, level: 0.07, decay: 0.04 },
+  },
+  instruments: {
+    box: { type: 'epiano', ratio: 4, index: 0.35, indexDecay: 0.3, decay: 1, sustain: 0.05, release: 0.5, level: 0.2, reverb: 0.5, echo: 0.25 },
+    keys: { type: 'epiano', ratio: 1, index: 1, indexDecay: 0.5, decay: 1.3, sustain: 0.3, release: 0.4, level: 0.22, tremolo: 0.15, tremoloRate: 3.5, reverb: 0.4, duck: true },
+    flute: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.25 }], cutoff: 2200, env: [0.07, 0.3, 0.75, 0.35], level: 0.16, vibrato: { rate: 5, depth: 0.007, delay: 0.35 }, breath: { level: 0.07, freq: 2.5, q: 2 }, reverb: 0.5, echo: 0.2, gate: 0.95 },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.2 },
+  },
+  chords: {
+    Dmaj9: ['D2', 'A3', 'C#4', 'E4', 'F#4'],
+    Bm7: ['B1', 'A3', 'D4', 'F#4'],
+    Gmaj7: ['G1', 'B3', 'D4', 'F#4'],
+    Asus: ['A1', 'E4', 'A4', 'B4'],
+  },
+  sections: [
+    { name: 'petals', bars: 4, prog: PROG, parts: { box: BOX } },
+    { name: 'walk', bars: 8, prog: PROG, parts: { box: BOX, keys: KEYS, bass: BASS }, drums: SHAKE },
+    { name: 'tune', bars: 8, prog: PROG, parts: { box: BOX, keys: KEYS, bass: BASS, flute: { notes: FLUTE } }, drums: WALK },
+    { name: 'tune, again', bars: 8, prog: PROG, parts: { box: BOX, keys: KEYS, bass: BASS, flute: { notes: FLUTE, octave: 1 } }, drums: WALK },
+    { name: 'blossom fall', bars: 4, prog: PROG, parts: { box: BOX, keys: KEYS } },
+  ],
+};
+
+})();
+
 tracks["harbor-lights"] = (() => {
 // Harbor Lights — city pop in the 80s style: FM electric piano, slap bass, bright brass stabs, a smooth lead, in F.
 
@@ -3978,6 +4032,62 @@ return {
     { name: 'flute', bars: 8, prog: PROG, parts: { khlui: { notes: THEME }, khim: KHIM, drone: DRONE } },
     { name: 'sun rises', bars: 8, prog: PROG, parts: { khlui: { notes: ANSWER }, khim: KHIM, ranat: { notes: ROLL }, drone: DRONE } },
     { name: 'quiet', bars: 4, prog: PROG, parts: { khlui: { notes: THEME }, drone: DRONE } },
+  ],
+};
+
+})();
+
+tracks["koto-rain"] = (() => {
+// Koto Rain — Japanese lofi in A, built on the hirajoshi-style scale (A B C E F): plucked koto arpeggios, a breathy shakuhachi tune, a distant temple bell and rain.
+
+const KOTO = { arp: '0.1.2.3.2.1.0.1.', len: 3 };
+const PAD = { comp: [[0, 16, 0.7]] };
+const BASS = { line: [[0, 0, 16, 0.8]] };
+const FLUTE = [
+  [[0, 'E5', 6], [6, 'C5', 2], [8, 'A4', 8]],
+  [[0, 'F5', 4], [4, 'E5', 4], [8, 'C5', 8]],
+  [[0, 'A5', 6], [6, 'F5', 2], [8, 'E5', 4], [12, 'C5', 4]],
+  [[0, 'B4', 4], [4, 'E5', 4], [8, 'A4', 8]],
+];
+const BELL = [[[0, 'A5', 16]], [], [], []];
+const RAIN = { hat: 'x.xxx.xx.xxxx.x.' };
+const SOFT = { kick: 'X.........x.....', snare: '....x.......x...', hat: 'x.xxx.xx.xxxx.x.' };
+const PROG = ['Am9', 'Fmaj7', 'Dm9', 'Esus'];
+
+return {
+  id: 'koto-rain',
+  title: 'Koto Rain',
+  mood: ['lofi', 'japanese'],
+  use: 'rainy shrine, tea house, quiet town level, night study',
+  key: 'A hirajoshi',
+  bpm: 68,
+  swing: 0.1,
+  humanize: 0.015,
+  master: { wobble: true, crackle: 0.5, tone: 5000, drive: 1.2, duck: 0.1, reverb: 0.6, reverbTime: 2.8, echoSteps: 3, drumTone: 9000 },
+  kit: {
+    kick: { from: 95, to: 50, sweep: 0.07, decay: 0.28, level: 0.7 },
+    snare: { freq: 2200, q: 0.6, level: 0.2, decay: 0.12, body: 190, bodyLevel: 0.1, late: 0.01 },
+    hat: { freq: 4000, level: 0.05, decay: 0.1 },
+  },
+  instruments: {
+    koto: { type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sawtooth', gain: 0.18 }], cutoff: 1400, filterEnv: 2500, filterDecay: 0.06, env: [0.002, 0.9, 0.04, 0.4], level: 0.3, glide: { from: -1, time: 0.04 }, reverb: 0.5, echo: 0.2 },
+    flute: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.25 }], cutoff: 2000, env: [0.08, 0.3, 0.75, 0.4], level: 0.16, vibrato: { rate: 4.8, depth: 0.008, delay: 0.4 }, breath: { level: 0.08, freq: 2.2, q: 2 }, reverb: 0.55, echo: 0.2, gate: 0.95 },
+    pad: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -8 }, { wave: 'triangle', detune: 8 }], cutoff: 700, env: [1.4, 1, 0.85, 2], level: 0.1, reverb: 0.8 },
+    bell: { type: 'epiano', ratio: 3.5, index: 0.5, indexDecay: 0.6, decay: 4, sustain: 0.05, release: 2, level: 0.16, reverb: 0.8, echo: 0.3 },
+    bass: { type: 'synth', wave: 'sine', env: [0.2, 1, 0.9, 0.8], level: 0.14 },
+  },
+  chords: {
+    Am9: ['A1', 'E3', 'B3', 'C4', 'E4'],
+    Fmaj7: ['F1', 'C3', 'E3', 'A3', 'C4'],
+    Dm9: ['D2', 'A3', 'C4', 'E4', 'F4'],
+    Esus: ['E2', 'B3', 'E4', 'A4'],
+  },
+  sections: [
+    { name: 'rain', bars: 4, prog: PROG, parts: { pad: PAD, bell: { notes: BELL } }, drums: RAIN },
+    { name: 'koto', bars: 8, prog: PROG, parts: { pad: PAD, koto: KOTO, bass: BASS }, drums: RAIN },
+    { name: 'shakuhachi', bars: 8, prog: PROG, parts: { pad: PAD, koto: KOTO, bass: BASS, flute: { notes: FLUTE } }, drums: SOFT },
+    { name: 'shakuhachi, again', bars: 8, prog: PROG, parts: { pad: PAD, koto: KOTO, bass: BASS, flute: { notes: FLUTE, octave: 1 } }, drums: SOFT },
+    { name: 'bell', bars: 4, prog: PROG, parts: { pad: PAD, koto: KOTO, bell: { notes: BELL } }, drums: RAIN },
   ],
 };
 
@@ -7401,6 +7511,64 @@ return {
     { name: 'lights off', bars: 4, prog: PROG, parts: { pad: PAD, bass: BASS }, drums: { hat: TICK.hat } },
     { name: 'crawl', bars: 8, prog: PROG, parts: { pizz: PIZZ, pad: PAD, bass: BASS }, drums: TICK },
     { name: 'close call', bars: 8, prog: PROG, parts: { pizz: PIZZ, pad: PAD, bass: BASS, vibes: { notes: VIBES } }, drums: TICK },
+  ],
+};
+
+})();
+
+tracks["shibuya-nights"] = (() => {
+// Shibuya Nights — city-pop lofi in F major: lush maj9 Rhodes, a bouncing bass, a soft synth lead and an eight-bar turnaround through Em7 and C7.
+
+const KEYS = { comp: [[0, 3, 0.8], [3, 1, 0.5], [6, 2, 0.7], [10, 3, 0.7], [14, 1, 0.5]], strum: 0.012 };
+const BASS = { line: [[0, 0, 3, 1], [4, 0, 1, 0.6], [6, 12, 2, 0.8], [8, 7, 3, 0.8], [12, 0, 2, 0.7], [14, 5, 2, 0.6]] };
+const LEAD = [
+  [[0, 'A5', 4], [4, 'G5', 2], [6, 'F5', 2], [8, 'C5', 8]],
+  [[0, 'B4', 4], [4, 'D5', 4], [8, 'G5', 6], [14, 'F#5', 2]],
+  [[0, 'E5', 4], [4, 'A5', 4], [8, 'G5', 4], [12, 'E5', 4]],
+  [[0, 'F5', 6], [6, 'E5', 2], [8, 'D5', 8]],
+  [[0, 'D5', 4], [4, 'F5', 4], [8, 'Bb5', 6], [14, 'A5', 2]],
+  [[0, 'G5', 4], [4, 'E5', 4], [8, 'Bb4', 4], [12, 'C5', 4]],
+  [[0, 'A5', 2], [2, 'C6', 2], [4, 'A5', 4], [8, 'G5', 4], [12, 'F5', 4]],
+  [[0, 'E5', 8], [8, 'G5', 4], [12, 'Bb5', 4]],
+];
+const GROOVE = { kick: 'X.....x...x.....', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.xx' };
+const FILL = { snare: '....x.....x.xxxx' };
+const PROG = ['Fmaj9', 'Em7', 'Am7', 'Dm9', 'Gm9', 'C7', 'Fmaj9', 'C7'];
+
+return {
+  id: 'shibuya-nights',
+  title: 'Shibuya Nights',
+  mood: ['lofi', 'japanese'],
+  use: 'neon city, night taxi, retro shop, 80s-style drive',
+  key: 'F major',
+  bpm: 98,
+  swing: 0.18,
+  humanize: 0.01,
+  master: { wobble: true, crackle: 0.25, tone: 6500, drive: 1.3, duck: 0.35, reverb: 0.45, reverbTime: 1.8, echoSteps: 3, drumTone: 7500 },
+  kit: {
+    kick: { from: 105, to: 48, sweep: 0.08, decay: 0.28, level: 0.8 },
+    snare: { freq: 2400, q: 0.6, level: 0.35, decay: 0.14, body: 200, bodyLevel: 0.15, late: 0.008 },
+    hat: { freq: 7500, level: 0.08, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.1, sustain: 0.25, release: 0.35, level: 0.17, tremolo: 0.2, tremoloRate: 4, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sawtooth', gain: 0.4 }, { wave: 'sine' }], cutoff: 600, filterEnv: 500, filterDecay: 0.08, env: [0.005, 0.2, 0.55, 0.06], level: 0.26 },
+    lead: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -6 }, { wave: 'sawtooth', detune: 6 }], cutoff: 1800, filterEnv: 800, filterDecay: 0.3, env: [0.03, 0.2, 0.7, 0.25], level: 0.24, vibrato: { rate: 5, depth: 0.006, delay: 0.3 }, reverb: 0.4, echo: 0.25, gate: 0.92, duck: true },
+  },
+  chords: {
+    Fmaj9: ['F2', 'A3', 'C4', 'E4', 'G4'],
+    Em7: ['E2', 'G3', 'B3', 'D4', 'G4'],
+    Am7: ['A1', 'G3', 'C4', 'E4', 'G4'],
+    Dm9: ['D2', 'C4', 'E4', 'F4', 'A4'],
+    Gm9: ['G1', 'F3', 'A3', 'Bb3', 'D4'],
+    C7: ['C2', 'Bb3', 'E4', 'G4', 'Bb4'],
+  },
+  sections: [
+    { name: 'neon', bars: 4, prog: PROG.slice(0, 4), parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG, parts: { keys: KEYS, bass: BASS }, drums: GROOVE, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG, parts: { keys: KEYS, bass: BASS, lead: { notes: LEAD } }, drums: GROOVE, fill: FILL },
+    { name: 'theme, higher', bars: 8, prog: PROG, parts: { keys: KEYS, bass: BASS, lead: { notes: LEAD, octave: 1 } }, drums: GROOVE, fill: FILL },
+    { name: 'taillights', bars: 4, prog: PROG.slice(0, 4), parts: { keys: KEYS, bass: BASS } },
   ],
 };
 
