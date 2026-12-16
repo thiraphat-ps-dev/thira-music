@@ -136,6 +136,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 126 | Phin and Ranat | phin, travel | 96 | road trip, village quest, market day |
 | 127 | Temple Rain | thai classical, rainy | 52 | temple in monsoon, quiet night, reflective menu |
 | 128 | Event Horizon | epic, cinematic | 80 | space travel, wormhole, planet landing, an emotional final scene |
+| 129 | Cassette Summer | lofi, nostalgic | 82 | road trip, photo album, summer memory |
+| 130 | Paper Boats | lofi, drifting | 73 | rain puddles, quiet river, childhood scene |
+| 131 | Soft Launch | lofi, hopeful | 79 | new beginning, start menu, first day |
+| 132 | Winter Kitchen | lofi, cozy | 70 | snowed-in home, cooking scene, warm hub |
+| 133 | Pillow Talk | lofi, tender | 67 | late chat, bedtime story, soft credits |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

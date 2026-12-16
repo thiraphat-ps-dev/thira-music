@@ -130,6 +130,11 @@ import ranatChase from './ranat-chase.js';
 import phinAndRanat from './phin-and-ranat.js';
 import templeRain from './temple-rain.js';
 import eventHorizon from './event-horizon.js';
+import cassetteSummer from './cassette-summer.js';
+import paperBoats from './paper-boats.js';
+import softLaunch from './soft-launch.js';
+import winterKitchen from './winter-kitchen.js';
+import pillowTalk from './pillow-talk.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -160,4 +165,5 @@ export default [
   keyboardStorm,
   khluiDawn, sawURiver, ranatChase, phinAndRanat, templeRain,
   eventHorizon,
+  cassetteSummer, paperBoats, softLaunch, winterKitchen, pillowTalk,
 ];
