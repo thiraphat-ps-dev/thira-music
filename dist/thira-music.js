@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, bus-stop-sun, candy-drop, canopy-drums, carnival-gate, cassette-90s, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, dusty-records, fault-line, fishbowl, future-bloom, gear-logic, glass-ceiling, gold-rush, golden-pavilion, greenhouse, hammock-hour, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-train-glow, last-wave, late-bus-home, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, noodle-steam, nora-tide, orange-peel, orbit-hall, overclock, paper-lanterns, paper-planes, phin-moonlight, pixel-parade, plaza-cumbia, pocket-radio, porch-light, quiet-letters, quiet-library, ramwong-evening, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, shadow-vent, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, snow-day, snow-globe, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, window-rain, window-seat, wub-temple */
+   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, bus-stop-sun, candy-drop, canopy-drums, carnival-gate, cassette-90s, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, dusty-records, fault-line, fishbowl, future-bloom, gear-logic, glass-ceiling, gold-rush, golden-pavilion, greenhouse, hammock-hour, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, khlui-dawn, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-train-glow, last-wave, late-bus-home, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, noodle-steam, nora-tide, orange-peel, orbit-hall, overclock, paper-lanterns, paper-planes, phin-and-ranat, phin-moonlight, pixel-parade, plaza-cumbia, pocket-radio, porch-light, quiet-letters, quiet-library, ramwong-evening, ranat-chase, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, saw-u-river, shadow-vent, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, snow-day, snow-globe, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, temple-rain, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, window-rain, window-seat, wub-temple */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -163,8 +163,12 @@ class Session {
     const def = this.tr.instruments[name];
     if (!def) return;
     dur *= def.gate ?? 1;
-    if (def.type === 'epiano') this.epiano(def, this.inp[name], t, m, dur, vel);
-    else this.synth(def, this.inp[name], t, m, dur, vel);
+    const hit = (tt, v, d) => def.type === 'epiano' ? this.epiano(def, this.inp[name], tt, m, d, v) : this.synth(def, this.inp[name], tt, m, d, v);
+    // roll: a long note is struck again and again (ranat / xylophone sustain)
+    if (def.roll && dur > def.roll * 1.8) {
+      const n = Math.floor(dur / def.roll);
+      for (let i = 0; i < n; i++) hit(t + i * def.roll, vel * (i ? def.rollVel ?? 0.6 : 1), def.roll * 1.1);
+    } else hit(t, vel, dur);
   }
 
   // FM pair: the modulation index decays, so the attack is bright and the tail is round
@@ -214,11 +218,20 @@ class Session {
     for (const o of d.oscs || [{ wave: d.wave }]) {
       const osc = ctx.createOscillator();
       this.setWave(osc, o.wave);
-      osc.frequency.value = f * Math.pow(2, o.octave || 0);
+      const of = f * Math.pow(2, o.octave || 0);
+      if (d.glide) { // slide up into each note, like a bowed Thai fiddle
+        osc.frequency.setValueAtTime(of * Math.pow(2, d.glide.from / 12), t);
+        osc.frequency.exponentialRampToValueAtTime(of, t + d.glide.time);
+      } else osc.frequency.value = of;
       if (o.detune) osc.detune.value = o.detune;
       if (vib) vib.connect(osc.frequency);
       if (o.gain != null) osc.connect(this.g(o.gain)).connect(dest); else osc.connect(dest);
       osc.start(t); osc.stop(end);
+    }
+    if (d.breath) { // airy noise next to the pitch: flutes (khlui), pi
+      const src = ctx.createBufferSource(); src.buffer = this.noise; src.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * (d.breath.freq ?? 2); bp.Q.value = d.breath.q ?? 2;
+      src.connect(bp).connect(this.g(d.breath.level)).connect(dest); src.start(t); src.stop(end);
     }
     if (d.pan) { const p = ctx.createStereoPanner(); p.pan.value = d.pan; amp.connect(p).connect(ch); }
     else amp.connect(ch);
@@ -3593,6 +3606,71 @@ return {
 
 })();
 
+tracks["khlui-dawn"] = (() => {
+// Khlui Dawn — a calm piece for the khlui (Thai bamboo flute) over a hammered khim and a soft ranat roll, in D pentatonic. The notes are original.
+
+const THEME = [
+  [[0,  'F#5',  6],  [6,  'A5',  2],  [8,  'B5',  8]],
+  [[0,  'A5',  4],  [4,  'F#5',  4],  [8,  'D5',  8]],
+  [[0,  'E5',  4],  [4,  'F#5',  4],  [8,  'A5',  4],  [12,  'F#5',  4]],
+  [[0,  'D5',  12],  [12,  'E5',  4]],
+];
+
+const ANSWER = [
+  [[0,  'B5',  4],  [4,  'A5',  2],  [6,  'F#5',  2],  [8,  'A5',  8]],
+  [[0,  'B5',  6],  [6,  'D6',  2],  [8,  'B5',  8]],
+  [[0,  'A5',  4],  [4,  'F#5',  2],  [6,  'E5',  2],  [8,  'F#5',  8]],
+  [[0,  'D5',  16]],
+];
+
+const ROLL = [
+  [[0,  'D5',  16]],
+  [[0,  'B4',  16]],
+  [[0,  'D5',  16]],
+  [[0,  'E5',  16]],
+];
+
+const KHIM = { arp: '0.1.2.1.0.1.2.1.', len: 1.2, octave: 1 };
+
+const DRONE = { comp: [[0, 16, 0.8]] };
+
+const PROG = ['D', 'Bm', 'D', 'A'];
+
+return {
+  id: 'khlui-dawn',
+  title: 'Khlui Dawn',
+  mood: ['thai classical', 'serene'],
+  use: 'sunrise at a temple, meditation, calm village morning',
+  key: 'D pentatonic',
+  bpm: 58,
+  humanize: 0.006,
+  master: { tone: 9000, drive: 1.1, duck: 0, reverb: 0.55, reverbTime: 2.2, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 55, sweep: 0.06, decay: 0.25, level: 0.5 },
+    hat: { freq: 6500, level: 0.09, decay: 0.03, open: 0.5 },
+    tom: { from: 130, to: 95, decay: 0.25, level: 0.45, skin: 0.2 },
+  },
+  instruments: {
+    khlui: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: 1, gain: 0.12 }], cutoff: 3500, env: [0.06, 0.2, 0.85, 0.2], level: 0.2, vibrato: { rate: 5.2, depth: 0.006, delay: 0.35 }, breath: { level: 0.06, freq: 3, q: 3 }, reverb: 0.5, echo: 0.2, gate: 0.95 },
+    khim: { type: 'epiano', ratio: 3, index: 0.9, decay: 0.5, sustain: 0.05, release: 0.4, level: 0.32, reverb: 0.4, echo: 0.2, roll: 0.11, rollVel: 0.55 },
+    ranat: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }, { wave: 'sine', octave: 2, gain: 0.15 }], cutoff: 3000, filterEnv: 2000, filterDecay: 0.03, env: [0.001, 0.18, 0.05, 0.12], level: 0.3, reverb: 0.35, roll: 0.075, rollVel: 0.65 },
+    drone: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }], cutoff: 700, env: [1.2, 1, 0.9, 1.5], level: 0.07, reverb: 0.5 },
+  },
+  chords: {
+    D: ['D2',  'A3',  'D4',  'F#4'],
+    Bm: ['B1',  'F#3',  'B3',  'D4'],
+    A: ['A1',  'E4',  'A4',  'B4'],
+  },
+  sections: [
+    { name: 'first light', bars: 4, prog: PROG, parts: { khim: KHIM, drone: DRONE } },
+    { name: 'flute', bars: 8, prog: PROG, parts: { khlui: { notes: THEME }, khim: KHIM, drone: DRONE } },
+    { name: 'sun rises', bars: 8, prog: PROG, parts: { khlui: { notes: ANSWER }, khim: KHIM, ranat: { notes: ROLL }, drone: DRONE } },
+    { name: 'quiet', bars: 4, prog: PROG, parts: { khlui: { notes: THEME }, drone: DRONE } },
+  ],
+};
+
+})();
+
 tracks["lagoon-sway"] = (() => {
 // Lagoon Sway — Hawaiian-style island tune in C: ukulele strum, slack-key bass, a steel-guitar slide melody, soft shaker, 6/8 sway.
 
@@ -5436,6 +5514,65 @@ return {
 
 })();
 
+tracks["phin-and-ranat"] = (() => {
+// Phin and Ranat — a walking tune for phin, ranat and khlui with a light ching groove, in A minor pentatonic. The notes are original.
+
+const TUNE = [
+  [[0,  'A4',  2],  [2,  'C5',  2],  [4,  'E5',  2],  [6,  'D5',  2],  [8,  'C5',  4],  [12,  'A4',  4]],
+  [[0,  'C5',  2],  [2,  'E5',  2],  [4,  'G5',  2],  [6,  'E5',  2],  [8,  'C5',  4],  [12,  'D5',  4]],
+  [[0,  'D5',  2],  [2,  'E5',  2],  [4,  'A5',  2],  [6,  'G5',  2],  [8,  'E5',  4],  [12,  'D5',  4]],
+  [[0,  'E5',  2],  [2,  'D5',  2],  [4,  'C5',  2],  [6,  'A4',  2],  [8,  'A4',  8]],
+];
+
+const LONG = [
+  [[0,  'E5',  8],  [8,  'A5',  8]],
+  [[0,  'G5',  8],  [8,  'E5',  8]],
+  [[0,  'A5',  8],  [8,  'D5',  8]],
+  [[0,  'C5',  16]],
+];
+
+const DRONE = { comp: [[0, 16, 0.8]] };
+
+const PERC = { hat: '..O...x...O...x.', tom: 'l...m...l.l.m...', kick: 'x.......x.......' };
+
+const PROG = ['Am', 'C', 'D', 'Am'];
+
+return {
+  id: 'phin-and-ranat',
+  title: 'Phin and Ranat',
+  mood: ['phin', 'travel'],
+  use: 'road trip, village quest, market day',
+  key: 'A minor pentatonic',
+  bpm: 96,
+  humanize: 0.006,
+  master: { tone: 9000, drive: 1.1, duck: 0, reverb: 0.55, reverbTime: 2.2, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 55, sweep: 0.06, decay: 0.25, level: 0.5 },
+    hat: { freq: 6500, level: 0.09, decay: 0.03, open: 0.5 },
+    tom: { from: 130, to: 95, decay: 0.25, level: 0.45, skin: 0.2 },
+  },
+  instruments: {
+    phin: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'triangle', detune: 7 }, { wave: 'square', octave: 1, gain: 0.15 }], cutoff: 2200, filterEnv: 4500, filterDecay: 0.04, q: 2.5, env: [0.001, 0.3, 0.15, 0.2], level: 0.4, echo: 0.15, reverb: 0.3 },
+    ranat: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }, { wave: 'sine', octave: 2, gain: 0.15 }], cutoff: 3000, filterEnv: 2000, filterDecay: 0.03, env: [0.001, 0.18, 0.05, 0.12], level: 0.3, reverb: 0.35, roll: 0.075, rollVel: 0.65 },
+    khlui: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: 1, gain: 0.12 }], cutoff: 3500, env: [0.06, 0.2, 0.85, 0.2], level: 0.2, vibrato: { rate: 5.2, depth: 0.006, delay: 0.35 }, breath: { level: 0.06, freq: 3, q: 3 }, reverb: 0.5, echo: 0.2, gate: 0.95 },
+    drone: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }], cutoff: 700, env: [1.2, 1, 0.9, 1.5], level: 0.07, reverb: 0.5 },
+  },
+  chords: {
+    Am: ['A1',  'E3',  'A3',  'C4',  'E4'],
+    C: ['C2',  'G3',  'C4',  'E4'],
+    D: ['D2',  'A3',  'D4',  'E4'],
+  },
+  sections: [
+    { name: 'walking', bars: 4, prog: PROG, parts: { phin: { notes: TUNE }, drone: DRONE } },
+    { name: 'road', bars: 8, prog: PROG, parts: { phin: { notes: TUNE }, drone: DRONE }, drums: PERC },
+    { name: 'market', bars: 8, prog: PROG, parts: { phin: { notes: TUNE }, ranat: { notes: TUNE, octave: 1 }, drone: DRONE }, drums: PERC },
+    { name: 'sunset', bars: 8, prog: PROG, parts: { phin: { notes: TUNE }, ranat: { notes: TUNE, octave: 1 }, khlui: { notes: LONG }, drone: DRONE }, drums: PERC },
+    { name: 'home', bars: 4, prog: PROG, parts: { phin: { notes: TUNE }, khlui: { notes: LONG }, drone: DRONE } },
+  ],
+};
+
+})();
+
 tracks["phin-moonlight"] = (() => {
 // Phin Under the Moon — an original tune in the style of Isan phin (lute) music: a bright plucked lead with
 // quick ornaments over open-string drones, on the A minor pentatonic (A C D E G), with ching, chap and klong.
@@ -5915,6 +6052,56 @@ return {
 
 })();
 
+tracks["ranat-chase"] = (() => {
+// Ranat Chase — a fast piphat-style chase: running ranat sixteenths, a pi (shawm) lead, gongs and a taphon-like drum, in G pentatonic. The notes are original.
+
+const RUN = [
+  [[0,  'G5',  1],  [1,  'A5',  1],  [2,  'B5',  1],  [3,  'D6',  1],  [4,  'B5',  2],  [6,  'A5',  2],  [8,  'G5',  1],  [9,  'E5',  1],  [10,  'D5',  1],  [11,  'E5',  1],  [12,  'G5',  4]],
+  [[0,  'E5',  1],  [1,  'G5',  1],  [2,  'A5',  1],  [3,  'B5',  1],  [4,  'A5',  2],  [6,  'G5',  2],  [8,  'E5',  1],  [9,  'D5',  1],  [10,  'B4',  1],  [11,  'D5',  1],  [12,  'E5',  4]],
+  [[0,  'D5',  1],  [1,  'E5',  1],  [2,  'G5',  1],  [3,  'A5',  1],  [4,  'B5',  1],  [5,  'A5',  1],  [6,  'G5',  1],  [7,  'E5',  1],  [8,  'D5',  2],  [10,  'E5',  2],  [12,  'G5',  4]],
+  [[0,  'A5',  1],  [1,  'B5',  1],  [2,  'D6',  1],  [3,  'B5',  1],  [4,  'A5',  2],  [6,  'G5',  2],  [8,  'A5',  1],  [9,  'G5',  1],  [10,  'E5',  1],  [11,  'D5',  1],  [12,  'D5',  4]],
+];
+
+const GONGS = { arp: '0...2...1...3...', len: 3 };
+
+const PERC = { hat: '..O.x.O...O.x.O.', tom: 'l..ml..ml.m.l.m.', kick: 'x...x...x...x...' };
+
+const PROG = ['G', 'Em', 'G', 'D'];
+
+return {
+  id: 'ranat-chase',
+  title: 'Ranat Chase',
+  mood: ['thai classical', 'adventure'],
+  use: 'jungle chase, temple raid, quick-footed boss intro',
+  key: 'G pentatonic',
+  bpm: 128,
+  humanize: 0.006,
+  master: { tone: 9000, drive: 1.1, duck: 0, reverb: 0.55, reverbTime: 2.2, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 55, sweep: 0.06, decay: 0.25, level: 0.5 },
+    hat: { freq: 6500, level: 0.09, decay: 0.03, open: 0.5 },
+    tom: { from: 130, to: 95, decay: 0.25, level: 0.45, skin: 0.2 },
+  },
+  instruments: {
+    ranat: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }, { wave: 'sine', octave: 2, gain: 0.15 }], cutoff: 3000, filterEnv: 2000, filterDecay: 0.03, env: [0.001, 0.18, 0.05, 0.12], level: 0.4, reverb: 0.35, roll: 0.075, rollVel: 0.65 },
+    gongs: { type: 'epiano', ratio: 2.76, index: 0.8, decay: 1.5, sustain: 0.15, release: 1, level: 0.14, reverb: 0.5, pan: -0.25 },
+    pi: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'square', gain: 0.5 }], cutoff: 2200, q: 2, env: [0.03, 0.2, 0.85, 0.1], level: 0.3, vibrato: { rate: 6, depth: 0.012, delay: 0.15 }, breath: { level: 0.03, freq: 2, q: 2 }, reverb: 0.4, gate: 0.92, pan: 0.25 },
+  },
+  chords: {
+    G: ['G2',  'G4',  'B4',  'D5',  'E5'],
+    Em: ['E2',  'E4',  'G4',  'B4',  'D5'],
+    D: ['D2',  'D4',  'E4',  'A4',  'B4'],
+  },
+  sections: [
+    { name: 'alarm', bars: 4, prog: PROG, parts: { gongs: GONGS, ranat: { notes: RUN } } },
+    { name: 'run', bars: 8, prog: PROG, parts: { gongs: GONGS, ranat: { notes: RUN } }, drums: PERC },
+    { name: 'pi joins', bars: 8, prog: PROG, parts: { gongs: GONGS, ranat: { notes: RUN }, pi: { notes: RUN.map(b => b.filter(n => n[2] >= 2)) } }, drums: PERC },
+    { name: 'catch me', bars: 4, prog: PROG, parts: { gongs: GONGS, ranat: { notes: RUN, octave: -1 }, pi: { notes: RUN.map(b => b.filter(n => n[2] >= 2)) } }, drums: PERC },
+  ],
+};
+
+})();
+
 tracks["red-corridor"] = (() => {
 // Red Corridor — tango in A minor: marcato piano on every beat, a bandoneon lead, a 3-3-2 bass, staccato strings.
 
@@ -6319,6 +6506,66 @@ return {
     { name: 'bazaar', bars: 8, prog: PROG, parts: { oud: { arp: '0123210301232103', len: 0.9 }, bass: BASS }, drums: DARBUKA },
     { name: 'caravan, again', bars: 8, prog: PROG, parts: { drone: DRONE, oud: OUD, bass: BASS, ney: { notes: NEY } }, drums: DARBUKA },
     { name: 'mirage', bars: 4, prog: ['E', 'F', 'E', 'E'], parts: { drone: DRONE, ney: { notes: [[[0, 'E5', 16]], [[0, 'F5', 16]], [[0, 'G#5', 8], [8, 'F5', 8]], [[0, 'E5', 16]]] } } },
+  ],
+};
+
+})();
+
+tracks["saw-u-river"] = (() => {
+// Saw U River — a lament for the saw u (bowed Thai fiddle) with a sliding bow, a khim answering and a khlui echo, in E minor pentatonic. The notes are original.
+
+const THEME = [
+  [[0,  'B4',  6],  [6,  'D5',  2],  [8,  'E5',  8]],
+  [[0,  'D5',  4],  [4,  'B4',  4],  [8,  'A4',  8]],
+  [[0,  'G4',  4],  [4,  'B4',  4],  [8,  'E5',  4],  [12,  'D5',  4]],
+  [[0,  'B4',  6],  [6,  'A4',  2],  [8,  'B4',  8]],
+];
+
+const ANSWER = [
+  [[0,  'E5',  4],  [4,  'G5',  4],  [8,  'B5',  8]],
+  [[0,  'A5',  4],  [4,  'G5',  4],  [8,  'E5',  8]],
+  [[0,  'D5',  4],  [4,  'E5',  4],  [8,  'G5',  4],  [12,  'E5',  4]],
+  [[0,  'B4',  16]],
+];
+
+const KHIM = { arp: '0.1.2.1.0.1.2.1.', len: 1.2, octave: 1 };
+
+const DRONE = { comp: [[0, 16, 0.8]] };
+
+const CHING = { hat: '....O.......O...' };
+
+const PROG = ['Em', 'D', 'Em', 'Am'];
+
+return {
+  id: 'saw-u-river',
+  title: 'Saw U River',
+  mood: ['thai classical', 'melancholy'],
+  use: 'river at dusk, farewell scene, sad village',
+  key: 'E minor pentatonic',
+  bpm: 66,
+  humanize: 0.006,
+  master: { tone: 9000, drive: 1.1, duck: 0, reverb: 0.55, reverbTime: 2.2, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 55, sweep: 0.06, decay: 0.25, level: 0.5 },
+    hat: { freq: 6500, level: 0.09, decay: 0.03, open: 0.5 },
+    tom: { from: 130, to: 95, decay: 0.25, level: 0.45, skin: 0.2 },
+  },
+  instruments: {
+    sawu: { type: 'synth', oscs: [{ wave: 'sawtooth' }, { wave: 'triangle', gain: 0.5 }], cutoff: 1400, q: 1.5, env: [0.06, 0.3, 0.8, 0.25], level: 0.27, vibrato: { rate: 5.5, depth: 0.012, delay: 0.25 }, glide: { from: -1.5, time: 0.07 }, breath: { level: 0.02, freq: 2, q: 1 }, reverb: 0.45, gate: 0.95 },
+    khim: { type: 'epiano', ratio: 3, index: 0.9, decay: 0.5, sustain: 0.05, release: 0.4, level: 0.32, reverb: 0.4, echo: 0.2, roll: 0.11, rollVel: 0.55 },
+    khlui: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: 1, gain: 0.12 }], cutoff: 3500, env: [0.06, 0.2, 0.85, 0.2], level: 0.2, vibrato: { rate: 5.2, depth: 0.006, delay: 0.35 }, breath: { level: 0.06, freq: 3, q: 3 }, reverb: 0.5, echo: 0.2, gate: 0.95 },
+    drone: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }], cutoff: 700, env: [1.2, 1, 0.9, 1.5], level: 0.07, reverb: 0.5 },
+  },
+  chords: {
+    Em: ['E2',  'B3',  'E4',  'G4'],
+    D: ['D2',  'A3',  'D4',  'E4'],
+    Am: ['A1',  'E4',  'A4',  'B4'],
+  },
+  sections: [
+    { name: 'mist', bars: 4, prog: PROG, parts: { khim: KHIM, drone: DRONE } },
+    { name: 'lament', bars: 8, prog: PROG, parts: { sawu: { notes: THEME }, khim: KHIM, drone: DRONE } },
+    { name: 'reply', bars: 8, prog: PROG, parts: { sawu: { notes: ANSWER }, khlui: { notes: THEME, octave: 1 }, khim: KHIM, drone: DRONE }, drums: CHING },
+    { name: 'farewell', bars: 4, prog: PROG, parts: { sawu: { notes: THEME }, drone: DRONE } },
   ],
 };
 
@@ -7366,6 +7613,70 @@ return {
     { name: 'gong', bars: 4, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL } },
     { name: 'saron', bars: 8, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL, saron: SARON }, drums: KENDANG },
     { name: 'bonang sings', bars: 8, prog: ['C', 'C', 'Ab', 'C'], parts: { gong: GONG, kempul: KEMPUL, saron: SARON, bonang: { notes: MELODY } }, drums: KENDANG },
+  ],
+};
+
+})();
+
+tracks["temple-rain"] = (() => {
+// Temple Rain — an ambient night of monsoon rain at a temple: a slow khim melody, a soft ranat roll and a distant khlui, in C pentatonic. The notes are original.
+
+const MEL = [
+  [[0,  'E5',  4],  [4,  'G5',  4],  [8,  'C6',  8]],
+  [[0,  'A5',  4],  [4,  'G5',  4],  [8,  'E5',  8]],
+  [[0,  'D5',  4],  [4,  'E5',  4],  [8,  'A5',  8]],
+  [[0,  'G5',  8],  [8,  'E5',  8]],
+];
+
+const FLUTE = [
+  [[0,  'G5',  16]],
+  [[0,  'E5',  16]],
+  [[0,  'A5',  8],  [8,  'G5',  8]],
+  [[0,  'C5',  16]],
+];
+
+const ROLL = [
+  [[0,  'G4',  16]],
+  [[0,  'A4',  16]],
+  [[0,  'A4',  16]],
+  [[0,  'G4',  16]],
+];
+
+const DRONE = { comp: [[0, 16, 0.8]] };
+
+const PROG = ['C', 'Am', 'D', 'G'];
+
+return {
+  id: 'temple-rain',
+  title: 'Temple Rain',
+  mood: ['thai classical', 'rainy'],
+  use: 'temple in monsoon, quiet night, reflective menu',
+  key: 'C pentatonic',
+  bpm: 52,
+  humanize: 0.006,
+  master: { tone: 9000, drive: 1.1, duck: 0, reverb: 0.55, reverbTime: 2.2, drumTone: 9000 },
+  kit: {
+    kick: { from: 90, to: 55, sweep: 0.06, decay: 0.25, level: 0.5 },
+    hat: { freq: 6500, level: 0.09, decay: 0.03, open: 0.5 },
+    tom: { from: 130, to: 95, decay: 0.25, level: 0.45, skin: 0.2 },
+  },
+  instruments: {
+    khim: { type: 'epiano', ratio: 3, index: 0.9, decay: 0.5, sustain: 0.05, release: 0.4, level: 0.32, reverb: 0.4, echo: 0.2, roll: 0.11, rollVel: 0.55 },
+    khlui: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: 1, gain: 0.12 }], cutoff: 3500, env: [0.06, 0.2, 0.85, 0.2], level: 0.15, vibrato: { rate: 5.2, depth: 0.006, delay: 0.35 }, breath: { level: 0.06, freq: 3, q: 3 }, reverb: 0.5, echo: 0.2, gate: 0.95 },
+    ranat: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }, { wave: 'sine', octave: 2, gain: 0.15 }], cutoff: 3000, filterEnv: 2000, filterDecay: 0.03, env: [0.001, 0.18, 0.05, 0.12], level: 0.22, reverb: 0.35, roll: 0.075, rollVel: 0.65 },
+    drone: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', octave: -1, gain: 0.6 }], cutoff: 700, env: [1.2, 1, 0.9, 1.5], level: 0.07, reverb: 0.5 },
+  },
+  chords: {
+    C: ['C2',  'G3',  'C4',  'E4'],
+    Am: ['A1',  'E3',  'A3',  'C4',  'E4'],
+    D: ['D2',  'A3',  'D4',  'E4'],
+    G: ['G1',  'D4',  'G4',  'B4'],
+  },
+  sections: [
+    { name: 'drops', bars: 4, prog: PROG, parts: { ranat: { notes: ROLL }, drone: DRONE } },
+    { name: 'gather', bars: 8, prog: PROG, parts: { khim: { notes: MEL }, ranat: { notes: ROLL }, drone: DRONE } },
+    { name: 'sing', bars: 8, prog: PROG, parts: { khim: { notes: MEL }, khlui: { notes: FLUTE }, ranat: { notes: ROLL }, drone: DRONE } },
+    { name: 'fade', bars: 4, prog: PROG, parts: { khim: { notes: MEL, octave: 1 }, drone: DRONE } },
   ],
 };
 

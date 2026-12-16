@@ -130,6 +130,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 120 | Bus Stop Sun | lofi, sunny | 86 | school morning, town square, easy walk |
 | 121 | Midnight Laundromat | lofi, neon | 72 | laundromat, late night, city interlude |
 | 122 | Keyboard Storm | action, piano rush | 200 | speedrun, final stage, meme challenge |
+| 123 | Khlui Dawn | thai classical, serene | 58 | sunrise at a temple, meditation, calm village morning |
+| 124 | Saw U River | thai classical, melancholy | 66 | river at dusk, farewell scene, sad village |
+| 125 | Ranat Chase | thai classical, adventure | 128 | jungle chase, temple raid, quick-footed boss intro |
+| 126 | Phin and Ranat | phin, travel | 96 | road trip, village quest, market day |
+| 127 | Temple Rain | thai classical, rainy | 52 | temple in monsoon, quiet night, reflective menu |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
@@ -235,6 +240,8 @@ Drum lanes: `kick`, `snare`, `hat`, `crash`, `clap`, `tom` (characters `h` `m` `
 Set `loop: false` for a cue that plays once; `tail` is how long the player waits for the echo before it stops.
 
 Instrument types: `epiano` (two-operator FM; raise `ratio` for bells) and `synth` (one or more oscillators, optional lowpass with envelope, ADSR, vibrato). Waves: `sine`, `triangle`, `square`, `sawtooth`, and `pulse12` / `pulse25` for chiptune. Add `dist` (drive, about 2 to 10) for an amp-style distortion and `cab` for its cabinet lowpass; `volume` sets the channel level after the amp.
+
+Thai-style voices: `roll: 0.075` on any instrument re-strikes a long note every 0.075 s (ranat and khim sustain, with `rollVel` for the repeat volume), `glide: { from: -1.5, time: 0.07 }` slides up into each note from that many semitones below (saw u, bowed fiddle), and `breath: { level: 0.06, freq: 3, q: 3 }` mixes in band-passed air noise (khlui flute, pi).
 
 ## License
 

@@ -124,6 +124,11 @@ import staticDreams from './static-dreams.js';
 import busStopSun from './bus-stop-sun.js';
 import midnightLaundromat from './midnight-laundromat.js';
 import keyboardStorm from './keyboard-storm.js';
+import khluiDawn from './khlui-dawn.js';
+import sawURiver from './saw-u-river.js';
+import ranatChase from './ranat-chase.js';
+import phinAndRanat from './phin-and-ranat.js';
+import templeRain from './temple-rain.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -152,4 +157,5 @@ export default [
   rooftopTea, lanternAlley, fishbowl, ticketStub, orangePeel,
   mothAndLamp, windowSeat, pocketRadio, slowTide, dustyRecords, noodleSteam, hammockHour, staticDreams, busStopSun, midnightLaundromat,
   keyboardStorm,
+  khluiDawn, sawURiver, ranatChase, phinAndRanat, templeRain,
 ];

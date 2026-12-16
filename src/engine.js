@@ -159,8 +159,12 @@ class Session {
     const def = this.tr.instruments[name];
     if (!def) return;
     dur *= def.gate ?? 1;
-    if (def.type === 'epiano') this.epiano(def, this.inp[name], t, m, dur, vel);
-    else this.synth(def, this.inp[name], t, m, dur, vel);
+    const hit = (tt, v, d) => def.type === 'epiano' ? this.epiano(def, this.inp[name], tt, m, d, v) : this.synth(def, this.inp[name], tt, m, d, v);
+    // roll: a long note is struck again and again (ranat / xylophone sustain)
+    if (def.roll && dur > def.roll * 1.8) {
+      const n = Math.floor(dur / def.roll);
+      for (let i = 0; i < n; i++) hit(t + i * def.roll, vel * (i ? def.rollVel ?? 0.6 : 1), def.roll * 1.1);
+    } else hit(t, vel, dur);
   }
 
   // FM pair: the modulation index decays, so the attack is bright and the tail is round
@@ -210,11 +214,20 @@ class Session {
     for (const o of d.oscs || [{ wave: d.wave }]) {
       const osc = ctx.createOscillator();
       this.setWave(osc, o.wave);
-      osc.frequency.value = f * Math.pow(2, o.octave || 0);
+      const of = f * Math.pow(2, o.octave || 0);
+      if (d.glide) { // slide up into each note, like a bowed Thai fiddle
+        osc.frequency.setValueAtTime(of * Math.pow(2, d.glide.from / 12), t);
+        osc.frequency.exponentialRampToValueAtTime(of, t + d.glide.time);
+      } else osc.frequency.value = of;
       if (o.detune) osc.detune.value = o.detune;
       if (vib) vib.connect(osc.frequency);
       if (o.gain != null) osc.connect(this.g(o.gain)).connect(dest); else osc.connect(dest);
       osc.start(t); osc.stop(end);
+    }
+    if (d.breath) { // airy noise next to the pitch: flutes (khlui), pi
+      const src = ctx.createBufferSource(); src.buffer = this.noise; src.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * (d.breath.freq ?? 2); bp.Q.value = d.breath.q ?? 2;
+      src.connect(bp).connect(this.g(d.breath.level)).connect(dest); src.start(t); src.stop(end);
     }
     if (d.pan) { const p = ctx.createStereoPanner(); p.pan.value = d.pan; amp.connect(p).connect(ch); }
     else amp.connect(ch);
