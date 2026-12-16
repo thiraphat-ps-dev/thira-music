@@ -123,6 +123,7 @@ import hammockHour from './hammock-hour.js';
 import staticDreams from './static-dreams.js';
 import busStopSun from './bus-stop-sun.js';
 import midnightLaundromat from './midnight-laundromat.js';
+import keyboardStorm from './keyboard-storm.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -150,4 +151,5 @@ export default [
   chromeRave, tidalPulse, candyDrop, moonlitRave, afterglow,
   rooftopTea, lanternAlley, fishbowl, ticketStub, orangePeel,
   mothAndLamp, windowSeat, pocketRadio, slowTide, dustyRecords, noodleSteam, hammockHour, staticDreams, busStopSun, midnightLaundromat,
+  keyboardStorm,
 ];

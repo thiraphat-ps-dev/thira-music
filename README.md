@@ -129,6 +129,7 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 119 | Static Dreams | lofi, sleepy | 66 | bedtime scene, dream hub, night radio |
 | 120 | Bus Stop Sun | lofi, sunny | 86 | school morning, town square, easy walk |
 | 121 | Midnight Laundromat | lofi, neon | 72 | laundromat, late night, city interlude |
+| 122 | Keyboard Storm | action, piano rush | 200 | speedrun, final stage, meme challenge |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

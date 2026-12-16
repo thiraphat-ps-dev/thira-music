@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, bus-stop-sun, candy-drop, canopy-drums, carnival-gate, cassette-90s, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, dusty-records, fault-line, fishbowl, future-bloom, gear-logic, glass-ceiling, gold-rush, golden-pavilion, greenhouse, hammock-hour, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-train-glow, last-wave, late-bus-home, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, noodle-steam, nora-tide, orange-peel, orbit-hall, overclock, paper-lanterns, paper-planes, phin-moonlight, pixel-parade, plaza-cumbia, pocket-radio, porch-light, quiet-letters, quiet-library, ramwong-evening, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, shadow-vent, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, snow-day, snow-globe, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, window-rain, window-seat, wub-temple */
+   Tracks: afterglow, andalusian-fire, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, brass-knuckle, bus-stop-sun, candy-drop, canopy-drums, carnival-gate, cassette-90s, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cradle-moon, dead-lot, desk-lamp, dhol-rush, drop-zone, dust-road-song, dusty-boots, dusty-records, fault-line, fishbowl, future-bloom, gear-logic, glass-ceiling, gold-rush, golden-pavilion, greenhouse, hammock-hour, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-train-glow, last-wave, late-bus-home, likay-stage, luk-thung-bus-stop, lute-and-lantern, mall-fountain, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, noodle-steam, nora-tide, orange-peel, orbit-hall, overclock, paper-lanterns, paper-planes, phin-moonlight, pixel-parade, plaza-cumbia, pocket-radio, porch-light, quiet-letters, quiet-library, ramwong-evening, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, shadow-vent, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, snow-day, snow-globe, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, toy-march, velvet-floor, window-rain, window-seat, wub-temple */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -3478,6 +3478,116 @@ return {
     { name: 'call', bars: 4, prog: PROG, parts: { drone: DRONE, tro: { notes: TRO.slice(2) } } },
     { name: 'trot', bars: 8, prog: PROG, parts: { drone: DRONE, bass: BASS, tro: { notes: TRO } }, drums: SKOR },
     { name: 'trot, higher', bars: 8, prog: PROG, parts: { drone: DRONE, bass: BASS, tro: { notes: TRO, octave: 1 } }, drums: SKOR },
+  ],
+};
+
+})();
+
+tracks["keyboard-storm"] = (() => {
+// Keyboard Storm — an original piano sprint in E minor: relentless left-hand ostinato, right-hand runs at thirty-second-note speed and a big-chord finish. Written in the spirit of the "impossible piano" internet challenge pieces, with its own notes.
+
+const PRE_R = [
+  [[0,  'E5',  8],  [8,  'B4',  8],  [16,  'G5',  8],  [24,  'E5',  8]],
+  [[0,  'E5',  8],  [8,  'C5',  8],  [16,  'G5',  8],  [24,  'E5',  8]],
+  [[0,  'E5',  8],  [8,  'A4',  8],  [16,  'C5',  8],  [24,  'E5',  8]],
+  [[0,  'D#5',  8],  [8,  'F#5',  8],  [16,  'B4',  8],  [24,  'D#5',  8]],
+];
+
+const PRE_L = [
+  [[0,  'E2',  8],  [8,  'E3',  8],  [16,  'B2',  8],  [24,  'E3',  8]],
+  [[0,  'C3',  8],  [8,  'C4',  8],  [16,  'G3',  8],  [24,  'C4',  8]],
+  [[0,  'A2',  8],  [8,  'A3',  8],  [16,  'E3',  8],  [24,  'A3',  8]],
+  [[0,  'B2',  8],  [8,  'B3',  8],  [16,  'F#3',  8],  [24,  'B3',  8]],
+];
+
+const CLIMB_R = [
+  [[0,  'E4',  2],  [2,  'G4',  2],  [4,  'B4',  2],  [6,  'E5',  2],  [8,  'G5',  2],  [10,  'B5',  2],  [12,  'E6',  2],  [14,  'B5',  2],  [16,  'G5',  2],  [18,  'E5',  2],  [20,  'B4',  2],  [22,  'G4',  2],  [24,  'E4',  2],  [26,  'G4',  2],  [28,  'B4',  2],  [30,  'E5',  2]],
+  [[0,  'E4',  2],  [2,  'G4',  2],  [4,  'C5',  2],  [6,  'E5',  2],  [8,  'G5',  2],  [10,  'C6',  2],  [12,  'E6',  2],  [14,  'C6',  2],  [16,  'G5',  2],  [18,  'E5',  2],  [20,  'C5',  2],  [22,  'G4',  2],  [24,  'E4',  2],  [26,  'G4',  2],  [28,  'C5',  2],  [30,  'E5',  2]],
+  [[0,  'E4',  2],  [2,  'A4',  2],  [4,  'C5',  2],  [6,  'E5',  2],  [8,  'A5',  2],  [10,  'C6',  2],  [12,  'E6',  2],  [14,  'C6',  2],  [16,  'A5',  2],  [18,  'E5',  2],  [20,  'C5',  2],  [22,  'A4',  2],  [24,  'E4',  2],  [26,  'A4',  2],  [28,  'C5',  2],  [30,  'E5',  2]],
+  [[0,  'F#4',  2],  [2,  'A4',  2],  [4,  'B4',  2],  [6,  'D#5',  2],  [8,  'F#5',  2],  [10,  'A5',  2],  [12,  'B5',  2],  [14,  'D#6',  2],  [16,  'B5',  2],  [18,  'A5',  2],  [20,  'F#5',  2],  [22,  'D#5',  2],  [24,  'B4',  2],  [26,  'A4',  2],  [28,  'F#4',  2],  [30,  'A4',  2]],
+];
+
+const CLIMB_L = [
+  [[0,  'E2',  4],  [4,  'E3',  4],  [8,  'B2',  4],  [12,  'E3',  4],  [16,  'E2',  4],  [20,  'E3',  4],  [24,  'B2',  4],  [28,  'E3',  4]],
+  [[0,  'C3',  4],  [4,  'C4',  4],  [8,  'G3',  4],  [12,  'C4',  4],  [16,  'C3',  4],  [20,  'C4',  4],  [24,  'G3',  4],  [28,  'C4',  4]],
+  [[0,  'A2',  4],  [4,  'A3',  4],  [8,  'E3',  4],  [12,  'A3',  4],  [16,  'A2',  4],  [20,  'A3',  4],  [24,  'E3',  4],  [28,  'A3',  4]],
+  [[0,  'B2',  4],  [4,  'B3',  4],  [8,  'F#3',  4],  [12,  'B3',  4],  [16,  'B2',  4],  [20,  'B3',  4],  [24,  'F#3',  4],  [28,  'B3',  4]],
+];
+
+const RUSH_R = [
+  [[0,  'E4',  1],  [1,  'G4',  1],  [2,  'B4',  1],  [3,  'E5',  1],  [4,  'G5',  1],  [5,  'B5',  1],  [6,  'E6',  1],  [7,  'B5',  1],  [8,  'G5',  1],  [9,  'E5',  1],  [10,  'B4',  1],  [11,  'G4',  1],  [12,  'E4',  1],  [13,  'G4',  1],  [14,  'B4',  1],  [15,  'E5',  1],  [16,  'G5',  1],  [17,  'B5',  1],  [18,  'E6',  1],  [19,  'B5',  1],  [20,  'G5',  1],  [21,  'E5',  1],  [22,  'B4',  1],  [23,  'G4',  1],  [24,  'E4',  1],  [25,  'G4',  1],  [26,  'B4',  1],  [27,  'E5',  1],  [28,  'G5',  1],  [29,  'B5',  1],  [30,  'E6',  1],  [31,  'B5',  1]],
+  [[0,  'E4',  1],  [1,  'G4',  1],  [2,  'C5',  1],  [3,  'E5',  1],  [4,  'G5',  1],  [5,  'C6',  1],  [6,  'E6',  1],  [7,  'C6',  1],  [8,  'G5',  1],  [9,  'E5',  1],  [10,  'C5',  1],  [11,  'G4',  1],  [12,  'E4',  1],  [13,  'G4',  1],  [14,  'C5',  1],  [15,  'E5',  1],  [16,  'G5',  1],  [17,  'C6',  1],  [18,  'E6',  1],  [19,  'C6',  1],  [20,  'G5',  1],  [21,  'E5',  1],  [22,  'C5',  1],  [23,  'G4',  1],  [24,  'E4',  1],  [25,  'G4',  1],  [26,  'C5',  1],  [27,  'E5',  1],  [28,  'G5',  1],  [29,  'C6',  1],  [30,  'E6',  1],  [31,  'C6',  1]],
+  [[0,  'E4',  1],  [1,  'A4',  1],  [2,  'C5',  1],  [3,  'E5',  1],  [4,  'A5',  1],  [5,  'C6',  1],  [6,  'E6',  1],  [7,  'C6',  1],  [8,  'A5',  1],  [9,  'E5',  1],  [10,  'C5',  1],  [11,  'A4',  1],  [12,  'E4',  1],  [13,  'A4',  1],  [14,  'C5',  1],  [15,  'E5',  1],  [16,  'A5',  1],  [17,  'C6',  1],  [18,  'E6',  1],  [19,  'C6',  1],  [20,  'A5',  1],  [21,  'E5',  1],  [22,  'C5',  1],  [23,  'A4',  1],  [24,  'E4',  1],  [25,  'A4',  1],  [26,  'C5',  1],  [27,  'E5',  1],  [28,  'A5',  1],  [29,  'C6',  1],  [30,  'E6',  1],  [31,  'C6',  1]],
+  [[0,  'F#4',  1],  [1,  'A4',  1],  [2,  'B4',  1],  [3,  'D#5',  1],  [4,  'F#5',  1],  [5,  'A5',  1],  [6,  'B5',  1],  [7,  'D#6',  1],  [8,  'B5',  1],  [9,  'A5',  1],  [10,  'F#5',  1],  [11,  'D#5',  1],  [12,  'B4',  1],  [13,  'A4',  1],  [14,  'F#4',  1],  [15,  'A4',  1],  [16,  'B4',  1],  [17,  'D#5',  1],  [18,  'F#5',  1],  [19,  'A5',  1],  [20,  'B5',  1],  [21,  'D#6',  1],  [22,  'B5',  1],  [23,  'A5',  1],  [24,  'F#5',  1],  [25,  'D#5',  1],  [26,  'B4',  1],  [27,  'A4',  1],  [28,  'F#4',  1],  [29,  'A4',  1],  [30,  'B4',  1],  [31,  'D#5',  1]],
+];
+
+const RUSH_L = [
+  [[0,  'E2',  2],  [2,  'E3',  2],  [4,  'B2',  2],  [6,  'E3',  2],  [8,  'E2',  2],  [10,  'E3',  2],  [12,  'B2',  2],  [14,  'E3',  2],  [16,  'E2',  2],  [18,  'E3',  2],  [20,  'B2',  2],  [22,  'E3',  2],  [24,  'E2',  2],  [26,  'E3',  2],  [28,  'B2',  2],  [30,  'E3',  2]],
+  [[0,  'C3',  2],  [2,  'C4',  2],  [4,  'G3',  2],  [6,  'C4',  2],  [8,  'C3',  2],  [10,  'C4',  2],  [12,  'G3',  2],  [14,  'C4',  2],  [16,  'C3',  2],  [18,  'C4',  2],  [20,  'G3',  2],  [22,  'C4',  2],  [24,  'C3',  2],  [26,  'C4',  2],  [28,  'G3',  2],  [30,  'C4',  2]],
+  [[0,  'A2',  2],  [2,  'A3',  2],  [4,  'E3',  2],  [6,  'A3',  2],  [8,  'A2',  2],  [10,  'A3',  2],  [12,  'E3',  2],  [14,  'A3',  2],  [16,  'A2',  2],  [18,  'A3',  2],  [20,  'E3',  2],  [22,  'A3',  2],  [24,  'A2',  2],  [26,  'A3',  2],  [28,  'E3',  2],  [30,  'A3',  2]],
+  [[0,  'B2',  2],  [2,  'B3',  2],  [4,  'F#3',  2],  [6,  'B3',  2],  [8,  'B2',  2],  [10,  'B3',  2],  [12,  'F#3',  2],  [14,  'B3',  2],  [16,  'B2',  2],  [18,  'B3',  2],  [20,  'F#3',  2],  [22,  'B3',  2],  [24,  'B2',  2],  [26,  'B3',  2],  [28,  'F#3',  2],  [30,  'B3',  2]],
+];
+
+const STORM_R = [
+  [[0,  'E4',  1],  [1,  'G4',  1],  [2,  'B4',  1],  [3,  'E5',  1],  [4,  'G5',  1],  [5,  'B5',  1],  [6,  'E6',  1],  [7,  'B5',  1],  [8,  'G5',  1],  [9,  'E5',  1],  [10,  'B4',  1],  [11,  'G4',  1],  [12,  'E4',  1],  [13,  'G4',  1],  [14,  'B4',  1],  [15,  'E5',  1],  [16,  'G5',  1],  [17,  'B5',  1],  [18,  'E6',  1],  [19,  'B5',  1],  [20,  'G5',  1],  [21,  'E5',  1],  [22,  'B4',  1],  [23,  'G4',  1],  [24,  'E4',  1],  [25,  'G4',  1],  [26,  'B4',  1],  [27,  'E5',  1],  [28,  'G5',  1],  [29,  'B5',  1],  [30,  'E6',  1],  [31,  'B5',  1]],
+  [[0,  'A4',  1],  [1,  'B4',  1],  [2,  'C5',  1],  [3,  'D#5',  1],  [4,  'E5',  1],  [5,  'F#5',  1],  [6,  'G5',  1],  [7,  'A5',  1],  [8,  'B5',  1],  [9,  'C6',  1],  [10,  'D#6',  1],  [11,  'E6',  1],  [12,  'D#6',  1],  [13,  'C6',  1],  [14,  'B5',  1],  [15,  'A5',  1],  [16,  'G5',  1],  [17,  'F#5',  1],  [18,  'E5',  1],  [19,  'D#5',  1],  [20,  'C5',  1],  [21,  'B4',  1],  [22,  'A4',  1],  [23,  'G4',  1],  [24,  'F#4',  1],  [25,  'E4',  1],  [26,  'F#4',  1],  [27,  'G4',  1],  [28,  'A4',  1],  [29,  'B4',  1],  [30,  'C5',  1],  [31,  'D#5',  1]],
+  [[0,  'E6',  1],  [1,  'C6',  1],  [2,  'A5',  1],  [3,  'E5',  1],  [4,  'C5',  1],  [5,  'A4',  1],  [6,  'E4',  1],  [7,  'A4',  1],  [8,  'C5',  1],  [9,  'E5',  1],  [10,  'A5',  1],  [11,  'C6',  1],  [12,  'E6',  1],  [13,  'C6',  1],  [14,  'A5',  1],  [15,  'E5',  1],  [16,  'C5',  1],  [17,  'A4',  1],  [18,  'E4',  1],  [19,  'A4',  1],  [20,  'C5',  1],  [21,  'E5',  1],  [22,  'A5',  1],  [23,  'C6',  1],  [24,  'E6',  1],  [25,  'C6',  1],  [26,  'A5',  1],  [27,  'E5',  1],  [28,  'C5',  1],  [29,  'A4',  1],  [30,  'E4',  1],  [31,  'A4',  1]],
+  [[0,  'G5',  1],  [1,  'A5',  1],  [2,  'B5',  1],  [3,  'C6',  1],  [4,  'D#6',  1],  [5,  'E6',  1],  [6,  'D#6',  1],  [7,  'C6',  1],  [8,  'B5',  1],  [9,  'A5',  1],  [10,  'G5',  1],  [11,  'F#5',  1],  [12,  'E5',  1],  [13,  'D#5',  1],  [14,  'C5',  1],  [15,  'B4',  1],  [16,  'A4',  1],  [17,  'G4',  1],  [18,  'F#4',  1],  [19,  'E4',  1],  [20,  'F#4',  1],  [21,  'G4',  1],  [22,  'A4',  1],  [23,  'B4',  1],  [24,  'C5',  1],  [25,  'D#5',  1],  [26,  'E5',  1],  [27,  'F#5',  1],  [28,  'G5',  1],  [29,  'A5',  1],  [30,  'B5',  1],  [31,  'C6',  1]],
+];
+
+const STORM_S = [
+  [[0,  'G4',  6],  [0,  'E5',  6],  [8,  'G4',  6],  [8,  'E5',  6],  [16,  'G4',  6],  [16,  'E5',  6],  [24,  'G4',  6],  [24,  'E5',  6]],
+  [[0,  'E4',  6],  [0,  'C5',  6],  [8,  'E4',  6],  [8,  'C5',  6],  [16,  'E4',  6],  [16,  'C5',  6],  [24,  'E4',  6],  [24,  'C5',  6]],
+  [[0,  'E4',  6],  [0,  'C5',  6],  [8,  'E4',  6],  [8,  'C5',  6],  [16,  'E4',  6],  [16,  'C5',  6],  [24,  'E4',  6],  [24,  'C5',  6]],
+  [[0,  'F#4',  6],  [0,  'B4',  6],  [8,  'F#4',  6],  [8,  'B4',  6],  [16,  'F#4',  6],  [16,  'B4',  6],  [24,  'F#4',  6],  [24,  'B4',  6]],
+];
+
+const FINAL_R = [
+  [[0,  'E5',  8],  [8,  'B5',  8],  [16,  'G5',  8],  [24,  'E6',  8]],
+  [[0,  'E5',  8],  [8,  'C6',  8],  [16,  'G5',  8],  [24,  'E6',  8]],
+  [[0,  'E5',  8],  [8,  'C6',  8],  [16,  'A5',  8],  [24,  'E6',  8]],
+  [[0,  'F#5',  8],  [8,  'B5',  8],  [16,  'A5',  8],  [24,  'D#6',  8]],
+];
+
+const FINAL_L = [
+  [[0,  'E2',  4],  [4,  'E3',  4],  [8,  'B2',  4],  [12,  'E3',  4],  [16,  'E2',  4],  [20,  'E3',  4],  [24,  'B2',  4],  [28,  'E3',  4]],
+  [[0,  'C3',  4],  [4,  'C4',  4],  [8,  'G3',  4],  [12,  'C4',  4],  [16,  'C3',  4],  [20,  'C4',  4],  [24,  'G3',  4],  [28,  'C4',  4]],
+  [[0,  'A2',  4],  [4,  'A3',  4],  [8,  'E3',  4],  [12,  'A3',  4],  [16,  'A2',  4],  [20,  'A3',  4],  [24,  'E3',  4],  [28,  'A3',  4]],
+  [[0,  'B2',  4],  [4,  'B3',  4],  [8,  'F#3',  4],  [12,  'B3',  4],  [16,  'B2',  4],  [20,  'B3',  4],  [24,  'F#3',  4],  [28,  'B3',  4]],
+];
+
+const PROG = ['Em', 'C', 'Am', 'B7'];
+
+return {
+  id: 'keyboard-storm',
+  title: 'Keyboard Storm',
+  mood: ['action', 'piano rush'],
+  use: 'speedrun, final stage, meme challenge, hands-on-fire moment',
+  key: 'E minor',
+  bpm: 400,
+  displayBpm: 200,
+  stepsPerBar: 32,
+  humanize: 0,
+  master: { tone: 11000, drive: 1.1, duck: 0, reverb: 0.22, reverbTime: 1.6, echoSteps: 3, drumTone: 9000 },
+  kit: {},
+  instruments: {
+    right: { type: 'epiano', ratio: 1, index: 0.55, indexDecay: 0.15, decay: 0.28, sustain: 0.02, release: 0.12, level: 0.2, reverb: 0.2, pan: 0.15 },
+    left: { type: 'epiano', ratio: 1, index: 0.4, indexDecay: 0.15, decay: 0.4, sustain: 0.05, release: 0.15, level: 0.2, reverb: 0.15, pan: -0.15 },
+    chord: { type: 'epiano', ratio: 1, index: 0.6, indexDecay: 0.2, decay: 0.5, sustain: 0.05, release: 0.2, level: 0.14, reverb: 0.3 },
+  },
+  chords: {
+    Em: ['E2', 'B3', 'E4', 'G4'],
+    C: ['C2', 'G3', 'C4', 'E4'],
+    Am: ['A1', 'E4', 'A4', 'C5'],
+    B7: ['B1', 'D#4', 'A4', 'B4'],
+  },
+  sections: [
+    { name: 'prelude', bars: 4, prog: PROG, parts: { right: { notes: PRE_R }, left: { notes: PRE_L } } },
+    { name: 'climb', bars: 8, prog: PROG, parts: { right: { notes: CLIMB_R }, left: { notes: CLIMB_L } } },
+    { name: 'rush', bars: 8, prog: PROG, parts: { right: { notes: RUSH_R }, left: { notes: RUSH_L } } },
+    { name: 'storm', bars: 8, prog: PROG, parts: { right: { notes: STORM_R }, left: { notes: RUSH_L }, chord: { notes: STORM_S } } },
+    { name: 'rush, again', bars: 8, prog: PROG, parts: { right: { notes: RUSH_R }, left: { notes: RUSH_L }, chord: { notes: STORM_S } } },
+    { name: 'finale', bars: 4, prog: PROG, parts: { right: { notes: FINAL_R }, left: { notes: FINAL_L }, chord: { notes: STORM_S } } },
   ],
 };
 
