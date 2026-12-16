@@ -155,6 +155,26 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 145 | Koto Rain | lofi, japanese | 68 | rainy shrine, tea house, quiet town level, night study |
 | 146 | Shibuya Nights | lofi, japanese | 98 | neon city, night taxi, retro shop, 80s-style drive |
 | 147 | Hanami Walk | lofi, japanese | 78 | spring festival, school path, cherry-blossom scene, gentle credits |
+| 148 | Back Booth | lofi, jazz-hop | 91 | corner table, noir cafe, late-night menu |
+| 149 | Cracked Vinyl | lofi, boom-bap | 90 | skate park, headphones-on level, city rooftop |
+| 150 | Fog Station | lofi, ambient | 50 | empty platform, sleep menu, foggy town |
+| 151 | Barn Door Sun | lofi, folk | 79 | farm level, road trip, sunny porch |
+| 152 | Candle Waltz | lofi, waltz | 97 | candlelit hall, tender scene, old mansion |
+| 153 | Little Lantern | lofi, lullaby | 63 | bedtime scene, child hero hub, soft intro |
+| 154 | Unsent Letter | lofi, piano | 68 | sad memory, mailbox scene, slow reflection |
+| 155 | Pink Neon Taxi | lofi, city-pop | 103 | night cab, retro city, 80s shop |
+| 156 | Lazy Veranda | lofi, bossa | 85 | villa porch, afternoon tea, slow cafe |
+| 157 | Concrete Garden | lofi, chillhop | 66 | city park, rooftop plants, walking hub |
+| 158 | Chrome Sunset | lofi, synthwave | 90 | retro highway, 80s drive, neon hub |
+| 159 | Soft Bass Yard | lofi, dub | 76 | island hub, sound-system lot, slow party |
+| 160 | Dim Floor | lofi, house | 108 | late club, after-party hub, low-light menu |
+| 161 | Torii Mist | lofi, japanese | 70 | shrine path, morning fog, quiet pilgrimage |
+| 162 | Mango Breeze | lofi, tropical | 102 | beach town, island hub, sunny market |
+| 163 | Blurred Lights | lofi, dream | 74 | night city through glass, dream sequence |
+| 164 | Backroom Blue | lofi, blues | 76 | smoky bar, detective lounge, slow case |
+| 165 | One Chord Garden | lofi, modal | 81 | meditation, repeat-loop level, quiet minigame |
+| 166 | Pixel Picnic | lofi, chiptune | 101 | retro park level, cartridge hub, sunny map |
+| 167 | Long Take | lofi, cinematic | 74 | film scene, wide landscape, patient story |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

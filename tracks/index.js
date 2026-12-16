@@ -149,6 +149,26 @@ import velvetOperator from './velvet-operator.js';
 import kotoRain from './koto-rain.js';
 import shibuyaNights from './shibuya-nights.js';
 import hanamiWalk from './hanami-walk.js';
+import backBooth from './back-booth.js';
+import crackedVinyl from './cracked-vinyl.js';
+import fogStation from './fog-station.js';
+import barnDoorSun from './barn-door-sun.js';
+import candleWaltz from './candle-waltz.js';
+import littleLantern from './little-lantern.js';
+import unsentLetter from './unsent-letter.js';
+import pinkNeonTaxi from './pink-neon-taxi.js';
+import lazyVeranda from './lazy-veranda.js';
+import concreteGarden from './concrete-garden.js';
+import chromeSunset from './chrome-sunset.js';
+import softBassYard from './soft-bass-yard.js';
+import dimFloor from './dim-floor.js';
+import toriiMist from './torii-mist.js';
+import mangoBreeze from './mango-breeze.js';
+import blurredLights from './blurred-lights.js';
+import backroomBlue from './backroom-blue.js';
+import oneChordGarden from './one-chord-garden.js';
+import pixelPicnic from './pixel-picnic.js';
+import longTake from './long-take.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -184,4 +204,6 @@ export default [
   velvetTrio, dustyBreak, glassRain, porchStrings, slowWaltzHome,
   velvetOperator,
   kotoRain, shibuyaNights, hanamiWalk,
+  backBooth, crackedVinyl, fogStation, barnDoorSun, candleWaltz, littleLantern, unsentLetter, pinkNeonTaxi, lazyVeranda, concreteGarden, chromeSunset, softBassYard, dimFloor, toriiMist, mangoBreeze, blurredLights, backroomBlue, oneChordGarden, pixelPicnic, longTake,
+  
 ];
