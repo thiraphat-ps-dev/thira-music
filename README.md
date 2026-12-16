@@ -175,6 +175,16 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 165 | One Chord Garden | lofi, modal | 81 | meditation, repeat-loop level, quiet minigame |
 | 166 | Pixel Picnic | lofi, chiptune | 101 | retro park level, cartridge hub, sunny map |
 | 167 | Long Take | lofi, cinematic | 74 | film scene, wide landscape, patient story |
+| 168 | Tram Line 9 | lofi, odd-meter | 84 | city tram ride, odd-time cafe, thoughtful commute |
+| 169 | Two Chords, One Window | lofi, modulating | 72 | a day passing, time-lapse, long window scene, loading screen |
+| 170 | Rain Delay | lofi, polymetric | 70 | waiting scene, stopped match, rainy bus shelter, idle puzzle |
+| 171 | Elevator to the 40th | lofi, lounge | 92 | hotel lobby, skyscraper level, quiet ascent, loading between floors |
+| 172 | Phone Booth | lofi, call-and-response | 90 | dialogue scene, two characters, hotline mini-game, chatty cafe |
+| 173 | Flea Market Dusk | lofi, klezmer | 96 | old-town market, street musicians, dusty trade hub, festival evening |
+| 174 | Night Shift Vending | lofi, minimal | 78 | empty office at night, vending machine glow, long idle, focus loop |
+| 175 | Breakbeat Lullaby | lofi, breakbeat | 84 | sleepy chase scene, night-time arcade, busy-but-gentle level |
+| 176 | Hymn for the Night Bus | lofi, hymn | 58 | last bus home, quiet reflection, small chapel scene, slow ending |
+| 177 | Bar of Seven | lofi, odd-meter | 100 | puzzle level, clockwork scene, quirky workshop, balkan cafe |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

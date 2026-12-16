@@ -169,6 +169,16 @@ import backroomBlue from './backroom-blue.js';
 import oneChordGarden from './one-chord-garden.js';
 import pixelPicnic from './pixel-picnic.js';
 import longTake from './long-take.js';
+import tramLine9 from './tram-line-9.js';
+import twoChordsOneWindow from './two-chords-one-window.js';
+import rainDelay from './rain-delay.js';
+import elevatorToThe40th from './elevator-to-the-40th.js';
+import phoneBooth from './phone-booth.js';
+import fleaMarketDusk from './flea-market-dusk.js';
+import nightShiftVending from './night-shift-vending.js';
+import breakbeatLullaby from './breakbeat-lullaby.js';
+import hymnForTheNightBus from './hymn-for-the-night-bus.js';
+import barOfSeven from './bar-of-seven.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -206,4 +216,5 @@ export default [
   kotoRain, shibuyaNights, hanamiWalk,
   backBooth, crackedVinyl, fogStation, barnDoorSun, candleWaltz, littleLantern, unsentLetter, pinkNeonTaxi, lazyVeranda, concreteGarden, chromeSunset, softBassYard, dimFloor, toriiMist, mangoBreeze, blurredLights, backroomBlue, oneChordGarden, pixelPicnic, longTake,
   
+  tramLine9, twoChordsOneWindow, rainDelay, elevatorToThe40th, phoneBooth, fleaMarketDusk, nightShiftVending, breakbeatLullaby, hymnForTheNightBus, barOfSeven,
 ];
