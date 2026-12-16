@@ -119,6 +119,16 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 109 | Fishbowl | lofi, dreamy | 77 | aquarium level, lazy afternoon, shop window |
 | 110 | Ticket Stub | lofi, wistful | 69 | old cinema, memory scene, end credits |
 | 111 | Orange Peel | lofi, bright | 84 | kitchen scene, morning stretch, cheerful hub |
+| 112 | Moth and Lamp | lofi, gentle | 75 | quiet night scene, camp, bug-catching |
+| 113 | Window Seat | lofi, pensive | 71 | train ride, rainy commute, long trip |
+| 114 | Pocket Radio | lofi, retro | 83 | old radio, junk shop, dusty attic |
+| 115 | Slow Tide | lofi, calm | 68 | beach at dusk, seaside town, harbor |
+| 116 | Dusty Records | lofi, crate-digging | 75 | record shop, collection menu, vinyl corner |
+| 117 | Noodle Steam | lofi, warm | 80 | street food, night stall, hungry hub |
+| 118 | Hammock Hour | lofi, lazy | 70 | lazy afternoon, garden break, campsite |
+| 119 | Static Dreams | lofi, sleepy | 66 | bedtime scene, dream hub, night radio |
+| 120 | Bus Stop Sun | lofi, sunny | 86 | school morning, town square, easy walk |
+| 121 | Midnight Laundromat | lofi, neon | 72 | laundromat, late night, city interlude |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

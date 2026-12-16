@@ -1,0 +1,65 @@
+// Slow Tide — lofi in B major: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a musicbox melody.
+
+const KEYS = { comp: [[0, 7, 0.9], [8, 3, 0.55], [12, 4, 0.6]], strum: 0.022 };
+const BASS = { line: [[0, 0, 6, 1], [8, 7, 3, 0.7], [12, 0, 3, 0.85]] };
+const DRUMS = { kick: 'X.........x.....', snare: '........X.......', hat: 'x...x...x...x.x.' };
+const FILL = { kick: 'X.........x.x...', snare: '........X.....xo' };
+
+const PROG_A = ['Dbm9', 'Gb9', 'Bmaj9', 'Abm7'];
+const PROG_B = ['Emaj9', 'Gb9', 'Ebm7', 'Abm9', 'Dbm9', 'Gb9', 'Bmaj9', 'Gb9'];
+
+const THEME = [
+  [[0, 'E5', 2], [2, 'Ab5', 2], [4, 'Bb5', 4], [8, 'Gb5', 4], [12, 'Ab5', 4]],
+  [[0, 'Gb5', 2], [2, 'Ab5', 2], [4, 'Gb5', 4], [8, 'Eb5', 4], [12, 'E5', 4]],
+  [[0, 'Eb5', 6], [6, 'Db5', 2], [8, 'B4', 8]],
+  [[0, 'B4', 4], [4, 'Eb5', 4], [8, 'E5', 4], [12, 'Eb5', 4]],
+];
+const BRIDGE = [
+  [[0, 'Eb5', 4], [4, 'Db5', 2], [6, 'B4', 2], [8, 'B4', 8]],
+  [[0, 'Bb4', 2], [2, 'B4', 2], [4, 'Eb5', 4], [8, 'B4', 4], [12, 'Db5', 4]],
+  [[0, 'Db5', 6], [6, 'Bb4', 2], [8, 'Bb4', 8]],
+  [[0, 'B4', 4], [4, 'Ab4', 4], [8, 'Ab4', 8]],
+  [[0, 'Ab4', 4], [4, 'Ab4', 4], [8, 'Ab4', 8]],
+  [[0, 'Bb4', 4], [4, 'Ab4', 4], [8, 'Bb4', 8]],
+  [[0, 'Bb4', 2], [2, 'Ab4', 2], [4, 'Bb4', 4], [8, 'Ab4', 4], [12, 'Bb4', 4]],
+  [[0, 'Bb4', 4], [4, 'Db5', 2], [6, 'B4', 2], [8, 'Db5', 8]],
+];
+
+export default {
+  id: 'slow-tide',
+  title: 'Slow Tide',
+  mood: ['lofi', 'calm'],
+  use: 'beach at dusk, seaside town, harbor',
+  key: 'B major',
+  bpm: 68,
+  swing: 0.17,
+  humanize: 0.008,
+  master: { wobble: true, crackle: 0.4, tone: 5000, drive: 1.5, duck: 0.45, reverb: 0.5, reverbTime: 2.2, echoSteps: 3, drumTone: 6000 },
+  kit: {
+    kick: { from: 105, to: 46, sweep: 0.08, decay: 0.32, level: 0.9 },
+    snare: { freq: 1600, q: 0.7, level: 0.4, decay: 0.16, body: 190, bodyLevel: 0.2, late: 0.015 },
+    hat: { freq: 4500, level: 0.1, decay: 0.035 },
+  },
+  instruments: {
+    keys: { type: 'epiano', ratio: 1, index: 1.2, indexDecay: 0.5, decay: 1.6, sustain: 0.3, release: 0.4, level: 0.115, tremolo: 0.2, tremoloRate: 3.5, reverb: 0.35, duck: true },
+    bass: { type: 'synth', oscs: [{ wave: 'sine' }, { wave: 'triangle', gain: 0.5 }], cutoff: 420, env: [0.012, 0.5, 0.6, 0.15], level: 0.15 },
+    lead: { type: 'epiano', ratio: 5, index: 0.6, decay: 0.9, sustain: 0.1, release: 0.7, level: 0.3, reverb: 0.6, echo: 0.35, duck: true },
+  },
+  chords: {
+    Dbm9: ['Db2', 'E3', 'Ab3', 'B3', 'Eb4'],
+    Gb9: ['Gb2', 'Bb3', 'Db4', 'E4', 'Ab4'],
+    Bmaj9: ['B1', 'Eb3', 'Gb3', 'Bb3', 'Db4'],
+    Abm7: ['Ab1', 'B3', 'Eb4', 'Gb4'],
+    Emaj9: ['E2', 'Ab3', 'B3', 'Eb4', 'Gb4'],
+    Ebm7: ['Eb2', 'Gb3', 'Bb3', 'Db4'],
+    Abm9: ['Ab1', 'B3', 'Eb4', 'Gb4', 'Bb4'],
+  },
+  sections: [
+    { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: 1 } }, drums: DRUMS, fill: FILL },
+    { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
+  ],
+};

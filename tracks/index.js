@@ -113,6 +113,16 @@ import lanternAlley from './lantern-alley.js';
 import fishbowl from './fishbowl.js';
 import ticketStub from './ticket-stub.js';
 import orangePeel from './orange-peel.js';
+import mothAndLamp from './moth-and-lamp.js';
+import windowSeat from './window-seat.js';
+import pocketRadio from './pocket-radio.js';
+import slowTide from './slow-tide.js';
+import dustyRecords from './dusty-records.js';
+import noodleSteam from './noodle-steam.js';
+import hammockHour from './hammock-hour.js';
+import staticDreams from './static-dreams.js';
+import busStopSun from './bus-stop-sun.js';
+import midnightLaundromat from './midnight-laundromat.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -139,4 +149,5 @@ export default [
   neonRunner, skyLantern, wubTemple, sunsetDeep, hardReset,
   chromeRave, tidalPulse, candyDrop, moonlitRave, afterglow,
   rooftopTea, lanternAlley, fishbowl, ticketStub, orangePeel,
+  mothAndLamp, windowSeat, pocketRadio, slowTide, dustyRecords, noodleSteam, hammockHour, staticDreams, busStopSun, midnightLaundromat,
 ];
