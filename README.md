@@ -141,6 +141,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 131 | Soft Launch | lofi, hopeful | 79 | new beginning, start menu, first day |
 | 132 | Winter Kitchen | lofi, cozy | 70 | snowed-in home, cooking scene, warm hub |
 | 133 | Pillow Talk | lofi, tender | 67 | late chat, bedtime story, soft credits |
+| 134 | Lemon Window | lofi, sunny | 85 | kitchen window, breakfast scene, bright morning |
+| 135 | Moon Bus | lofi, sleepy | 72 | night ride home, empty route, window reflections |
+| 136 | Quiet Arcade | lofi, neon-lit | 76 | arcade after closing, retro shop, idle hub |
+| 137 | Garden Hose | lofi, summery | 81 | backyard, water play, lazy weekend |
+| 138 | Last Page | lofi, reflective | 68 | reading nook, closing chapter, soft credits |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

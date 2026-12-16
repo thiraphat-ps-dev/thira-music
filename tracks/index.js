@@ -135,6 +135,11 @@ import paperBoats from './paper-boats.js';
 import softLaunch from './soft-launch.js';
 import winterKitchen from './winter-kitchen.js';
 import pillowTalk from './pillow-talk.js';
+import lemonWindow from './lemon-window.js';
+import moonBus from './moon-bus.js';
+import quietArcade from './quiet-arcade.js';
+import gardenHose from './garden-hose.js';
+import lastPage from './last-page.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -166,4 +171,5 @@ export default [
   khluiDawn, sawURiver, ranatChase, phinAndRanat, templeRain,
   eventHorizon,
   cassetteSummer, paperBoats, softLaunch, winterKitchen, pillowTalk,
+  lemonWindow, moonBus, quietArcade, gardenHose, lastPage,
 ];
