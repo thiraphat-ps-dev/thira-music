@@ -151,6 +151,7 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 141 | Glass Rain | lofi, ambient | 56 | rainy window, sleep menu, quiet study, calm exploration |
 | 142 | Porch Strings | lofi, folk | 74 | farmhouse, road trip, campfire, slow sunny day |
 | 143 | Slow Waltz Home | lofi, waltz | 52 | walking home at dusk, old music box scene, tender credits |
+| 144 | Velvet Operator | lofi, quiet-storm | 116 | night drive, hotel lounge, slick heist planning, late radio |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 

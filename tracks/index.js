@@ -145,6 +145,7 @@ import dustyBreak from './dusty-break.js';
 import glassRain from './glass-rain.js';
 import porchStrings from './porch-strings.js';
 import slowWaltzHome from './slow-waltz-home.js';
+import velvetOperator from './velvet-operator.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -178,4 +179,5 @@ export default [
   cassetteSummer, paperBoats, softLaunch, winterKitchen, pillowTalk,
   lemonWindow, moonBus, quietArcade, gardenHose, lastPage,
   velvetTrio, dustyBreak, glassRain, porchStrings, slowWaltzHome,
+  velvetOperator,
 ];
