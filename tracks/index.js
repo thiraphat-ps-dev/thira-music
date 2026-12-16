@@ -129,6 +129,7 @@ import sawURiver from './saw-u-river.js';
 import ranatChase from './ranat-chase.js';
 import phinAndRanat from './phin-and-ranat.js';
 import templeRain from './temple-rain.js';
+import eventHorizon from './event-horizon.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -158,4 +159,5 @@ export default [
   mothAndLamp, windowSeat, pocketRadio, slowTide, dustyRecords, noodleSteam, hammockHour, staticDreams, busStopSun, midnightLaundromat,
   keyboardStorm,
   khluiDawn, sawURiver, ranatChase, phinAndRanat, templeRain,
+  eventHorizon,
 ];

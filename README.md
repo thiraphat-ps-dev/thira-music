@@ -135,6 +135,7 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 125 | Ranat Chase | thai classical, adventure | 128 | jungle chase, temple raid, quick-footed boss intro |
 | 126 | Phin and Ranat | phin, travel | 96 | road trip, village quest, market day |
 | 127 | Temple Rain | thai classical, rainy | 52 | temple in monsoon, quiet night, reflective menu |
+| 128 | Event Horizon | epic, cinematic | 80 | space travel, wormhole, planet landing, an emotional final scene |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
