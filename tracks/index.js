@@ -140,6 +140,11 @@ import moonBus from './moon-bus.js';
 import quietArcade from './quiet-arcade.js';
 import gardenHose from './garden-hose.js';
 import lastPage from './last-page.js';
+import velvetTrio from './velvet-trio.js';
+import dustyBreak from './dusty-break.js';
+import glassRain from './glass-rain.js';
+import porchStrings from './porch-strings.js';
+import slowWaltzHome from './slow-waltz-home.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -172,4 +177,5 @@ export default [
   eventHorizon,
   cassetteSummer, paperBoats, softLaunch, winterKitchen, pillowTalk,
   lemonWindow, moonBus, quietArcade, gardenHose, lastPage,
+  velvetTrio, dustyBreak, glassRain, porchStrings, slowWaltzHome,
 ];

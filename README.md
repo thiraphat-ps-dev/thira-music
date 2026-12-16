@@ -146,6 +146,11 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 136 | Quiet Arcade | lofi, neon-lit | 76 | arcade after closing, retro shop, idle hub |
 | 137 | Garden Hose | lofi, summery | 81 | backyard, water play, lazy weekend |
 | 138 | Last Page | lofi, reflective | 68 | reading nook, closing chapter, soft credits |
+| 139 | Velvet Trio | lofi, jazz-hop | 80 | jazz club, detective office, late-night menu |
+| 140 | Dusty Break | lofi, boom-bap | 88 | skate park, city rooftop, headphones-on level |
+| 141 | Glass Rain | lofi, ambient | 56 | rainy window, sleep menu, quiet study, calm exploration |
+| 142 | Porch Strings | lofi, folk | 74 | farmhouse, road trip, campfire, slow sunny day |
+| 143 | Slow Waltz Home | lofi, waltz | 52 | walking home at dusk, old music box scene, tender credits |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
