@@ -1,6 +1,7 @@
 // Desk Lamp, 2 a.m. — lofi, ii-V-I-vi in C with a bridge that borrows a backdoor chord.
 
 const KEYS = { comp: [[0, 9, 0.9], [10, 5, 0.55]], strum: 0.018 };
+const PAD = { comp: [[0, 16, 0.7]] };
 const BASS = { line: [[0, 0, 5, 1], [7, 12, 1.2, 0.7], [10, 0, 3, 0.9], [14, 7, 1.6, 0.75]] };
 const DRUMS = {
   kick: ['X.........x.....', 'X......x..x.....'],
@@ -48,8 +49,9 @@ export default {
     lead: {
       type: 'synth', oscs: [{ wave: 'triangle' }, { wave: 'sine', octave: 1, gain: 0.18 }], cutoff: 2200,
       env: [0.025, 0.9, 0.7, 0.27], level: 0.23, vibrato: { rate: 5.2, depth: 0.005, delay: 0.35 },
-      duck: true, echo: 0.35, reverb: 0.35, gate: 0.92,
+      duck: true, echo: 0.15, reverb: 0.35, gate: 0.92,
     },
+    pad: { type: 'synth', oscs: [{ wave: 'sawtooth', detune: -9 }, { wave: 'triangle', detune: 9 }], cutoff: 900, env: [0.8, 1, 0.8, 1.2], level: 0.05, reverb: 0.5, duck: true },
   },
   chords: {
     Dm9: ['D2', 'F3', 'A3', 'C4', 'E4'],
@@ -63,10 +65,10 @@ export default {
   },
   sections: [
     { name: 'intro', bars: 4, prog: PROG_A, parts: { keys: KEYS } },
-    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS }, drums: DRUMS, fill: FILL },
-    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
-    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE } }, drums: DRUMS, fill: FILL },
-    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME } }, drums: DRUMS, fill: FILL },
+    { name: 'groove', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, pad: PAD }, drums: DRUMS, fill: FILL },
+    { name: 'theme', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: -1 }, pad: PAD }, drums: DRUMS, fill: FILL },
+    { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE, octave: -1 }, pad: PAD }, drums: DRUMS, fill: FILL },
+    { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME, octave: -1 }, pad: PAD }, drums: DRUMS, fill: FILL },
     { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
   ],
 };
