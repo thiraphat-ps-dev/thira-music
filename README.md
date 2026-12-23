@@ -2,7 +2,7 @@
 
 Original music for games and web pages, written as code. Every sound is synthesized live with the Web Audio API: no samples, no audio files, no dependencies, no build step.
 
-Each track is a small JavaScript data file (chords, patterns, melody). The engine is one file, about 420 lines.
+Each track is a small JavaScript data file (chords, patterns, melody). The engine is one file, about 650 lines.
 
 ## Tracks
 
@@ -185,6 +185,7 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 175 | Breakbeat Lullaby | lofi, breakbeat | 84 | sleepy chase scene, night-time arcade, busy-but-gentle level |
 | 176 | Hymn for the Night Bus | lofi, hymn | 58 | last bus home, quiet reflection, small chapel scene, slow ending |
 | 177 | Bar of Seven | lofi, odd-meter | 100 | puzzle level, clockwork scene, quirky workshop, balkan cafe |
+| 178 | Blue Kettle | lofi, soul-jazz | 76 | rainy kitchen, late study, quiet cafe, long focus |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
@@ -292,6 +293,18 @@ Set `loop: false` for a cue that plays once; `tail` is how long the player waits
 Instrument types: `epiano` (two-operator FM; raise `ratio` for bells) and `synth` (one or more oscillators, optional lowpass with envelope, ADSR, vibrato). Waves: `sine`, `triangle`, `square`, `sawtooth`, and `pulse12` / `pulse25` for chiptune. Add `dist` (drive, about 2 to 10) for an amp-style distortion and `cab` for its cabinet lowpass; `volume` sets the channel level after the amp.
 
 Thai-style voices: `roll: 0.075` on any instrument re-strikes a long note every 0.075 s (ranat and khim sustain, with `rollVel` for the repeat volume), `glide: { from: -1.5, time: 0.07 }` slides up into each note from that many semitones below (saw u, bowed fiddle), and `breath: { level: 0.06, freq: 3, q: 3 }` mixes in band-passed air noise (khlui flute, pi).
+
+Modelled voices: three instrument types compute each note from a small physical model the first time it is played, then reuse it. They sound closer to real instruments than the oscillator voices; [Blue Kettle](tracks/blue-kettle.js) is written for them.
+
+| Type    | Instrument                      | Main options                                                        |
+| ------- | ------------------------------- | ------------------------------------------------------------------- |
+| `tine`  | electric piano                  | `bark` (how hard it growls), `bell`, `autopan` (stereo swing)       |
+| `pluck` | nylon guitar, upright bass      | `damp`, `bright`, `pick` (position), `ring` (seconds), `body` (resonances as `[freq, q, gain]`), `finger` |
+| `felt`  | felt piano                      | `hard`, `hammer`                                                    |
+
+All three take `level`, `cutoff`, `release`, `pan` and `spread` (low notes left, high notes right). On any instrument, `late` and `loose` set its timing in seconds: a fixed lag and a random spread.
+
+For the rest of the band: `kit: { dusty: true }` swaps in worn drum hits with four takes each and `rim` is an extra lane; `feel: { snare: 0.016, hat: -0.004, loose: 0.004 }` moves drum lanes off the grid; `master.rain` adds rain, `master.reverbDamp` darkens the reverb tail; and `tone` / `toneTime` on a section close or open the master filter.
 
 ## License
 

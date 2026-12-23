@@ -179,6 +179,7 @@ import nightShiftVending from './night-shift-vending.js';
 import breakbeatLullaby from './breakbeat-lullaby.js';
 import hymnForTheNightBus from './hymn-for-the-night-bus.js';
 import barOfSeven from './bar-of-seven.js';
+import blueKettle from './blue-kettle.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -217,4 +218,5 @@ export default [
   backBooth, crackedVinyl, fogStation, barnDoorSun, candleWaltz, littleLantern, unsentLetter, pinkNeonTaxi, lazyVeranda, concreteGarden, chromeSunset, softBassYard, dimFloor, toriiMist, mangoBreeze, blurredLights, backroomBlue, oneChordGarden, pixelPicnic, longTake,
   
   tramLine9, twoChordsOneWindow, rainDelay, elevatorToThe40th, phoneBooth, fleaMarketDusk, nightShiftVending, breakbeatLullaby, hymnForTheNightBus, barOfSeven,
+  blueKettle,
 ];

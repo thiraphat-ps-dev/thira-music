@@ -22,6 +22,7 @@ const KIT = {
   snare: { freq: 1800, q: 0.7, level: 0.42, decay: 0.17, body: 200, bodyLevel: 0.2, late: 0.012 },
   hat: { freq: 7000, level: 0.13, decay: 0.04, open: 0.2 },
   crash: { freq: 5000, level: 0.2, decay: 1.2 },
+  rim: { level: 0.4 },
   tom: { from: 180, to: 90, decay: 0.35, level: 0.55, skin: 0.12 },
   clap: { freq: 1300, level: 0.4, decay: 0.16 },
   riser: { len: 4, level: 0.12, from: 300, to: 9000 },
@@ -35,6 +36,140 @@ export const trackSeconds = track => trackBars(track) * (track.stepsPerBar || 16
 // one pattern for every bar, or a list of per-bar patterns that cycles
 const laneOf = (x, b) => (Array.isArray(x) ? x[b % x.length] : x);
 const eventsOf = (x, b) => (Array.isArray(x[0]) && Array.isArray(x[0][0]) ? x[b % x.length] : x);
+
+// ----- modelled voices -----
+// Each note is computed once into a buffer (the physics is too heavy for live nodes), then played like a sample.
+// 24 kHz is plenty: these voices are dark, and it halves the work and the memory.
+const MODEL_RATE = 24000;
+const seeded = n => () => { n = (n + 0x6d2b79f5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const toBuffer = chans => {
+  const b = new AudioBuffer({ numberOfChannels: chans.length, length: chans[0].length, sampleRate: MODEL_RATE });
+  chans.forEach((c, i) => b.copyToChannel(c, i));
+  return b;
+};
+// same loudness for every note: RMS of the first quarter second, and a short fade so the buffer end never clicks
+const finish = chans => {
+  const n = Math.min(chans[0].length, MODEL_RATE / 4), end = chans[0].length, fade = Math.min(2400, end);
+  let e = 0;
+  for (const c of chans) for (let i = 0; i < n; i++) e += c[i] * c[i];
+  const k = 0.2 / Math.sqrt(e / (n * chans.length) || 1);
+  for (const c of chans) { for (let i = 0; i < end; i++) c[i] *= k; for (let i = 0; i < fade; i++) c[end - 1 - i] *= i / fade; }
+  return toBuffer(chans);
+};
+// adds resonances [frequency, Q, gain] to a signal: the wooden body of a guitar or a bass
+const addBody = (x, modes) => {
+  const dry = x.slice();
+  for (const [f, q, gain] of modes) {
+    const w = 2 * Math.PI * f / MODEL_RATE, al = Math.sin(w) / (2 * q), a0 = 1 + al, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0, b = al / a0;
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) { const y = b * (dry[i] - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = dry[i]; y2 = y1; y1 = y; x[i] += y * gain; }
+  }
+};
+const MODELS = {
+  // plucked string (Karplus-Strong): a burst of noise circulating in a delay line that loses its highs first
+  pluck(d, m) {
+    const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 97 + 5), damp = d.damp ?? 0.35, t60 = (d.ring ?? 3.5) * Math.pow(2, (52 - m) / 24);
+    const P = sr / f, N = Math.floor(P - damp - 0.1), fr = P - damp - N, c = (1 - fr) / (1 + fr), g = Math.pow(10, -3 / (f * t60));
+    const line = new Float32Array(N), a = d.bright ?? 0.35, at = Math.max(1, Math.round(N * (d.pick ?? 0.22)));
+    let e = Float32Array.from({ length: N }, () => rnd() * 2 - 1);
+    for (let pass = 0, y = 0; pass < 4; pass++) for (let i = 0; i < N; i++) { y += a * (e[i] - y); if (pass % 2) e[i] = y; }
+    let mean = 0;
+    for (let i = 0; i < N; i++) mean += line[i] = e[i] - e[(i - at + N) % N];
+    for (let i = 0; i < N; i++) line[i] -= mean / N;
+    const out = new Float32Array(Math.floor(sr * Math.min(d.seconds ?? 3, t60)));
+    for (let i = 0, p = 0, x1 = 0, l1 = 0, y1 = 0; i < out.length; i++) {
+      const x = line[p], l = (1 - damp) * x + damp * x1, y = c * l + l1 - c * y1;
+      x1 = x; l1 = l; y1 = y; line[p] = g * y; out[i] = x;
+      if (++p === N) p = 0;
+    }
+    addBody(out, d.body || [[105, 6, 1.1], [205, 8, 0.8], [410, 6, 0.4]]);
+    // the fingertip leaving the string
+    if (d.finger !== 0) { let y = 0, pk = 0; for (let i = 0; i < N; i++) pk = Math.max(pk, Math.abs(out[i])); for (let i = 0; i < 900; i++) { y += 0.12 * (rnd() * 2 - 1 - y); out[i] += y * pk * (d.finger ?? 0.5) * Math.exp(-i / 200); } }
+    return finish([out]);
+  },
+  // felt piano: stretched partials that each decay in two stages, two slightly different strings left and right, a soft hammer
+  felt(d, m) {
+    const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 31 + 7), hard = d.hard ?? 0.45, B = 0.00035 * Math.pow(2, (m - 60) / 10);
+    const len = Math.floor(sr * Math.min(d.seconds ?? 4, 4 * Math.pow(2, (66 - m) / 24))), chans = [new Float32Array(len), new Float32Array(len)];
+    for (let n = 1; n <= 18; n++) {
+      const fn = n * f * Math.sqrt(1 + B * n * n);
+      if (fn > sr * 0.42) break;
+      const amp = Math.exp(-(n - 1) * (1.15 - hard)) * (0.25 + Math.abs(Math.sin(Math.PI * n / 7.3))) , T = 1.5 * Math.pow(2, (60 - m) / 20) / (1 + 0.45 * (n - 1));
+      for (const [ch, cents] of [[0, -0.7], [1, 0.8]]) {
+        const w = 2 * Math.PI * fn * Math.pow(2, (cents + (rnd() - 0.5) * 0.5) / 1200) / sr, k = 2 * Math.cos(w), ph = rnd() * 0.6;
+        const x = chans[ch], fast = Math.exp(-1 / (T * 0.35 * sr)), slow = Math.exp(-1 / (T * 1.6 * sr));
+        let s1 = Math.sin(ph - w), s2 = Math.sin(ph - 2 * w), ea = amp * 0.7, eb = amp * 0.3;
+        for (let i = 0; i < len; i++) { const y = k * s1 - s2; s2 = s1; s1 = y; x[i] += y * (ea + eb); ea *= fast; eb *= slow; }
+      }
+    }
+    const rise = Math.floor(sr * 0.006);
+    let lo = 0;
+    for (let i = 0; i < 2400; i++) {
+      lo += 0.07 * (rnd() * 2 - 1 - lo);
+      for (const x of chans) { if (i < rise) x[i] *= Math.sin(Math.PI / 2 * i / rise); x[i] += lo * (d.hammer ?? 0.8) * Math.exp(-i / 420) * Math.min(1, i / 40); }
+    }
+    return finish(chans);
+  },
+  // electric piano: a tine swinging past an off-centre pickup. Hard notes swing further, so they bark; the tail is almost a sine
+  tine(d, m, layer) {
+    const f = mtof(m), sr = MODEL_RATE, len = Math.floor(sr * (d.seconds ?? 4)), out = new Float32Array(len);
+    const swing = (d.bark ?? 0.9) * [0.45, 0.75, 1.1][layer] * Math.pow(2, (60 - m) / 40), off = d.offset ?? 0.42, T = 1.5 * Math.pow(2, (60 - m) / 22);
+    const w = 2 * Math.PI * f / sr, bell = (d.bell ?? 0.05) * [0.5, 0.8, 1.2][layer], rest = 1 / (1 + off * off);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr, a = swing * (0.35 * Math.exp(-t / (T * 0.25)) + 0.65 * Math.exp(-t / T)) * Math.min(1, t / 0.003), x = a * Math.sin(w * i) + off;
+      out[i] = 1 / (1 + x * x) - rest;
+      if (t < 0.6 && f * 6.27 < sr * 0.45) out[i] += bell * Math.exp(-t / 0.09) * Math.sin(w * 6.27 * i) * Math.min(1, t / 0.001);
+    }
+    for (let i = 0, x1 = 0, y = 0; i < len; i++) { const x = out[i]; y = x - x1 + 0.997 * y; x1 = x; out[i] = y; }
+    return finish([out]);
+  },
+};
+// dusty drums: four takes of each hit, so no two in a row are the same recording
+const DUSTY = {
+  kick(rnd) {
+    const n = 9600, x = new Float32Array(n), top = 105 + rnd() * 10;
+    for (let i = 0, ph = 0, lo = 0; i < n; i++) {
+      const t = i / MODEL_RATE; ph += 2 * Math.PI * (51 + top * Math.exp(-t / 0.022)) / MODEL_RATE; lo += 0.25 * (rnd() * 2 - 1 - lo);
+      x[i] = Math.tanh(1.9 * Math.sin(ph) * Math.exp(-t / 0.11)) * 0.8 + lo * 0.5 * Math.exp(-t / 0.006);
+    }
+    return x;
+  },
+  snare(rnd) {
+    const n = 9600, x = new Float32Array(n), tune = 1 + (rnd() - 0.5) * 0.02;
+    for (let i = 0, lo = 0, hp = 0; i < n; i++) {
+      const t = i / MODEL_RATE, w = rnd() * 2 - 1; lo += 0.62 * (w - lo); hp += 0.16 * (lo - hp);
+      const wires = (lo - hp) * (0.75 * Math.exp(-t / 0.05) + 0.16 * Math.exp(-t / 0.13)) * Math.min(1, t / 0.0015);
+      const skin = Math.sin(2 * Math.PI * tune * (178 * t + 1.1 * (1 - Math.exp(-t / 0.012)))) * Math.exp(-t / 0.055) * 0.5 + Math.sin(2 * Math.PI * 331 * tune * t) * Math.exp(-t / 0.03) * 0.25;
+      x[i] = Math.tanh(1.6 * (wires + skin)) * 0.75;
+    }
+    return x;
+  },
+  rim(rnd) {
+    const n = 3600, x = new Float32Array(n), tune = 1 + (rnd() - 0.5) * 0.02;
+    for (let i = 0; i < n; i++) { const t = i / MODEL_RATE; x[i] = (Math.sin(2 * Math.PI * 420 * tune * t) * 0.5 + Math.sin(2 * Math.PI * 1130 * tune * t) * 0.35 + (rnd() - 0.5) * 0.5 * Math.exp(-t / 0.004)) * Math.exp(-t / 0.017); }
+    return x;
+  },
+  hat(rnd, open) {
+    const n = open ? 12000 : 3600, x = new Float32Array(n), T = open ? 0.12 : 0.017 + rnd() * 0.006, fs = [3127, 4211, 5393, 6427, 7801, 9203].map(f => f * (1 + (rnd() - 0.5) * 0.01));
+    for (let i = 0, p1 = 0, h = 0; i < n; i++) {
+      const t = i / MODEL_RATE; let y = (rnd() * 2 - 1) * 1.1;
+      for (const f of fs) y += Math.sin(2 * Math.PI * f * t) * 0.22;
+      h = 0.45 * (h + y - p1); p1 = y;
+      x[i] = h * (Math.exp(-t / T) + 0.06 * Math.exp(-t / 0.06)) * Math.min(1, t / 0.0008) * 0.6;
+    }
+    return x;
+  },
+};
+const modelCache = new WeakMap(), dustyCache = {};
+const modelled = (d, m, layer) => {
+  if (!modelCache.has(d)) modelCache.set(d, {});
+  const c = modelCache.get(d), key = m + ':' + layer;
+  return c[key] || (c[key] = MODELS[d.type](d, m, layer));
+};
+const dustyHit = (lane, open) => {
+  const c = dustyCache[lane + !!open] || (dustyCache[lane + !!open] = [1, 2, 3, 4].map(k => toBuffer([DUSTY[lane](seeded(k * 1009), open)])));
+  return c[Math.floor(Math.random() * c.length)];
+};
 
 class Session {
   constructor(ctx, track, out) {
@@ -66,7 +201,7 @@ class Session {
       fl.connect(g(0.00015)).connect(w.delayTime); fl.start(); this.loops.push(fl);
       head.connect(w); head = w;
     }
-    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = m.tone;
+    const tone = this.tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = m.tone;
     head.connect(tone); head = tone;
     if (m.drive > 0) {
       const sat = ctx.createWaveShaper(), curve = new Float32Array(1024);
@@ -78,7 +213,7 @@ class Session {
     head.connect(comp).connect(g(m.level)).connect(out);
 
     // shared effects
-    this.verb = ctx.createConvolver(); this.verb.buffer = this.impulse(m.reverbTime);
+    this.verb = ctx.createConvolver(); this.verb.buffer = m.reverbDamp ? this.darkImpulse(m.reverbTime, m.reverbDamp) : this.impulse(m.reverbTime);
     this.verb.connect(g(m.reverb)).connect(this.bus);
     this.echo = ctx.createDelay(2); this.echo.delayTime.value = m.echoSteps * this.stepDur;
     const fbTone = ctx.createBiquadFilter(); fbTone.type = 'lowpass'; fbTone.frequency.value = 1800;
@@ -95,6 +230,11 @@ class Session {
       const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
       cr.connect(hp).connect(g(m.crackle)).connect(this.bus); cr.start();
       this.loops.push(cr);
+    }
+
+    if (m.rain > 0) {
+      const rain = ctx.createBufferSource(); rain.buffer = this.rainBuffer(); rain.loop = true;
+      rain.connect(g(m.rain)).connect(this.bus); rain.start(); this.loops.push(rain);
     }
 
     // one channel per instrument
@@ -117,6 +257,14 @@ class Session {
       if (def.tremolo) {
         const lfo = ctx.createOscillator(); lfo.frequency.value = def.tremoloRate || 4.3;
         lfo.connect(g(def.tremolo)).connect(ch.gain); lfo.start(); this.loops.push(lfo);
+      }
+      if (def.autopan) { // the slow left-right swing of a suitcase electric piano
+        const pan = ctx.createStereoPanner(), lfo = ctx.createOscillator(); lfo.frequency.value = def.autopanRate || 1.6;
+        ch.disconnect(); ch.connect(pan);
+        pan.connect(def.duck ? this.duck : this.bus);
+        if (def.reverb) pan.connect(g(def.reverb)).connect(this.verb);
+        if (def.echo) pan.connect(g(def.echo)).connect(this.echo);
+        lfo.connect(g(def.autopan)).connect(pan.pan); lfo.start(); this.loops.push(lfo);
       }
       this.ch[name] = ch;
     }
@@ -144,6 +292,35 @@ class Session {
     }
     return b;
   }
+  // a room with soft walls: the highs die first, and the first echo comes a little later than the note
+  darkImpulse(sec, damp) {
+    const sr = this.ctx.sampleRate, pre = Math.floor(sr * 0.018), len = Math.floor(sr * sec) + pre, b = this.ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c);
+      let y = 0, z = 0;
+      for (let i = pre; i < len; i++) {
+        const k = (i - pre) / (len - pre), a = 0.5 * Math.exp(-k * 3.5 * damp) + 0.02;
+        y += a * (Math.random() * 2 - 1 - y); z += 0.012 * (y - z);
+        d[i] = (y - z) * Math.exp(-k * 6) * Math.min(1, (i - pre) / (sr * 0.01)) * (1 - k);
+      }
+    }
+    return b;
+  }
+  // rain on a window: a soft wash plus single drops, different left and right. Ends crossfade, so the loop has no seam
+  rainBuffer() {
+    const sr = this.ctx.sampleRate, len = sr * 11, over = sr, b = this.ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const x = new Float32Array(len + over);
+      for (let i = 0, y = 0, z = 0; i < x.length; i++) { y += 0.22 * (Math.random() * 2 - 1 - y); z += 0.03 * (y - z); x[i] = (y - z) * 0.5; }
+      for (let k = 0; k < 260; k++) {
+        const at = Math.floor(Math.random() * (x.length - 3000)), f = 900 + Math.random() * 2600, amp = 0.08 + Math.pow(Math.random(), 3) * 0.5;
+        for (let i = 0; i < 2400; i++) x[at + i] += Math.sin(2 * Math.PI * f * (1 + i / 24000) * i / sr) * amp * Math.exp(-i / (sr * 0.006)) * Math.min(1, i / 30);
+      }
+      const d = b.getChannelData(c);
+      for (let i = 0; i < len; i++) { const k = i / over; d[i] = k < 1 ? x[i] * Math.sqrt(k) + x[len + i] * Math.sqrt(1 - k) : x[i]; }
+    }
+    return b;
+  }
   setWave(osc, name = 'triangle') {
     if (!name.startsWith('pulse')) { osc.type = name; return; }
     if (!this.waves[name]) {
@@ -159,12 +336,31 @@ class Session {
     const def = this.tr.instruments[name];
     if (!def) return;
     dur *= def.gate ?? 1;
+    // a player's own timing: always a little late (or early), never twice the same
+    if (def.late || def.loose) t = Math.max(0, t + (def.late || 0) + (Math.random() - 0.5) * 2 * (def.loose || 0));
+    if (MODELS[def.type]) return this.model(def, this.inp[name], t, m, dur, vel * (0.94 + Math.random() * 0.12));
     const hit = (tt, v, d) => def.type === 'epiano' ? this.epiano(def, this.inp[name], tt, m, d, v) : this.synth(def, this.inp[name], tt, m, d, v);
     // roll: a long note is struck again and again (ranat / xylophone sustain)
     if (def.roll && dur > def.roll * 1.8) {
       const n = Math.floor(dur / def.roll);
       for (let i = 0; i < n; i++) hit(t + i * def.roll, vel * (i ? def.rollVel ?? 0.6 : 1), def.roll * 1.1);
     } else hit(t, vel, dur);
+  }
+
+  // modelled note: softer notes are also darker, and the damper falls when the note ends
+  model(d, ch, t, m, dur, vel) {
+    const ctx = this.ctx, src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), amp = ctx.createGain(), rel = d.release ?? 0.12;
+    src.buffer = modelled(d, m, d.type === 'tine' ? (vel < 0.5 ? 0 : vel < 0.8 ? 1 : 2) : 0);
+    src.detune.value = (Math.random() - 0.5) * 5;
+    if (d.slide) { src.detune.setValueAtTime(d.slide * 100, t); src.detune.linearRampToValueAtTime(0, t + 0.06); }
+    lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = (d.cutoff ?? 5000) * (0.35 + 0.65 * Math.min(1, vel));
+    amp.gain.setValueAtTime((d.level ?? 0.5) * Math.pow(vel, 1.3), t); amp.gain.setTargetAtTime(0, t + dur, rel);
+    src.connect(lp).connect(amp);
+    if (d.spread || d.pan) {
+      const p = ctx.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, (d.pan || 0) + (m - 62) / 24 * (d.spread || 0)));
+      amp.connect(p).connect(ch);
+    } else amp.connect(ch);
+    src.start(t); src.stop(t + dur + rel * 7);
   }
 
   // FM pair: the modulation index decays, so the attack is bright and the tail is round
@@ -244,6 +440,20 @@ class Session {
   drum(lane, t, ch) {
     const ctx = this.ctx, k = this.kit[lane], vel = lane === 'tom' && TOM[ch] ? 1 : VEL[ch];
     if (!k || !vel) return;
+    const feel = this.tr.feel;
+    if (feel) t = Math.max(0, t + (feel[lane] || 0) + (Math.random() - 0.5) * 2 * (feel.loose || 0));
+    if (lane === 'rim' || (this.tr.kit?.dusty && DUSTY[lane])) {
+      const src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), v = vel * (0.9 + Math.random() * 0.2);
+      src.buffer = dustyHit(lane, ch === 'O'); src.playbackRate.value = (k.tune ?? 1) * (0.985 + Math.random() * 0.03);
+      lp.type = 'lowpass'; lp.frequency.value = 2500 + 8500 * v;
+      src.connect(lp).connect(this.g(k.level * v)).connect(this.drums); src.start(t);
+      if (k.room) lp.connect(this.g(k.level * v * k.room)).connect(this.verb);
+      if (lane === 'kick' && this.m.duck > 0) {
+        this.duck.gain.setTargetAtTime(1 - (1 - this.m.duck) * vel, t, 0.008);
+        this.duck.gain.setTargetAtTime(1, t + 0.07, 0.14);
+      }
+      return;
+    }
     if (lane === 'kick') {
       const o = ctx.createOscillator(), amp = ctx.createGain();
       o.frequency.setValueAtTime(k.from, t); o.frequency.exponentialRampToValueAtTime(k.to, t + k.sweep);
@@ -298,6 +508,8 @@ class Session {
     const chord = sec.prog ? this.chords[sec.prog[b % sec.prog.length]] : null;
     const t = t0 + (s % 2 ? this.swing * sd : 0) + (Math.random() - 0.5) * 2 * this.human;
     if (s === 0) this.marks.push({ time: t0, bar: bar % this.totalBars, loop: Math.floor(bar / this.totalBars), section: sec.name });
+    // a section can close or open the master filter (a radio in the next room, then the door opens)
+    if (s === 0 && b === 0 && this.tr.sections.some(x => x.tone)) this.tone.frequency.setTargetAtTime(sec.tone || this.m.tone, t0, sec.toneTime ?? 0.4);
 
     for (const [name, p] of Object.entries(sec.parts || {})) {
       const oct = (p.octave || 0) * 12;
@@ -408,7 +620,11 @@ export async function renderBuffer(track, { loops = 1, tail = 3 } = {}) {
   const ctx = new OfflineAudioContext(2, Math.ceil(seconds * rate), rate);
   const s = new Session(ctx, track, ctx.destination);
   s.start(0.05);
-  s.pump(Infinity, trackBars(track) * s.spb * loops);
+  // schedule a few seconds at a time: with every note of a long track queued up front, rendering crawls
+  const limit = trackBars(track) * s.spb * loops, chunk = 4;
+  if (!ctx.suspend) { s.pump(Infinity, limit); return ctx.startRendering(); }
+  s.pump(chunk + 1, limit);
+  for (let t = chunk; t < seconds; t += chunk) ctx.suspend(t).then(() => { s.pump(t + chunk + 1, limit); ctx.resume(); });
   return ctx.startRendering();
 }
 

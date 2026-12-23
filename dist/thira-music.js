@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: afterglow, andalusian-fire, back-booth, backroom-blue, bar-of-seven, barn-door-sun, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, blurred-lights, brass-knuckle, breakbeat-lullaby, bus-stop-sun, candle-waltz, candy-drop, canopy-drums, carnival-gate, cassette-90s, cassette-summer, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, chrome-sunset, concrete-garden, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cracked-vinyl, cradle-moon, dead-lot, desk-lamp, dhol-rush, dim-floor, drop-zone, dust-road-song, dusty-boots, dusty-break, dusty-records, elevator-to-the-40th, event-horizon, fault-line, fishbowl, flea-market-dusk, fog-station, future-bloom, garden-hose, gear-logic, glass-ceiling, glass-rain, gold-rush, golden-pavilion, greenhouse, hammock-hour, hanami-walk, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, hymn-for-the-night-bus, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, khlui-dawn, koto-rain, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-page, last-train-glow, last-wave, late-bus-home, lazy-veranda, lemon-window, likay-stage, little-lantern, long-take, luk-thung-bus-stop, lute-and-lantern, mall-fountain, mango-breeze, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moon-bus, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, night-shift-vending, noodle-steam, nora-tide, one-chord-garden, orange-peel, orbit-hall, overclock, paper-boats, paper-lanterns, paper-planes, phin-and-ranat, phin-moonlight, phone-booth, pillow-talk, pink-neon-taxi, pixel-parade, pixel-picnic, plaza-cumbia, pocket-radio, porch-light, porch-strings, quiet-arcade, quiet-letters, quiet-library, rain-delay, ramwong-evening, ranat-chase, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, saw-u-river, shadow-vent, shibuya-nights, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, slow-waltz-home, snow-day, snow-globe, soft-bass-yard, soft-launch, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, temple-rain, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, torii-mist, toy-march, tram-line-9, two-chords-one-window, unsent-letter, velvet-floor, velvet-operator, velvet-trio, window-rain, window-seat, winter-kitchen, wub-temple */
+   Tracks: afterglow, andalusian-fire, back-booth, backroom-blue, bar-of-seven, barn-door-sun, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, blue-kettle, blurred-lights, brass-knuckle, breakbeat-lullaby, bus-stop-sun, candle-waltz, candy-drop, canopy-drums, carnival-gate, cassette-90s, cassette-summer, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, chrome-sunset, concrete-garden, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cracked-vinyl, cradle-moon, dead-lot, desk-lamp, dhol-rush, dim-floor, drop-zone, dust-road-song, dusty-boots, dusty-break, dusty-records, elevator-to-the-40th, event-horizon, fault-line, fishbowl, flea-market-dusk, fog-station, future-bloom, garden-hose, gear-logic, glass-ceiling, glass-rain, gold-rush, golden-pavilion, greenhouse, hammock-hour, hanami-walk, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, hymn-for-the-night-bus, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, khlui-dawn, koto-rain, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-page, last-train-glow, last-wave, late-bus-home, lazy-veranda, lemon-window, likay-stage, little-lantern, long-take, luk-thung-bus-stop, lute-and-lantern, mall-fountain, mango-breeze, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moon-bus, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, night-shift-vending, noodle-steam, nora-tide, one-chord-garden, orange-peel, orbit-hall, overclock, paper-boats, paper-lanterns, paper-planes, phin-and-ranat, phin-moonlight, phone-booth, pillow-talk, pink-neon-taxi, pixel-parade, pixel-picnic, plaza-cumbia, pocket-radio, porch-light, porch-strings, quiet-arcade, quiet-letters, quiet-library, rain-delay, ramwong-evening, ranat-chase, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, saw-u-river, shadow-vent, shibuya-nights, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, slow-waltz-home, snow-day, snow-globe, soft-bass-yard, soft-launch, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, temple-rain, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, torii-mist, toy-march, tram-line-9, two-chords-one-window, unsent-letter, velvet-floor, velvet-operator, velvet-trio, window-rain, window-seat, winter-kitchen, wub-temple */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -26,6 +26,7 @@ const KIT = {
   snare: { freq: 1800, q: 0.7, level: 0.42, decay: 0.17, body: 200, bodyLevel: 0.2, late: 0.012 },
   hat: { freq: 7000, level: 0.13, decay: 0.04, open: 0.2 },
   crash: { freq: 5000, level: 0.2, decay: 1.2 },
+  rim: { level: 0.4 },
   tom: { from: 180, to: 90, decay: 0.35, level: 0.55, skin: 0.12 },
   clap: { freq: 1300, level: 0.4, decay: 0.16 },
   riser: { len: 4, level: 0.12, from: 300, to: 9000 },
@@ -39,6 +40,140 @@ const trackSeconds = track => trackBars(track) * (track.stepsPerBar || 16) * 60 
 // one pattern for every bar, or a list of per-bar patterns that cycles
 const laneOf = (x, b) => (Array.isArray(x) ? x[b % x.length] : x);
 const eventsOf = (x, b) => (Array.isArray(x[0]) && Array.isArray(x[0][0]) ? x[b % x.length] : x);
+
+// ----- modelled voices -----
+// Each note is computed once into a buffer (the physics is too heavy for live nodes), then played like a sample.
+// 24 kHz is plenty: these voices are dark, and it halves the work and the memory.
+const MODEL_RATE = 24000;
+const seeded = n => () => { n = (n + 0x6d2b79f5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const toBuffer = chans => {
+  const b = new AudioBuffer({ numberOfChannels: chans.length, length: chans[0].length, sampleRate: MODEL_RATE });
+  chans.forEach((c, i) => b.copyToChannel(c, i));
+  return b;
+};
+// same loudness for every note: RMS of the first quarter second, and a short fade so the buffer end never clicks
+const finish = chans => {
+  const n = Math.min(chans[0].length, MODEL_RATE / 4), end = chans[0].length, fade = Math.min(2400, end);
+  let e = 0;
+  for (const c of chans) for (let i = 0; i < n; i++) e += c[i] * c[i];
+  const k = 0.2 / Math.sqrt(e / (n * chans.length) || 1);
+  for (const c of chans) { for (let i = 0; i < end; i++) c[i] *= k; for (let i = 0; i < fade; i++) c[end - 1 - i] *= i / fade; }
+  return toBuffer(chans);
+};
+// adds resonances [frequency, Q, gain] to a signal: the wooden body of a guitar or a bass
+const addBody = (x, modes) => {
+  const dry = x.slice();
+  for (const [f, q, gain] of modes) {
+    const w = 2 * Math.PI * f / MODEL_RATE, al = Math.sin(w) / (2 * q), a0 = 1 + al, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0, b = al / a0;
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) { const y = b * (dry[i] - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = dry[i]; y2 = y1; y1 = y; x[i] += y * gain; }
+  }
+};
+const MODELS = {
+  // plucked string (Karplus-Strong): a burst of noise circulating in a delay line that loses its highs first
+  pluck(d, m) {
+    const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 97 + 5), damp = d.damp ?? 0.35, t60 = (d.ring ?? 3.5) * Math.pow(2, (52 - m) / 24);
+    const P = sr / f, N = Math.floor(P - damp - 0.1), fr = P - damp - N, c = (1 - fr) / (1 + fr), g = Math.pow(10, -3 / (f * t60));
+    const line = new Float32Array(N), a = d.bright ?? 0.35, at = Math.max(1, Math.round(N * (d.pick ?? 0.22)));
+    let e = Float32Array.from({ length: N }, () => rnd() * 2 - 1);
+    for (let pass = 0, y = 0; pass < 4; pass++) for (let i = 0; i < N; i++) { y += a * (e[i] - y); if (pass % 2) e[i] = y; }
+    let mean = 0;
+    for (let i = 0; i < N; i++) mean += line[i] = e[i] - e[(i - at + N) % N];
+    for (let i = 0; i < N; i++) line[i] -= mean / N;
+    const out = new Float32Array(Math.floor(sr * Math.min(d.seconds ?? 3, t60)));
+    for (let i = 0, p = 0, x1 = 0, l1 = 0, y1 = 0; i < out.length; i++) {
+      const x = line[p], l = (1 - damp) * x + damp * x1, y = c * l + l1 - c * y1;
+      x1 = x; l1 = l; y1 = y; line[p] = g * y; out[i] = x;
+      if (++p === N) p = 0;
+    }
+    addBody(out, d.body || [[105, 6, 1.1], [205, 8, 0.8], [410, 6, 0.4]]);
+    // the fingertip leaving the string
+    if (d.finger !== 0) { let y = 0, pk = 0; for (let i = 0; i < N; i++) pk = Math.max(pk, Math.abs(out[i])); for (let i = 0; i < 900; i++) { y += 0.12 * (rnd() * 2 - 1 - y); out[i] += y * pk * (d.finger ?? 0.5) * Math.exp(-i / 200); } }
+    return finish([out]);
+  },
+  // felt piano: stretched partials that each decay in two stages, two slightly different strings left and right, a soft hammer
+  felt(d, m) {
+    const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 31 + 7), hard = d.hard ?? 0.45, B = 0.00035 * Math.pow(2, (m - 60) / 10);
+    const len = Math.floor(sr * Math.min(d.seconds ?? 4, 4 * Math.pow(2, (66 - m) / 24))), chans = [new Float32Array(len), new Float32Array(len)];
+    for (let n = 1; n <= 18; n++) {
+      const fn = n * f * Math.sqrt(1 + B * n * n);
+      if (fn > sr * 0.42) break;
+      const amp = Math.exp(-(n - 1) * (1.15 - hard)) * (0.25 + Math.abs(Math.sin(Math.PI * n / 7.3))) , T = 1.5 * Math.pow(2, (60 - m) / 20) / (1 + 0.45 * (n - 1));
+      for (const [ch, cents] of [[0, -0.7], [1, 0.8]]) {
+        const w = 2 * Math.PI * fn * Math.pow(2, (cents + (rnd() - 0.5) * 0.5) / 1200) / sr, k = 2 * Math.cos(w), ph = rnd() * 0.6;
+        const x = chans[ch], fast = Math.exp(-1 / (T * 0.35 * sr)), slow = Math.exp(-1 / (T * 1.6 * sr));
+        let s1 = Math.sin(ph - w), s2 = Math.sin(ph - 2 * w), ea = amp * 0.7, eb = amp * 0.3;
+        for (let i = 0; i < len; i++) { const y = k * s1 - s2; s2 = s1; s1 = y; x[i] += y * (ea + eb); ea *= fast; eb *= slow; }
+      }
+    }
+    const rise = Math.floor(sr * 0.006);
+    let lo = 0;
+    for (let i = 0; i < 2400; i++) {
+      lo += 0.07 * (rnd() * 2 - 1 - lo);
+      for (const x of chans) { if (i < rise) x[i] *= Math.sin(Math.PI / 2 * i / rise); x[i] += lo * (d.hammer ?? 0.8) * Math.exp(-i / 420) * Math.min(1, i / 40); }
+    }
+    return finish(chans);
+  },
+  // electric piano: a tine swinging past an off-centre pickup. Hard notes swing further, so they bark; the tail is almost a sine
+  tine(d, m, layer) {
+    const f = mtof(m), sr = MODEL_RATE, len = Math.floor(sr * (d.seconds ?? 4)), out = new Float32Array(len);
+    const swing = (d.bark ?? 0.9) * [0.45, 0.75, 1.1][layer] * Math.pow(2, (60 - m) / 40), off = d.offset ?? 0.42, T = 1.5 * Math.pow(2, (60 - m) / 22);
+    const w = 2 * Math.PI * f / sr, bell = (d.bell ?? 0.05) * [0.5, 0.8, 1.2][layer], rest = 1 / (1 + off * off);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr, a = swing * (0.35 * Math.exp(-t / (T * 0.25)) + 0.65 * Math.exp(-t / T)) * Math.min(1, t / 0.003), x = a * Math.sin(w * i) + off;
+      out[i] = 1 / (1 + x * x) - rest;
+      if (t < 0.6 && f * 6.27 < sr * 0.45) out[i] += bell * Math.exp(-t / 0.09) * Math.sin(w * 6.27 * i) * Math.min(1, t / 0.001);
+    }
+    for (let i = 0, x1 = 0, y = 0; i < len; i++) { const x = out[i]; y = x - x1 + 0.997 * y; x1 = x; out[i] = y; }
+    return finish([out]);
+  },
+};
+// dusty drums: four takes of each hit, so no two in a row are the same recording
+const DUSTY = {
+  kick(rnd) {
+    const n = 9600, x = new Float32Array(n), top = 105 + rnd() * 10;
+    for (let i = 0, ph = 0, lo = 0; i < n; i++) {
+      const t = i / MODEL_RATE; ph += 2 * Math.PI * (51 + top * Math.exp(-t / 0.022)) / MODEL_RATE; lo += 0.25 * (rnd() * 2 - 1 - lo);
+      x[i] = Math.tanh(1.9 * Math.sin(ph) * Math.exp(-t / 0.11)) * 0.8 + lo * 0.5 * Math.exp(-t / 0.006);
+    }
+    return x;
+  },
+  snare(rnd) {
+    const n = 9600, x = new Float32Array(n), tune = 1 + (rnd() - 0.5) * 0.02;
+    for (let i = 0, lo = 0, hp = 0; i < n; i++) {
+      const t = i / MODEL_RATE, w = rnd() * 2 - 1; lo += 0.62 * (w - lo); hp += 0.16 * (lo - hp);
+      const wires = (lo - hp) * (0.75 * Math.exp(-t / 0.05) + 0.16 * Math.exp(-t / 0.13)) * Math.min(1, t / 0.0015);
+      const skin = Math.sin(2 * Math.PI * tune * (178 * t + 1.1 * (1 - Math.exp(-t / 0.012)))) * Math.exp(-t / 0.055) * 0.5 + Math.sin(2 * Math.PI * 331 * tune * t) * Math.exp(-t / 0.03) * 0.25;
+      x[i] = Math.tanh(1.6 * (wires + skin)) * 0.75;
+    }
+    return x;
+  },
+  rim(rnd) {
+    const n = 3600, x = new Float32Array(n), tune = 1 + (rnd() - 0.5) * 0.02;
+    for (let i = 0; i < n; i++) { const t = i / MODEL_RATE; x[i] = (Math.sin(2 * Math.PI * 420 * tune * t) * 0.5 + Math.sin(2 * Math.PI * 1130 * tune * t) * 0.35 + (rnd() - 0.5) * 0.5 * Math.exp(-t / 0.004)) * Math.exp(-t / 0.017); }
+    return x;
+  },
+  hat(rnd, open) {
+    const n = open ? 12000 : 3600, x = new Float32Array(n), T = open ? 0.12 : 0.017 + rnd() * 0.006, fs = [3127, 4211, 5393, 6427, 7801, 9203].map(f => f * (1 + (rnd() - 0.5) * 0.01));
+    for (let i = 0, p1 = 0, h = 0; i < n; i++) {
+      const t = i / MODEL_RATE; let y = (rnd() * 2 - 1) * 1.1;
+      for (const f of fs) y += Math.sin(2 * Math.PI * f * t) * 0.22;
+      h = 0.45 * (h + y - p1); p1 = y;
+      x[i] = h * (Math.exp(-t / T) + 0.06 * Math.exp(-t / 0.06)) * Math.min(1, t / 0.0008) * 0.6;
+    }
+    return x;
+  },
+};
+const modelCache = new WeakMap(), dustyCache = {};
+const modelled = (d, m, layer) => {
+  if (!modelCache.has(d)) modelCache.set(d, {});
+  const c = modelCache.get(d), key = m + ':' + layer;
+  return c[key] || (c[key] = MODELS[d.type](d, m, layer));
+};
+const dustyHit = (lane, open) => {
+  const c = dustyCache[lane + !!open] || (dustyCache[lane + !!open] = [1, 2, 3, 4].map(k => toBuffer([DUSTY[lane](seeded(k * 1009), open)])));
+  return c[Math.floor(Math.random() * c.length)];
+};
 
 class Session {
   constructor(ctx, track, out) {
@@ -70,7 +205,7 @@ class Session {
       fl.connect(g(0.00015)).connect(w.delayTime); fl.start(); this.loops.push(fl);
       head.connect(w); head = w;
     }
-    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = m.tone;
+    const tone = this.tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = m.tone;
     head.connect(tone); head = tone;
     if (m.drive > 0) {
       const sat = ctx.createWaveShaper(), curve = new Float32Array(1024);
@@ -82,7 +217,7 @@ class Session {
     head.connect(comp).connect(g(m.level)).connect(out);
 
     // shared effects
-    this.verb = ctx.createConvolver(); this.verb.buffer = this.impulse(m.reverbTime);
+    this.verb = ctx.createConvolver(); this.verb.buffer = m.reverbDamp ? this.darkImpulse(m.reverbTime, m.reverbDamp) : this.impulse(m.reverbTime);
     this.verb.connect(g(m.reverb)).connect(this.bus);
     this.echo = ctx.createDelay(2); this.echo.delayTime.value = m.echoSteps * this.stepDur;
     const fbTone = ctx.createBiquadFilter(); fbTone.type = 'lowpass'; fbTone.frequency.value = 1800;
@@ -99,6 +234,11 @@ class Session {
       const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
       cr.connect(hp).connect(g(m.crackle)).connect(this.bus); cr.start();
       this.loops.push(cr);
+    }
+
+    if (m.rain > 0) {
+      const rain = ctx.createBufferSource(); rain.buffer = this.rainBuffer(); rain.loop = true;
+      rain.connect(g(m.rain)).connect(this.bus); rain.start(); this.loops.push(rain);
     }
 
     // one channel per instrument
@@ -121,6 +261,14 @@ class Session {
       if (def.tremolo) {
         const lfo = ctx.createOscillator(); lfo.frequency.value = def.tremoloRate || 4.3;
         lfo.connect(g(def.tremolo)).connect(ch.gain); lfo.start(); this.loops.push(lfo);
+      }
+      if (def.autopan) { // the slow left-right swing of a suitcase electric piano
+        const pan = ctx.createStereoPanner(), lfo = ctx.createOscillator(); lfo.frequency.value = def.autopanRate || 1.6;
+        ch.disconnect(); ch.connect(pan);
+        pan.connect(def.duck ? this.duck : this.bus);
+        if (def.reverb) pan.connect(g(def.reverb)).connect(this.verb);
+        if (def.echo) pan.connect(g(def.echo)).connect(this.echo);
+        lfo.connect(g(def.autopan)).connect(pan.pan); lfo.start(); this.loops.push(lfo);
       }
       this.ch[name] = ch;
     }
@@ -148,6 +296,35 @@ class Session {
     }
     return b;
   }
+  // a room with soft walls: the highs die first, and the first echo comes a little later than the note
+  darkImpulse(sec, damp) {
+    const sr = this.ctx.sampleRate, pre = Math.floor(sr * 0.018), len = Math.floor(sr * sec) + pre, b = this.ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c);
+      let y = 0, z = 0;
+      for (let i = pre; i < len; i++) {
+        const k = (i - pre) / (len - pre), a = 0.5 * Math.exp(-k * 3.5 * damp) + 0.02;
+        y += a * (Math.random() * 2 - 1 - y); z += 0.012 * (y - z);
+        d[i] = (y - z) * Math.exp(-k * 6) * Math.min(1, (i - pre) / (sr * 0.01)) * (1 - k);
+      }
+    }
+    return b;
+  }
+  // rain on a window: a soft wash plus single drops, different left and right. Ends crossfade, so the loop has no seam
+  rainBuffer() {
+    const sr = this.ctx.sampleRate, len = sr * 11, over = sr, b = this.ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const x = new Float32Array(len + over);
+      for (let i = 0, y = 0, z = 0; i < x.length; i++) { y += 0.22 * (Math.random() * 2 - 1 - y); z += 0.03 * (y - z); x[i] = (y - z) * 0.5; }
+      for (let k = 0; k < 260; k++) {
+        const at = Math.floor(Math.random() * (x.length - 3000)), f = 900 + Math.random() * 2600, amp = 0.08 + Math.pow(Math.random(), 3) * 0.5;
+        for (let i = 0; i < 2400; i++) x[at + i] += Math.sin(2 * Math.PI * f * (1 + i / 24000) * i / sr) * amp * Math.exp(-i / (sr * 0.006)) * Math.min(1, i / 30);
+      }
+      const d = b.getChannelData(c);
+      for (let i = 0; i < len; i++) { const k = i / over; d[i] = k < 1 ? x[i] * Math.sqrt(k) + x[len + i] * Math.sqrt(1 - k) : x[i]; }
+    }
+    return b;
+  }
   setWave(osc, name = 'triangle') {
     if (!name.startsWith('pulse')) { osc.type = name; return; }
     if (!this.waves[name]) {
@@ -163,12 +340,31 @@ class Session {
     const def = this.tr.instruments[name];
     if (!def) return;
     dur *= def.gate ?? 1;
+    // a player's own timing: always a little late (or early), never twice the same
+    if (def.late || def.loose) t = Math.max(0, t + (def.late || 0) + (Math.random() - 0.5) * 2 * (def.loose || 0));
+    if (MODELS[def.type]) return this.model(def, this.inp[name], t, m, dur, vel * (0.94 + Math.random() * 0.12));
     const hit = (tt, v, d) => def.type === 'epiano' ? this.epiano(def, this.inp[name], tt, m, d, v) : this.synth(def, this.inp[name], tt, m, d, v);
     // roll: a long note is struck again and again (ranat / xylophone sustain)
     if (def.roll && dur > def.roll * 1.8) {
       const n = Math.floor(dur / def.roll);
       for (let i = 0; i < n; i++) hit(t + i * def.roll, vel * (i ? def.rollVel ?? 0.6 : 1), def.roll * 1.1);
     } else hit(t, vel, dur);
+  }
+
+  // modelled note: softer notes are also darker, and the damper falls when the note ends
+  model(d, ch, t, m, dur, vel) {
+    const ctx = this.ctx, src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), amp = ctx.createGain(), rel = d.release ?? 0.12;
+    src.buffer = modelled(d, m, d.type === 'tine' ? (vel < 0.5 ? 0 : vel < 0.8 ? 1 : 2) : 0);
+    src.detune.value = (Math.random() - 0.5) * 5;
+    if (d.slide) { src.detune.setValueAtTime(d.slide * 100, t); src.detune.linearRampToValueAtTime(0, t + 0.06); }
+    lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = (d.cutoff ?? 5000) * (0.35 + 0.65 * Math.min(1, vel));
+    amp.gain.setValueAtTime((d.level ?? 0.5) * Math.pow(vel, 1.3), t); amp.gain.setTargetAtTime(0, t + dur, rel);
+    src.connect(lp).connect(amp);
+    if (d.spread || d.pan) {
+      const p = ctx.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, (d.pan || 0) + (m - 62) / 24 * (d.spread || 0)));
+      amp.connect(p).connect(ch);
+    } else amp.connect(ch);
+    src.start(t); src.stop(t + dur + rel * 7);
   }
 
   // FM pair: the modulation index decays, so the attack is bright and the tail is round
@@ -248,6 +444,20 @@ class Session {
   drum(lane, t, ch) {
     const ctx = this.ctx, k = this.kit[lane], vel = lane === 'tom' && TOM[ch] ? 1 : VEL[ch];
     if (!k || !vel) return;
+    const feel = this.tr.feel;
+    if (feel) t = Math.max(0, t + (feel[lane] || 0) + (Math.random() - 0.5) * 2 * (feel.loose || 0));
+    if (lane === 'rim' || (this.tr.kit?.dusty && DUSTY[lane])) {
+      const src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), v = vel * (0.9 + Math.random() * 0.2);
+      src.buffer = dustyHit(lane, ch === 'O'); src.playbackRate.value = (k.tune ?? 1) * (0.985 + Math.random() * 0.03);
+      lp.type = 'lowpass'; lp.frequency.value = 2500 + 8500 * v;
+      src.connect(lp).connect(this.g(k.level * v)).connect(this.drums); src.start(t);
+      if (k.room) lp.connect(this.g(k.level * v * k.room)).connect(this.verb);
+      if (lane === 'kick' && this.m.duck > 0) {
+        this.duck.gain.setTargetAtTime(1 - (1 - this.m.duck) * vel, t, 0.008);
+        this.duck.gain.setTargetAtTime(1, t + 0.07, 0.14);
+      }
+      return;
+    }
     if (lane === 'kick') {
       const o = ctx.createOscillator(), amp = ctx.createGain();
       o.frequency.setValueAtTime(k.from, t); o.frequency.exponentialRampToValueAtTime(k.to, t + k.sweep);
@@ -302,6 +512,8 @@ class Session {
     const chord = sec.prog ? this.chords[sec.prog[b % sec.prog.length]] : null;
     const t = t0 + (s % 2 ? this.swing * sd : 0) + (Math.random() - 0.5) * 2 * this.human;
     if (s === 0) this.marks.push({ time: t0, bar: bar % this.totalBars, loop: Math.floor(bar / this.totalBars), section: sec.name });
+    // a section can close or open the master filter (a radio in the next room, then the door opens)
+    if (s === 0 && b === 0 && this.tr.sections.some(x => x.tone)) this.tone.frequency.setTargetAtTime(sec.tone || this.m.tone, t0, sec.toneTime ?? 0.4);
 
     for (const [name, p] of Object.entries(sec.parts || {})) {
       const oct = (p.octave || 0) * 12;
@@ -412,7 +624,11 @@ async function renderBuffer(track, { loops = 1, tail = 3 } = {}) {
   const ctx = new OfflineAudioContext(2, Math.ceil(seconds * rate), rate);
   const s = new Session(ctx, track, ctx.destination);
   s.start(0.05);
-  s.pump(Infinity, trackBars(track) * s.spb * loops);
+  // schedule a few seconds at a time: with every note of a long track queued up front, rendering crawls
+  const limit = trackBars(track) * s.spb * loops, chunk = 4;
+  if (!ctx.suspend) { s.pump(Infinity, limit); return ctx.startRendering(); }
+  s.pump(chunk + 1, limit);
+  for (let t = chunk; t < seconds; t += chunk) ctx.suspend(t).then(() => { s.pump(t + chunk + 1, limit); ctx.resume(); });
   return ctx.startRendering();
 }
 
@@ -1328,6 +1544,164 @@ return {
     { name: 'garden', bars: 8, prog: PROG, parts: { piano: PIANO, pad: PAD, bass: BASS, moog: { notes: MOOG } } },
     { name: 'garden, again', bars: 8, prog: PROG, parts: { piano: PIANO, pad: PAD, bass: BASS, moog: { notes: MOOG, octave: 1 } } },
     { name: 'dusk', bars: 4, prog: ['F', 'G', 'Am', 'C'], parts: { piano: PIANO, pad: PAD } },
+  ],
+};
+
+})();
+
+tracks["blue-kettle"] = (() => {
+// Blue Kettle — a slow soul-jazz lofi tune in Eb major for modelled instruments: electric piano, nylon guitar, upright bass, felt piano.
+// The guitar sings the A tune, the piano sings the B tune, and in the last chorus they trade bars.
+
+// [step, 'notes of the voicing', length, velocity] -> one event per note, rolled slightly from the bottom
+const chord = (at, names, len, vel) => names.split(' ').map((n, k) => [at + k * 0.09, n, len, vel - k * 0.02]);
+const bar = (...hits) => hits.flatMap(h => chord(...h));
+
+// ----- chords: rootless voicings, every voice moves by a step or stays -----
+const KEYS_A = [
+  bar([0, 'G3 C4 Eb4 Bb4', 6, 0.72], [7, 'C4 Eb4', 2, 0.4], [10, 'G3 C4 Eb4 Bb4', 5, 0.55]),   // Abmaj9
+  bar([0, 'F3 B3 Eb4 Ab4', 6, 0.7], [10, 'F3 B3 Eb4 G4', 5, 0.56]),                             // G7 altered
+  bar([0, 'Eb3 Bb3 D4 G4', 6, 0.74], [7, 'Bb3 D4', 2, 0.4], [11, 'Eb3 Bb3 D4 G4', 4, 0.5]),     // Cm9
+  bar([0, 'Ab3 C4 Db4 F4', 6, 0.68], [7, 'G3 C4 Db4 F4', 7, 0.6]),                              // Bbm9, Eb13 pushed
+  bar([0, 'G3 C4 Eb4 Bb4', 6, 0.74], [7, 'C4 Eb4', 2, 0.4], [10, 'G3 C4 Eb4 Bb4', 5, 0.55]),    // Abmaj9
+  bar([0, 'F3 B3 Eb4 G4', 7, 0.72], [10, 'F3 B3 Eb4 G4', 5, 0.52]),                             // Db9#11
+  bar([0, 'F3 Bb3 D4 F4', 6, 0.68], [7, 'E3 Bb3 Db4 G4', 7, 0.64]),                             // Gm7, C7b9 pushed
+  bar([0, 'Eb3 Ab3 C4 G4', 7, 0.7], [8, 'Ab3 C4 Eb4 G4', 4, 0.55], [12, 'Ab3 B3 D4 G4', 4, 0.6]), // Fm9, Bb13sus, Bb7b9
+];
+const KEYS_B = [
+  bar([0, 'Eb3 Ab3 C4 G4', 9, 0.7], [10, 'Ab3 C4 Eb4', 5, 0.48]),                               // Fm9
+  bar([0, 'Ab3 C4 D4 G4', 9, 0.68], [10, 'Ab3 D4 G4', 5, 0.48]),                                // Bb13
+  bar([0, 'G3 D4 F4 Bb4', 9, 0.72], [10, 'G3 D4 F4', 5, 0.48]),                                 // Ebmaj9
+  bar([0, 'G3 D4 F4 Bb4', 7, 0.66], [8, 'G3 Db4 E4 Bb4', 7, 0.62]),                             // Ebmaj9, E dim
+  bar([0, 'Ab3 C4 Eb4 G4', 9, 0.74], [10, 'Ab3 C4 Eb4', 5, 0.5]),                               // Fm9
+  bar([0, 'B3 Eb4 F4 Bb4', 7, 0.7], [8, 'B3 Eb4 F4 Ab4', 7, 0.62]),                             // Abm6/9 over Ab, then Db
+  bar([0, 'F3 Bb3 D4 G4', 7, 0.68], [8, 'E3 Bb3 Eb4 Ab4', 7, 0.66]),                            // Gm7, C7 altered
+  bar([0, 'Eb3 Ab3 C4 G4', 7, 0.68], [8, 'Ab3 C4 Eb4 F4', 7, 0.6]),                             // Fm11, Bb7sus
+];
+
+// ----- upright bass -----
+const BASS_A = [
+  [[0, 'Ab1', 6, 0.9], [7, 'Eb2', 1.5, 0.55], [10, 'Ab1', 3.5, 0.75], [14, 'Ab1', 1.6, 0.6]],
+  [[0, 'G1', 6, 0.9], [7, 'D2', 1.5, 0.5], [10, 'G1', 3.5, 0.75], [14, 'B1', 1.8, 0.7]],
+  [[0, 'C2', 6, 0.9], [7, 'G1', 1.5, 0.55], [10, 'C2', 3.5, 0.75], [14, 'B1', 1.8, 0.65]],
+  [[0, 'Bb1', 5, 0.9], [7, 'Eb2', 5, 0.8], [12, 'Bb1', 1.6, 0.6], [14, 'G1', 1.8, 0.7]],
+  [[0, 'Ab1', 6, 0.9], [7, 'Eb2', 1.5, 0.55], [10, 'Ab1', 3, 0.75], [13, 'Bb1', 1, 0.5], [14, 'C2', 1.8, 0.7]],
+  [[0, 'Db2', 6, 0.9], [7, 'Ab1', 1.5, 0.55], [10, 'Db2', 3.5, 0.75], [14, 'Ab1', 1.8, 0.65]],
+  [[0, 'G1', 5, 0.9], [7, 'C2', 5, 0.8], [12, 'G1', 1.6, 0.6], [14, 'E1', 1.8, 0.75]],
+  [[0, 'F1', 6, 0.9], [7, 'C2', 1, 0.5], [8, 'Bb1', 3.5, 0.8], [12, 'F1', 1.6, 0.6], [14, 'Bb1', 1, 0.7], [15, 'A1', 1, 0.6]],
+];
+const BASS_B = [
+  [[0, 'F1', 7, 0.9], [8, 'C2', 3.5, 0.65], [12, 'F2', 2, 0.6], [14, 'C2', 1.8, 0.6]],
+  [[0, 'Bb1', 7, 0.9], [8, 'F2', 3.5, 0.65], [12, 'D2', 3.5, 0.65]],
+  [[0, 'Eb2', 7, 0.9], [8, 'Bb1', 3.5, 0.65], [12, 'G1', 3.5, 0.65]],
+  [[0, 'Eb2', 7, 0.85], [8, 'E2', 5, 0.8], [14, 'Db2', 1.8, 0.6]],
+  [[0, 'F1', 7, 0.9], [8, 'C2', 3.5, 0.65], [12, 'F1', 2, 0.7], [14, 'G1', 1.8, 0.65]],
+  [[0, 'Ab1', 7, 0.9], [8, 'Db2', 5, 0.8], [14, 'Ab1', 1.8, 0.65]],
+  [[0, 'G1', 7, 0.9], [8, 'C2', 3.5, 0.8], [12, 'Bb1', 1.8, 0.6], [14, 'G1', 1.8, 0.65]],
+  [[0, 'F1', 7, 0.9], [8, 'Bb1', 5, 0.8], [14, 'Bb1', 1, 0.65], [15, 'A1', 1, 0.6]],
+];
+
+// ----- the A tune: a rising question, answered lower each time -----
+const TUNE = [
+  [[4, 'C5', 2, 0.7], [6, 'Eb5', 2, 0.8], [8, 'D5', 3, 0.85], [11, 'Bb4', 5, 0.65]],
+  [[4, 'B4', 2, 0.7], [6, 'Eb5', 2, 0.8], [8, 'F5', 3, 0.9], [11, 'Eb5', 5, 0.65]],
+  [[0, 'D5', 3, 0.85], [3, 'C5', 1, 0.55], [4, 'G4', 8, 0.75], [14, 'Bb4', 2, 0.55]],
+  [[0, 'C5', 3, 0.8], [3, 'Db5', 1, 0.6], [4, 'C5', 2, 0.65], [6, 'Ab4', 5, 0.7], [12, 'G4', 2, 0.6], [14, 'Bb4', 2, 0.65]],
+  [[4, 'C5', 2, 0.7], [6, 'Eb5', 2, 0.8], [8, 'G5', 3, 0.95], [11, 'Eb5', 5, 0.7]],
+  [[4, 'F5', 2, 0.8], [6, 'Eb5', 2, 0.7], [8, 'B4', 3, 0.8], [11, 'G4', 5, 0.65]],
+  [[0, 'Bb4', 3, 0.7], [3, 'D5', 1, 0.6], [4, 'F5', 4, 0.9], [8, 'E5', 2, 0.8], [10, 'Db5', 2, 0.7], [12, 'Bb4', 2, 0.65], [14, 'G4', 2, 0.6]],
+  [[0, 'Ab4', 3, 0.75], [3, 'G4', 1, 0.55], [4, 'C5', 6, 0.8], [12, 'B4', 4, 0.6]],
+];
+// second time: same bones, with slips, pickups and thirds underneath
+const TUNE_2 = [
+  [[2, 'Bb4', 2, 0.5], [4, 'C5', 2, 0.75], [6, 'Eb5', 2, 0.8], [8, 'D5', 3, 0.85], [8.1, 'Bb4', 3, 0.5], [11, 'Bb4', 5, 0.65]],
+  [[4, 'B4', 1, 0.65], [5, 'C5', 1, 0.5], [6, 'Eb5', 2, 0.8], [8, 'F5', 3, 0.9], [8.1, 'B4', 3, 0.5], [11, 'Eb5', 3, 0.7], [14, 'F5', 2, 0.6]],
+  [[0, 'G5', 3, 0.9], [3, 'F5', 1, 0.55], [4, 'D5', 2, 0.75], [6, 'C5', 2, 0.65], [8, 'G4', 7, 0.7]],
+  [[0, 'C5', 3, 0.8], [3, 'Db5', 1, 0.6], [4, 'F5', 3, 0.8], [7, 'Db5', 1, 0.55], [8, 'C5', 4, 0.7], [12, 'G4', 2, 0.55], [14, 'Bb4', 2, 0.65]],
+  [[4, 'C5', 2, 0.75], [6, 'Eb5', 2, 0.8], [8, 'G5', 3, 0.95], [8.1, 'Eb5', 3, 0.55], [11, 'Bb5', 2, 0.75], [13, 'G5', 3, 0.6]],
+  [[2, 'G5', 2, 0.6], [4, 'F5', 2, 0.8], [6, 'Eb5', 2, 0.7], [8, 'B4', 3, 0.8], [11, 'G4', 5, 0.65]],
+  TUNE[6],
+  [[0, 'Ab4', 3, 0.75], [3, 'Bb4', 1, 0.55], [4, 'C5', 3, 0.8], [7, 'Eb5', 1, 0.6], [8, 'Eb5', 4, 0.75], [12, 'D5', 4, 0.6]],
+];
+// piano answers in the gaps the guitar leaves
+const ANSWERS = [
+  [[14, 'G5', 1, 0.4], [15, 'Eb5', 1, 0.35]], [], [[10, 'D5', 1, 0.4], [11, 'Eb5', 1, 0.42], [12, 'G5', 4, 0.5]], [],
+  [], [[13, 'B4', 1, 0.35], [14, 'Eb5', 2, 0.42]], [], [[12, 'D5', 1, 0.4], [13, 'F5', 1, 0.42], [14, 'G5', 2, 0.5]],
+];
+
+// ----- the B tune, on piano: long notes over the turning harmony -----
+const PIANO_B = [
+  [[0, 'C5', 2, 0.65], [2, 'Eb5', 2, 0.7], [4, 'G5', 7, 0.85], [12, 'F5', 2, 0.6], [14, 'Eb5', 2, 0.6]],
+  [[0, 'D5', 6, 0.75], [6, 'C5', 2, 0.55], [8, 'G4', 7, 0.65]],
+  [[0, 'Bb4', 2, 0.65], [2, 'D5', 2, 0.7], [4, 'F5', 7, 0.85], [12, 'Eb5', 2, 0.6], [14, 'D5', 2, 0.6]],
+  [[0, 'Bb4', 7, 0.7], [8, 'Db5', 3, 0.65], [11, 'E5', 1, 0.65], [12, 'G5', 4, 0.75]],
+  [[0, 'Ab5', 3, 0.9], [3, 'G5', 1, 0.6], [4, 'Eb5', 4, 0.75], [8, 'C5', 7, 0.65]],
+  [[0, 'B4', 3, 0.7], [3, 'Eb5', 1, 0.6], [4, 'F5', 4, 0.8], [8, 'Eb5', 3, 0.7], [11, 'B4', 5, 0.6]],
+  [[0, 'Bb4', 4, 0.7], [4, 'D5', 4, 0.75], [8, 'Eb5', 3, 0.75], [11, 'Db5', 1, 0.55], [12, 'Ab4', 4, 0.6]],
+  [[0, 'G4', 7, 0.65], [8, 'Bb4', 2, 0.55], [10, 'C5', 2, 0.6], [12, 'Eb5', 4, 0.65]],
+];
+const GUITAR_B = [ // open fifths and tenths, low in the mix
+  [[8, 'C4', 2, 0.4], [10, 'G4', 5, 0.45]], [[8, 'D4', 2, 0.4], [10, 'Ab4', 5, 0.42]], [[8, 'D4', 2, 0.4], [10, 'F4', 5, 0.45]], [],
+  [[10, 'C4', 2, 0.4], [12, 'G4', 4, 0.45]], [], [], [[8, 'F4', 2, 0.4], [10, 'Ab4', 5, 0.42]],
+];
+
+// ----- last chorus: guitar and piano trade bars -----
+const TRADE_G = [TUNE[0], [], TUNE_2[2], [], TUNE_2[4], [], TUNE[6], TUNE[7]];
+const TRADE_P = [
+  [], [[2, 'D5', 1, 0.5], [3, 'Eb5', 1, 0.55], [4, 'F5', 3, 0.75], [7, 'Ab5', 1, 0.6], [8, 'G5', 3, 0.75], [11, 'Eb5', 1, 0.5], [12, 'B4', 4, 0.6]],
+  [], [[0, 'F5', 3, 0.7], [3, 'Eb5', 1, 0.5], [4, 'Db5', 3, 0.65], [7, 'C5', 5, 0.7], [12, 'Bb4', 2, 0.5], [14, 'G4', 2, 0.5]],
+  [], [[2, 'Eb5', 1, 0.5], [3, 'F5', 1, 0.55], [4, 'G5', 4, 0.8], [8, 'F5', 2, 0.65], [10, 'Eb5', 2, 0.6], [12, 'B4', 4, 0.6]],
+  [], [[8, 'Eb5', 2, 0.45], [10, 'G5', 2, 0.5], [12, 'F5', 4, 0.55]],
+];
+
+// ----- drums: a lazy pocket, with ghost notes and two kick answers -----
+const BEAT = {
+  kick: ['X......x..X.....', 'X......x..x...o.', 'X......x..X.....', 'X..x......X..x..'],
+  snare: ['....X..o....X...', '....X....o..X..o', '....X..o....X...', '....X..o.o..X...'],
+  hat: ['x.xox.x.x.xox.x.', 'x.x.x.xox.x.x.O.', 'x.xox.x.x.x.x.xo', 'x.x.x.xox.xox...'],
+};
+const FILL = { kick: 'X......x..X.....', snare: '....X..o.oo.X.xx', hat: 'x.x.x.x.x...O...' };
+const HALF = { kick: ['X.........x.....', 'X......x........'], rim: ['....x.......x...', '....x.......x..o'], hat: ['x...x...x...x...', 'x...x...x...x.o.'] };
+
+const PAD_A = [['Eb4', 'G4'], ['Eb4', 'F4'], ['D4', 'G4'], ['Db4', 'F4'], ['Eb4', 'G4'], ['Eb4', 'F4'], ['G4', 'Bb4'], ['F4', 'Ab4']].map(v => v.map(n => [0, n, 15, 0.7]));
+const PAD_B = [['C4', 'Eb4'], ['D4', 'F4'], ['D4', 'G4'], ['G4', 'Bb4'], ['Eb4', 'Ab4'], ['Eb4', 'F4'], ['Bb3', 'Bb4'], ['C4', 'F4']].map(v => v.map(n => [0, n, 15, 0.75]));
+
+return {
+  id: 'blue-kettle',
+  title: 'Blue Kettle',
+  mood: ['lofi', 'soul-jazz'],
+  use: 'rainy kitchen, late study, quiet cafe, long focus',
+  key: 'Eb major',
+  bpm: 76,
+  swing: 0.3,
+  humanize: 0.003,
+  // the snare sits behind the beat, the hats pull slightly ahead
+  feel: { kick: 0, snare: 0.016, rim: 0.014, hat: -0.004, loose: 0.004 },
+  master: { wobble: true, crackle: 0.1, rain: 0.05, tone: 6800, drive: 1.15, duck: 0.72, reverb: 1.3, reverbTime: 1.9, reverbDamp: 1, echoSteps: 3, echoFeedback: 0.28, drumTone: 6200, level: 0.95 },
+  kit: {
+    dusty: true,
+    kick: { level: 0.37, tune: 1.06 },
+    snare: { level: 0.42, room: 0.25 },
+    rim: { level: 0.4, room: 0.4 },
+    hat: { level: 0.13 },
+  },
+  instruments: {
+    keys: { type: 'tine', level: 0.48, bark: 1.25, bell: 0.035, cutoff: 3600, release: 0.16, loose: 0.006, late: 0.006, autopan: 0.5, autopanRate: 1.27, reverb: 0.22, duck: true },
+    guitar: { type: 'pluck', level: 0.6, damp: 0.13, bright: 0.4, pick: 0.27, ring: 6, cutoff: 5200, release: 0.14, loose: 0.009, late: 0.012, pan: -0.3, reverb: 0.4, echo: 0.12 },
+    piano: { type: 'felt', level: 0.43, hard: 0.42, hammer: 0.7, cutoff: 4800, release: 0.2, loose: 0.007, late: 0.008, pan: 0.26, spread: 0.3, reverb: 0.45, echo: 0.08, duck: true },
+    bass: { type: 'pluck', level: 0.36, damp: 0.45, bright: 0.2, pick: 0.35, ring: 2.4, cutoff: 950, release: 0.06, loose: 0.004, late: 0.006, body: [[62, 3, 1], [120, 4, 0.7], [260, 5, 0.3]], finger: 0.35 },
+    pad: { type: 'synth', oscs: [{ wave: 'triangle', detune: -7 }, { wave: 'triangle', detune: 7 }, { wave: 'sawtooth', gain: 0.18 }], cutoff: 900, env: [0.9, 0.8, 0.85, 1.4], level: 0.03, reverb: 0.8, duck: true },
+  },
+  chords: {},
+  sections: [
+    { name: 'water on', bars: 4, tone: 1500, toneTime: 0.02, parts: { keys: { notes: KEYS_A.slice(4) } } },
+    { name: 'first cup', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, guitar: { notes: TUNE } }, drums: BEAT, fill: FILL },
+    { name: 'steam', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, guitar: { notes: TUNE_2 }, piano: { notes: ANSWERS }, pad: { notes: PAD_A } }, drums: BEAT, fill: FILL },
+    { name: 'window', bars: 8, parts: { keys: { notes: KEYS_B }, bass: { notes: BASS_B }, piano: { notes: PIANO_B }, guitar: { notes: GUITAR_B }, pad: { notes: PAD_B } }, drums: HALF, fill: { snare: '............o.xx' } },
+    { name: 'just rain', bars: 4, tone: 2600, toneTime: 0.8, parts: { keys: { notes: KEYS_A.slice(0, 4) }, guitar: { notes: TUNE.slice(0, 4) } } },
+    { name: 'trading bars', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, guitar: { notes: TRADE_G }, piano: { notes: TRADE_P }, pad: { notes: PAD_A } }, drums: BEAT, fill: FILL },
+    { name: 'window, again', bars: 8, parts: { keys: { notes: KEYS_B }, bass: { notes: BASS_B }, piano: { notes: PIANO_B }, guitar: { notes: GUITAR_B }, pad: { notes: PAD_B } }, drums: { ...BEAT, hat: HALF.hat }, fill: FILL },
+    { name: 'last sip', bars: 4, tone: 1500, toneTime: 3, parts: { keys: { notes: KEYS_A.slice(0, 4) }, bass: { notes: BASS_A.slice(0, 4) }, guitar: { notes: [TUNE[0], TUNE[1], TUNE[2], []] } } },
   ],
 };
 
