@@ -1,5 +1,5 @@
 /* thira-music (https://github.com/thiraphat-ps-dev/thira-music), MIT. Built by scripts/build.mjs; do not edit by hand.
-   Tracks: afterglow, andalusian-fire, back-booth, backroom-blue, bar-of-seven, barn-door-sun, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, blue-kettle, blurred-lights, brass-knuckle, breakbeat-lullaby, bus-stop-sun, candle-waltz, candy-drop, canopy-drums, carnival-gate, cassette-90s, cassette-summer, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, chrome-sunset, concrete-garden, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cracked-vinyl, cradle-moon, dead-lot, desk-lamp, dhol-rush, dim-floor, drop-zone, dust-road-song, dusty-boots, dusty-break, dusty-records, elevator-to-the-40th, event-horizon, fault-line, fishbowl, flea-market-dusk, fog-station, future-bloom, garden-hose, gear-logic, glass-ceiling, glass-rain, gold-rush, golden-pavilion, greenhouse, hammock-hour, hanami-walk, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, hymn-for-the-night-bus, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, kantrum-surin, keyboard-storm, khlui-dawn, koto-rain, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-page, last-train-glow, last-wave, late-bus-home, lazy-veranda, lemon-window, likay-stage, little-lantern, long-take, luk-thung-bus-stop, lute-and-lantern, mall-fountain, mango-breeze, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moon-bus, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, night-shift-vending, noodle-steam, nora-tide, one-chord-garden, orange-peel, orbit-hall, overclock, paper-boats, paper-lanterns, paper-planes, phin-and-ranat, phin-moonlight, phone-booth, pillow-talk, pink-neon-taxi, pixel-parade, pixel-picnic, plaza-cumbia, pocket-radio, porch-light, porch-strings, quiet-arcade, quiet-letters, quiet-library, rain-delay, ramwong-evening, ranat-chase, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, saw-u-river, shadow-vent, shibuya-nights, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, slow-waltz-home, snow-day, snow-globe, soft-bass-yard, soft-launch, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, temple-rain, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, torii-mist, toy-march, tram-line-9, two-chords-one-window, unsent-letter, velvet-floor, velvet-operator, velvet-trio, window-rain, window-seat, winter-kitchen, wub-temple */
+   Tracks: afterglow, andalusian-fire, back-booth, backroom-blue, bar-of-seven, barn-door-sun, barrel-hop, bedroom-window, big-band-night, bike-ride-home, bit-crusher, block-garden, blue-kettle, blue-shutters, blurred-lights, brass-knuckle, breakbeat-lullaby, bus-stop-sun, candle-waltz, candy-drop, canopy-drums, carnival-gate, cassette-90s, cassette-summer, cat-on-keys, cathedral-of-ash, cellar-door, chrome-rave, chrome-sunset, clockmakers-cat, concrete-garden, concrete-kings, coral-bubbles, corner-bakery, corner-shop, cracked-vinyl, cradle-moon, dead-lot, desk-lamp, dhol-rush, dim-floor, drop-zone, dust-road-song, dusty-boots, dusty-break, dusty-records, elevator-to-the-40th, event-horizon, every-light-left-on, fault-line, fishbowl, flea-market-dusk, fog-station, future-bloom, garden-hose, gear-logic, glass-ceiling, glass-rain, gold-rush, golden-pavilion, greenhouse, hammock-hour, hanami-walk, harbor-lights, hard-reset, high-noon, hillside-jig, hollow-stairs, honky-tonk, hymn-for-the-night-bus, iron-gate, island-time, jade-river, jingle-defeat, jingle-level-up, jingle-treasure, jingle-victory, juniper-road, kantrum-surin, keyboard-storm, khlui-dawn, kite-season, koto-rain, lagoon-sway, lagos-sunrise, lanna-mist, lantern-alley, last-banner, last-page, last-table, last-train-glow, last-wave, late-bus-home, lazy-veranda, lemon-window, letters-to-the-tide, likay-stage, little-lantern, long-take, luk-thung-bus-stop, lute-and-lantern, mall-fountain, mango-breeze, midnight-diner, midnight-laundromat, mirror-ball, molam-night-fair, moon-bus, moonlit-rave, moth-and-lamp, music-box-waltz, neon-drive, neon-overdrive, neon-runner, night-ferry, night-shift-vending, nine-lamps, noodle-steam, nora-tide, one-chord-garden, orange-peel, orbit-hall, overclock, paper-boats, paper-lanterns, paper-planes, phin-and-ranat, phin-moonlight, phone-booth, pillow-talk, pink-neon-taxi, pixel-parade, pixel-picnic, plaza-cumbia, pocket-radio, porch-light, porch-strings, quiet-arcade, quiet-letters, quiet-library, rain-delay, ramwong-evening, ranat-chase, red-corridor, rice-field-morning, rice-moon-lam, rooftop-jazz, rooftop-tea, salt-and-rope, sand-kings, saw-u-river, second-blanket, shadow-vent, shibuya-nights, skankin-pier, sky-lantern, slow-elevator, slow-signal, slow-tide, slow-waltz-home, snow-day, snow-globe, soft-bass-yard, soft-launch, starter-pistol, static-dreams, steel-furnace, store-3am, sugar-rush, sunday-choir, sunday-laundry, sunday-market, sunset-deep, temple-bronze, temple-rain, third-witness, ticket-stub, tidal-pulse, tide-pool, tin-roof-rain, torii-mist, toy-march, tram-line-9, two-chords-one-window, unsent-letter, velvet-floor, velvet-operator, velvet-trio, window-rain, window-seat, winter-kitchen, wub-temple */
 var ThiraMusic = (() => {
 'use strict';
 // thira-music engine: plays a track (plain data) with Web Audio. No samples, no dependencies.
@@ -52,12 +52,12 @@ const toBuffer = chans => {
   return b;
 };
 // same loudness for every note: RMS of the first quarter second, and a short fade so the buffer end never clicks
-const finish = chans => {
+const finish = (chans, rise = 0) => {
   const n = Math.min(chans[0].length, MODEL_RATE / 4), end = chans[0].length, fade = Math.min(2400, end);
   let e = 0;
   for (const c of chans) for (let i = 0; i < n; i++) e += c[i] * c[i];
   const k = 0.2 / Math.sqrt(e / (n * chans.length) || 1);
-  for (const c of chans) { for (let i = 0; i < end; i++) c[i] *= k; for (let i = 0; i < fade; i++) c[end - 1 - i] *= i / fade; }
+  for (const c of chans) { for (let i = 0; i < end; i++) c[i] *= k; for (let i = 0; i < fade; i++) c[end - 1 - i] *= i / fade; for (let i = 0, r = Math.min(end, Math.floor(rise * MODEL_RATE)); i < r; i++) c[i] *= 0.5 - 0.5 * Math.cos(Math.PI * i / r); }
   return toBuffer(chans);
 };
 // adds resonances [frequency, Q, gain] to a signal: the wooden body of a guitar or a bass
@@ -69,7 +69,58 @@ const addBody = (x, modes) => {
     for (let i = 0; i < x.length; i++) { const y = b * (dry[i] - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = dry[i]; y2 = y1; y1 = y; x[i] += y * gain; }
   }
 };
+// a held note: one cycle built from its harmonics, read by one or more players with their own tuning, vibrato and seat
+const sustained = (d, m, harmonic) => {
+  const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 53 + 11), len = Math.floor(sr * (d.seconds ?? 6)), size = 2048;
+  const soft = new Float32Array(size + 1), full = new Float32Array(size + 1), players = d.players ?? 1;
+  for (let n = 1; n <= 40 && n * f < sr * 0.42; n++) {
+    const a = harmonic(n, n * f), ph = rnd() * 6.28;
+    for (let i = 0; i <= size; i++) { const y = a * Math.sin(2 * Math.PI * n * i / size + ph); full[i] += y; soft[i] += y * Math.exp(-(n - 1) * 0.3); }
+  }
+  const chans = players > 1 ? [new Float32Array(len), new Float32Array(len)] : [new Float32Array(len)];
+  for (let p = 0; p < players; p++) {
+    const tune = players > 1 ? (rnd() - 0.5) * (d.detune ?? 16) : 0, rate = (d.vibRate ?? 5.2) * (0.94 + rnd() * 0.12), depth = (d.vib ?? 12) * 0.000578;
+    const wait = 0.18 + rnd() * 0.15, turn = players > 1 ? rnd() * 6.28 : 0, base = f * size / sr * Math.pow(2, tune / 1200), seat = players > 1 ? p / (players - 1) : 0.5;
+    const gains = players > 1 ? [Math.cos(seat * Math.PI / 2), Math.sin(seat * Math.PI / 2)] : [1];
+    for (let i = 0, at = rnd() * size; i < len; i++) {
+      const t = i / sr, v = Math.sin(2 * Math.PI * rate * t + turn) * Math.max(0, Math.min(1, (t - wait) / 0.5));
+      at += base * (1 + v * depth); if (at >= size) at -= size;
+      const k = at | 0, fr = at - k, open = Math.min(1, 0.25 + t / 0.16) * (0.85 + 0.15 * v);
+      const y = (soft[k] + (soft[k + 1] - soft[k]) * fr) * (1 - open) + (full[k] + (full[k + 1] - full[k]) * fr) * open;
+      for (let c = 0; c < chans.length; c++) chans[c][i] += y * gains[c] * (1 + 0.05 * v);
+    }
+  }
+  if (d.air) { // breath or rosin: noise tuned to the note, strongest as the note starts
+    let pk = 0; for (let i = 0; i < 2400; i++) pk = Math.max(pk, Math.abs(chans[0][i]));
+    const w = 2 * Math.PI * Math.min(sr * 0.4, f * 2) / sr, al = Math.sin(w) / 3, a1 = -2 * Math.cos(w) / (1 + al), a2 = (1 - al) / (1 + al), b = al / (1 + al);
+    for (const c of chans) for (let i = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0; i < len; i++) { const x = rnd() * 2 - 1, y = b * (x - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; c[i] += y * pk * d.air * (1 + 2.5 * Math.exp(-i / (sr * 0.05))); }
+  }
+  return finish(chans, d.attack ?? 0.07);
+};
 const MODELS = {
+  // bowed string, one player or a section: a saw-like string heard through the resonances of the body
+  bow(d, m) {
+    const peaks = [[280, 1], [480, 0.9], [1150, 0.7], [2600, 0.55]], dark = d.dark ?? 0.06;
+    return sustained(d, m, (n, f) => Math.exp(-(n - 1) * dark) / n * peaks.reduce((a, [p, g]) => a + g * Math.exp(-Math.pow(Math.log2(f / p) / 0.45, 2)), 0.45));
+  },
+  // wind: `odd` takes the even harmonics away (0 flute or horn, 0.9 clarinet), `roll` is how fast the upper ones fade
+  wind(d, m) {
+    const odd = d.odd ?? 0, roll = d.roll ?? 1.1;
+    return sustained({ air: 0.12, vib: 8, ...d }, m, n => Math.exp(-(n - 1) * roll) * (n % 2 ? 1 : 1 - odd));
+  },
+  // struck bar: a few decaying partials [ratio, gain, seconds]. The default is a marimba; long high partials give vibraphone, kalimba or bells
+  mallet(d, m) {
+    const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 41 + 3), modes = d.modes || [[1, 1, 0.45], [3.93, 0.22, 0.12], [9.2, 0.07, 0.05]];
+    const long = Math.max(...modes.map(x => x[2])), scale = Math.pow(2, (60 - m) / 24), out = new Float32Array(Math.floor(sr * Math.min(d.seconds ?? 5, long * scale * 6)));
+    for (const [r, g, T] of modes) {
+      if (f * r > sr * 0.42) continue;
+      const w = 2 * Math.PI * f * r / sr, k = 2 * Math.cos(w), fade = Math.exp(-1 / (T * scale * sr));
+      let s1 = 0, s2 = -Math.sin(w), a = g;
+      for (let i = 0; i < out.length; i++) { out[i] += s1 * a; const y = k * s1 - s2; s2 = s1; s1 = y; a *= fade; }
+    }
+    for (let i = 0, y = 0; i < 700 && i < out.length; i++) { y += 0.25 * (rnd() * 2 - 1 - y); out[i] += y * (d.stick ?? 0.35) * Math.exp(-i / 90); }
+    return finish([out], 0.0008);
+  },
   // plucked string (Karplus-Strong): a burst of noise circulating in a delay line that loses its highs first
   pluck(d, m) {
     const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 97 + 5), damp = d.damp ?? 0.35, t60 = (d.ring ?? 3.5) * Math.pow(2, (52 - m) / 24);
@@ -170,6 +221,7 @@ const modelled = (d, m, layer) => {
   const c = modelCache.get(d), key = m + ':' + layer;
   return c[key] || (c[key] = MODELS[d.type](d, m, layer));
 };
+const layerOf = (d, vel) => (d.type === 'tine' ? (vel < 0.5 ? 0 : vel < 0.8 ? 1 : 2) : 0);
 const dustyHit = (lane, open) => {
   const c = dustyCache[lane + !!open] || (dustyCache[lane + !!open] = [1, 2, 3, 4].map(k => toBuffer([DUSTY[lane](seeded(k * 1009), open)])));
   return c[Math.floor(Math.random() * c.length)];
@@ -354,7 +406,7 @@ class Session {
   // modelled note: softer notes are also darker, and the damper falls when the note ends
   model(d, ch, t, m, dur, vel) {
     const ctx = this.ctx, src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), amp = ctx.createGain(), rel = d.release ?? 0.12;
-    src.buffer = modelled(d, m, d.type === 'tine' ? (vel < 0.5 ? 0 : vel < 0.8 ? 1 : 2) : 0);
+    src.buffer = modelled(d, m, layerOf(d, vel));
     src.detune.value = (Math.random() - 0.5) * 5;
     if (d.slide) { src.detune.setValueAtTime(d.slide * 100, t); src.detune.linearRampToValueAtTime(0, t + 0.06); }
     lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = (d.cutoff ?? 5000) * (0.35 + 0.65 * Math.min(1, vel));
@@ -553,6 +605,18 @@ class Session {
     }
   }
 
+  /** Every modelled note of the track in playing order: a dry run of the sequencer that only writes down what it would play. */
+  modelledNotes() {
+    const list = new Map(), ins = this.tr.instruments, dry = Object.create(this);
+    if (!Object.values(ins).some(d => MODELS[d.type])) return [];
+    dry.marks = []; dry.tone = { frequency: { setTargetAtTime() {} } }; dry.drum = () => {};
+    dry.play = (name, t, m, dur, vel = 1) => {
+      const d = ins[name];
+      if (d && MODELS[d.type]) { const layer = layerOf(d, vel); list.set(name + m + ':' + layer, [d, m, layer]); }
+    };
+    for (let i = 0; i < this.totalBars * this.spb; i++) dry.scheduleStep(i, 0);
+    return [...list.values()];
+  }
   start(t0) { this.step = 0; this.next = t0; this.marks = []; }
   /** Stops the sources that run for the whole track (LFOs, crackle). */
   dispose(at) { for (const o of this.loops) try { o.stop(at); } catch (e) {} this.loops = []; }
@@ -590,8 +654,11 @@ function createPlayer({ context = null, destination = null, fadeIn = 0 } = {}) {
       s.start(ctx.currentTime + 0.12);
       // loop: false plays the track once (jingles), then stops by itself
       const limit = track.loop === false ? s.totalBars * s.spb : Infinity;
+      // compute the notes a few milliseconds at a time, ahead of the music, so a full chord never stalls the page
+      const ahead = s.modelledNotes();
       const pump = () => {
         s.pump(ctx.currentTime + 0.15, limit);
+        for (const t0 = performance.now(); ahead.length && performance.now() - t0 < 8;) modelled(...ahead.shift());
         if (s.step >= limit && ctx.currentTime > s.next + (track.tail ?? 1.5) && session === s) this.stop(0.3);
       };
       pump(); timer = setInterval(pump, 25);
@@ -1707,6 +1774,74 @@ return {
 
 })();
 
+tracks["blue-shutters"] = (() => {
+// Blue Shutters — a bossa nova in D for nylon guitar, flute, upright bass and felt piano. One bar here is two bars of bossa: sixteen eighth notes, one turn of the clave.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const TUNE = line(16, 0.72,
+  'F#5/3! E5/3 C#5/6 A4/4-', 'C#5/3 D5/3 F#5/10', 'E5/3! D5/3 Bb4/6 D5/4-', 'C#5/3 E5/3 A4/10-',
+  'C#5/3 E5/3 A5/6! G#5/4', 'F#5/3 D#5/3 C5/10-', 'B4/3 D5/3 F#5/6! G5/4-', 'E5/3 C#5/3 Bb4/10-');
+const BRIDGE = line(16, 0.7,
+  'B5/6! A5/3 F#5/7-', 'Bb5/6! A5/3 E5/7-', 'A5/6! G#5/3 E5/7-', 'F#5/6 D#5/3 C5/7-',
+  'G5/3! F#5/3 D5/6 B4/4-', 'C#5/3 E5/3 G5/10!', 'F#5/12 ./4', 'E5/3 F#5/3 B4/10-');
+const SOLO = line(16, 0.72, // the guitar's chorus: the tune is still in there, on the long notes
+  'A4/2 C#5/1- E5/3 F#5/4! E5/2 C#5/2 A4/2-', 'B4/2 C#5/1- D5/3 F#5/6! D5/2- B4/2-', 'Bb4/2 D5/1 E5/3 G5/4! E5/2 D5/2 Bb4/2-', 'A4/3 C#5/3 E5/10',
+  'G#5/3! E5/3 C#5/4 E5/2 G#5/2 A5/2', 'F#5/3 D#5/1- C5/2 A4/4 C5/2 D#5/2 F#5/2', 'G5/3! F#5/3 D5/2 B4/2 D5/2 F#5/2 E5/2-', 'E5/2 C#5/1- Bb4/3 G4/4 A4/6-');
+const BATIDA = { comp: [[[0, 2, 0.6], [3, 2, 0.5], [6, 2, 0.45], [10, 2, 0.6], [13, 2, 0.5]], [[0, 2, 0.6], [3, 2, 0.5], [7, 2, 0.5], [10, 3, 0.6], [14, 2, 0.42]]], strum: 0.004 };
+const BASS = { line: [[0, 0, 3, 0.85], [3, 7, 1, 0.5], [4, 7, 3, 0.7], [7, 0, 1, 0.45], [8, 0, 3, 0.8], [11, 7, 1, 0.5], [12, 7, 3, 0.65], [15, 0, 1, 0.45]] };
+const A = ['D', 'Bm', 'Gm', 'D', 'Fs', 'B7', 'Em', 'A7'];
+const B = ['G', 'Gm', 'Fs', 'B7', 'Em', 'A7', 'D', 'A13'];
+const TAPS = line(16, 0.4, './8 A5/2 C#6/6', './16', './8 G5/2 Bb5/6', './16', './8 G#5/2 C#6/6', './16', './10 B5/6', './16');
+const GROOVE = { rim: 'x..x..x...x..x..', kick: 'x..ox..ox..ox..o', hat: 'xoxoxoxoxoxoxoxo' };
+
+return {
+  id: 'blue-shutters',
+  title: 'Blue Shutters',
+  mood: ['bossa nova', 'calm'],
+  use: 'seaside cafe, holiday town, hotel desk, slow afternoon',
+  key: 'D major',
+  bpm: 68,
+  displayBpm: 136,
+  humanize: 0.004,
+  feel: { rim: 0.005, hat: 0.002, loose: 0.004 },
+  master: { tone: 8500, drive: 1.05, duck: 1, reverb: 1.1, reverbTime: 1.6, reverbDamp: 0.8, drumTone: 6500, level: 1 },
+  kit: { dusty: true, kick: { level: 0.2 }, rim: { level: 0.17, room: 0.35 }, hat: { level: 0.055 } },
+  instruments: {
+    guitar: { type: 'pluck', level: 0.36, damp: 0.2, bright: 0.4, pick: 0.26, ring: 4, cutoff: 4500, release: 0.06, loose: 0.005, pan: -0.32, reverb: 0.3 },
+    solo: { type: 'pluck', level: 0.66, damp: 0.13, bright: 0.5, pick: 0.2, ring: 6, cutoff: 6000, release: 0.12, loose: 0.008, late: 0.01, pan: 0.2, reverb: 0.38 },
+    flute: { type: 'wind', roll: 1.05, air: 0.17, vib: 11, vibRate: 5, attack: 0.05, level: 0.43, cutoff: 6000, release: 0.09, late: 0.012, loose: 0.012, pan: 0.18, reverb: 0.5 },
+    piano: { type: 'felt', level: 0.5, hard: 0.5, hammer: 0.5, cutoff: 5500, release: 0.25, loose: 0.007, pan: 0.32, reverb: 0.45 },
+    bass: { type: 'pluck', level: 0.4, damp: 0.45, bright: 0.2, pick: 0.35, ring: 2.2, cutoff: 950, release: 0.05, loose: 0.004, body: [[62, 3, 1], [120, 4, 0.7], [260, 5, 0.3]], finger: 0.3 },
+  },
+  chords: {
+    D: ['D2', 'F#3', 'A3', 'C#4', 'E4'], Bm: ['B1', 'D3', 'A3', 'C#4', 'F#4'], Gm: ['G1', 'Bb3', 'D4', 'E4', 'G4'], Fs: ['F#1', 'E3', 'A3', 'C#4', 'E4'], B7: ['B1', 'D#3', 'A3', 'C4', 'F#4'],
+    Em: ['E2', 'D3', 'G3', 'B3', 'F#4'], A7: ['A1', 'C#3', 'G3', 'Bb3', 'E4'], A13: ['A1', 'G3', 'B3', 'C#4', 'F#4'], G: ['G1', 'F#3', 'A3', 'B3', 'D4'],
+  },
+  sections: [
+    { name: 'shade', bars: 2, prog: ['Em', 'A13'], parts: { guitar: BATIDA } },
+    { name: 'tune', bars: 8, prog: A, parts: { guitar: BATIDA, bass: BASS, flute: { notes: TUNE } }, drums: GROOVE },
+    { name: 'sea side', bars: 8, prog: B, parts: { guitar: BATIDA, bass: BASS, flute: { notes: BRIDGE } }, drums: GROOVE },
+    { name: 'guitar', bars: 8, prog: A, parts: { guitar: BATIDA, bass: BASS, solo: { notes: SOLO }, piano: { notes: TAPS } }, drums: GROOVE },
+    { name: 'piano by the window', bars: 8, prog: B, parts: { guitar: BATIDA, bass: BASS, piano: { notes: BRIDGE } }, drums: { ...GROOVE, rim: '................' } },
+    { name: 'tune again', bars: 8, prog: A, parts: { guitar: BATIDA, bass: BASS, flute: { notes: TUNE }, piano: { notes: TAPS } }, drums: GROOVE },
+    { name: 'closing them', bars: 2, prog: ['Em', 'A13'], parts: { guitar: BATIDA, bass: BASS, flute: { notes: line(16, 0.6, 'B4/3 D5/3 F#5/10', 'E5/3 C#5/3 B4/10') } } },
+  ],
+};
+
+})();
+
 tracks["blurred-lights"] = (() => {
 // Blurred Lights — dreamy wash: slow arpeggios, a glassy pad and a deep drone under heavy reverb, in C major.
 
@@ -2682,6 +2817,79 @@ return {
     { name: 'theme', bars: 8, prog: ['F#', 'C#', 'D#m', 'A#m', 'F#', 'C#', 'D#m', 'A#m'], parts: { keys: COMP, arp: ARP, bass: { notes: BASS_B }, lead: { notes: LEAD_A } }, drums: GROOVE, fill: FILL },
     { name: 'theme, again', bars: 8, prog: ['F#m', 'D', 'E', 'C#', 'F#m', 'D', 'E', 'C#'], parts: { keys: COMP, arp: ARP, bass: { notes: BASS_A }, lead: { notes: LEAD_B } }, drums: GROOVE, fill: FILL },
     { name: 'exit ramp', bars: 4, prog: ['F#m', 'D', 'E', 'C#'], parts: { keys: COMP, arp: ARP } },
+  ],
+};
+
+})();
+
+tracks["clockmakers-cat"] = (() => {
+// The Clockmaker's Cat — a sly little waltz in A minor for pizzicato strings, clarinet and glockenspiel, with a warm trio in F for a bowed section.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const CAT = line(12, 0.75,
+  'A4/2 B4/2- C5/4 E5/4', 'A5/8! E5/4-', 'G#5/4! F5/4 D5/4-', 'B4/8 E4/4-',
+  'G#4/2 A4/2- B4/4 D5/4', 'F5/8! D5/4-', 'E5/4 C5/4 A4/4-', 'E5/8 ./4',
+  'A5/4! G5/4 E5/4-', 'C#5/4 E5/4 G5/4', 'F5/8! E5/2- F5/2', 'D5/8 ./4',
+  'C5/4 B4/2- C5/2 E5/4!', 'D5/4 G#4/4 B4/4', 'A4/8 ./4', './4 E5/2 ./2 E5/2- ./2');
+const SHELF = line(12, 0.7,
+  'G5/4! E5/4 C5/4-', 'E5/8 D5/2- E5/2', 'F5/4 D5/4 B4/4-', 'D5/8 ./4', 'B4/2 C5/2- D5/4 F5/4', 'A5/4! G5/4 F5/4-', 'E5/4 G5/4 C6/4!', 'G5/8 ./4',
+  'A5/4! F5/4 C5/4-', 'F5/2 G5/2- A5/4 C6/4!', 'G5/4 E5/4 C5/4-', 'C#5/4 E5/4 A5/4!', 'F5/4 D5/4 A4/4-', 'B4/4 D5/4 F5/4', 'E5/4 D5/4 C5/4-', 'B4/4 G#4/4 E4/4-');
+const TRIO = line(12, 0.7,
+  'A4/8 C5/4', 'F5/8! E5/4-', 'D5/8 C5/4-', 'Bb4/12', 'Bb4/8 D5/4', 'G5/8! E5/4-', 'F5/12', 'C5/8 ./4',
+  'D5/8 F5/4', 'A5/8! F5/4-', 'G5/8 D5/4-', 'Bb4/12', 'Db5/8 F5/4', 'Bb5/8! Ab5/4-', 'A5/8 F5/4-', 'E5/8 ./4');
+// tick-tock behind the tune: the clocks on the wall never agree with the waltz, they count in twos
+const TICK = [[[0, 'A6', 1, 0.5], [8, 'E6', 1, 0.35]], [[4, 'A6', 1, 0.5]]];
+const OOM = { comp: [[4, 2, 0.5], [8, 2, 0.42]] };
+const LOW = { line: [[0, 0, 4, 0.85]] };
+const A = ['Am', 'Am', 'E7', 'E7', 'E7', 'E7', 'Am', 'Am', 'A7', 'A7', 'Dm', 'Dm', 'Am', 'E7', 'Am', 'E7'];
+const B = ['C', 'C', 'G7', 'G7', 'G7', 'G7', 'C', 'C', 'F', 'F', 'C', 'A7', 'Dm', 'G7', 'C', 'E7'];
+const T = ['F', 'F', 'C7', 'C7', 'Gm', 'C7', 'F', 'F', 'Dm', 'Dm', 'Gm', 'Gm', 'Bbm', 'Bbm', 'F', 'E7'];
+const PAWS = { rim: ['....o...o...', '....o...o.o.'], kick: 'o...........' };
+
+return {
+  id: 'clockmakers-cat',
+  title: "The Clockmaker's Cat",
+  mood: ['waltz', 'playful'],
+  use: 'curiosity shop, tinkering screen, stealing a biscuit, puzzle hint',
+  key: 'A minor',
+  bpm: 152,
+  stepsPerBar: 12,
+  humanize: 0.005,
+  feel: { loose: 0.004 },
+  master: { tone: 9500, drive: 1, duck: 1, reverb: 1, reverbTime: 1.5, reverbDamp: 0.5, drumTone: 6500, level: 1.3 },
+  kit: { dusty: true, kick: { level: 0.18 }, rim: { level: 0.16, room: 0.4 } },
+  instruments: {
+    pizz: { type: 'pluck', level: 0.42, damp: 0.4, bright: 0.45, pick: 0.3, ring: 0.9, cutoff: 4500, release: 0.05, loose: 0.006, pan: -0.25, spread: 0.3, reverb: 0.45, body: [[280, 5, 1], [480, 6, 0.8], [1150, 6, 0.3]] },
+    low: { type: 'pluck', level: 0.48, damp: 0.42, bright: 0.3, pick: 0.3, ring: 1.5, cutoff: 1800, release: 0.07, loose: 0.004, pan: 0.15, reverb: 0.4, body: [[100, 4, 1], [230, 5, 0.7]] },
+    clarinet: { type: 'wind', odd: 0.92, roll: 0.26, air: 0.06, vib: 5, attack: 0.03, level: 0.38, cutoff: 5200, release: 0.05, loose: 0.007, pan: 0.18, reverb: 0.4, gate: 0.86 },
+    glock: { type: 'mallet', modes: [[1, 1, 2.4], [2.76, 0.35, 1], [5.4, 0.12, 0.3]], stick: 0.1, level: 0.26, cutoff: 11000, release: 0.4, loose: 0.005, pan: -0.1, reverb: 0.5 },
+    strings: { type: 'bow', players: 4, dark: 0.07, vib: 13, attack: 0.12, air: 0.03, level: 0.27, cutoff: 5000, release: 0.14, loose: 0.01, reverb: 0.55 },
+    tick: { type: 'mallet', modes: [[1, 1, 0.08], [2.4, 0.5, 0.04]], stick: 0.6, level: 0.25, cutoff: 9000, release: 0.02, pan: 0.5, reverb: 0.3 },
+  },
+  chords: {
+    Am: ['A2', 'C4', 'E4', 'A4'], E7: ['E2', 'B3', 'D4', 'G#4'], A7: ['A2', 'C#4', 'E4', 'G4'], Dm: ['D2', 'A3', 'D4', 'F4'],
+    C: ['C3', 'G3', 'C4', 'E4'], G7: ['G2', 'B3', 'D4', 'F4'], F: ['F2', 'A3', 'C4', 'F4'], C7: ['C2', 'Bb3', 'C4', 'E4'], Gm: ['G2', 'Bb3', 'D4', 'G4'], Bbm: ['Bb2', 'Bb3', 'Db4', 'F4'],
+  },
+  sections: [
+    { name: 'wound up', bars: 4, prog: ['Am', 'E7'], parts: { tick: { notes: TICK }, low: LOW, pizz: OOM } },
+    { name: 'the cat', bars: 16, prog: A, parts: { low: LOW, pizz: OOM, clarinet: { notes: CAT } }, drums: PAWS },
+    { name: 'top shelf', bars: 16, prog: B, parts: { low: LOW, pizz: OOM, glock: { notes: SHELF, octave: 1 }, tick: { notes: TICK } } },
+    { name: 'the cat, caught', bars: 16, prog: A, parts: { low: LOW, pizz: OOM, clarinet: { notes: CAT }, glock: { notes: CAT, octave: 1 } }, drums: PAWS },
+    { name: 'on the warm bench', bars: 16, prog: T, parts: { low: { line: [[0, 0, 11, 0.7]] }, pizz: { comp: [[4, 2, 0.35], [8, 2, 0.3]] }, strings: { notes: TRIO } } },
+    { name: 'off again', bars: 16, prog: A, parts: { low: LOW, pizz: OOM, clarinet: { notes: CAT }, strings: { notes: line(12, 0.5, 'C5/12', 'E5/12', 'D5/12', 'E5/12', 'D5/12', 'B4/12', 'C5/12', 'C5/12', 'E5/12', 'E5/12', 'D5/12', 'F5/12', 'E5/12', 'D5/12', 'C5/12', 'B4/12'), octave: -1 }, tick: { notes: TICK } }, drums: PAWS },
+    { name: 'run down', bars: 4, prog: ['Am', 'E7', 'Am', 'Am'], parts: { low: LOW, tick: { notes: TICK }, glock: { notes: line(12, 0.5, 'A5/4 E5/4 C5/4', 'B4/4 G#4/4 E4/4', 'A4/12', './12'), octave: 1 } } },
   ],
 };
 
@@ -3824,6 +4032,82 @@ return {
     { name: 'rising', bars: 4, prog: PROG, parts: { organ: ARP_B, pad: PAD, sub: SUB }, drums: RISE },
     { name: 'horizon', bars: 8, prog: PROG, parts: { organ: ARP_A, pad: PAD, sub: SUB, horn: { notes: HIGH } }, drums: PEAK },
     { name: 'silence', bars: 4, prog: PROG, parts: { organ: ARP_B } },
+  ],
+};
+
+})();
+
+tracks["every-light-left-on"] = (() => {
+// Every Light Left On — an ending theme: felt piano alone, then harp, horn and strings. The whole tune climbs from C to D for the last chorus.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const TUNE_C = line(16, 0.72,
+  'G4/4 C5/4 E5/6! D5/2-', 'D5/8 B4/4 G4/4-', 'A4/4 C5/4 E5/6! C5/2-', 'A5/6! G5/2- F5/8',
+  'G5/8 E5/4 C5/4-', 'F5/6! E5/2- C5/8', 'D5/4 F5/4 A5/4! F5/4', 'G5/8 D5/8-');
+const TUNE_D = line(16, 0.8, // the same tune a whole step up
+  'A4/4 D5/4 F#5/6! E5/2-', 'E5/8 C#5/4 A4/4-', 'B4/4 D5/4 F#5/6! D5/2-', 'B5/6! A5/2- G5/8',
+  'A5/8 F#5/4 D5/4-', 'G5/6! F#5/2- D5/8', 'E5/4 G5/4 B5/4! G5/4', 'A5/8 E5/8-');
+const HORN = line(16, 0.72,
+  'E4/8 C4/4 E4/4', 'F4/8! C4/8-', 'E4/6 F4/2- G4/8!', 'D4/14 ./2', 'E4/8 A4/8!', 'A4/6! G4/2- F4/8', 'D4/8 F4/8', 'E4/8 A4/8!');
+const HORN_D = line(16, 0.62, // under the last chorus
+  'F#4/16', 'E4/12 C#4/4', 'D4/12 F#4/4', 'G4/16', 'F#4/12 A4/4', 'G4/12 D4/4', 'E4/8 G4/8', 'E4/16');
+const pad = (...bars) => bars.map(b => b.split(' ').map(n => [0, n, 15.5, 0.65]));
+const PAD_C = pad('E4 G4', 'D4 G4', 'C4 E4', 'C4 F4', 'C4 G4', 'A3 F4', 'A3 F4', 'B3 G4');
+const PAD_H = pad('C4 A4', 'C4 A4', 'C4 G4', 'B3 G4', 'C4 A4', 'C4 A4', 'D4 Bb4', 'C#4 A4');
+const PAD_D = pad('D4 A4', 'C#4 A4', 'D4 B4', 'D4 B4', 'D4 A4', 'D4 B4', 'E4 B4', 'C#4 A4');
+const HARP = { arp: '0.1.2.3.4.3.2.1.', len: 8, vel: 0.55 };
+const HARP_UP = { arp: '0123456754321210', len: 8, vel: 0.5 };
+const ROOT = { line: [[0, 0, 15, 0.75]] };
+const WALK = { line: [[0, 0, 7, 0.85], [8, 0, 4, 0.65], [12, 12, 4, 0.5]] };
+const A = ['C', 'GB', 'Am', 'F', 'CE', 'F', 'Dm', 'G'];
+const H = ['Am', 'F', 'C', 'G', 'Am', 'F', 'Bb', 'A'];
+const D = ['D', 'AC', 'Bm', 'Gx', 'DF', 'Gx', 'Em', 'A'];
+const HEART = { kick: 'X.......x.......' };
+const FULL = { kick: ['X.....x.X.......', 'X.....x.X.....x.'], snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' };
+
+return {
+  id: 'every-light-left-on',
+  title: 'Every Light Left On',
+  mood: ['epic', 'ending'],
+  use: 'credits, coming home, final cutscene, looking back over the map',
+  key: 'C major to D major',
+  bpm: 80,
+  humanize: 0.006,
+  feel: { snare: 0.008, loose: 0.004 },
+  master: { tone: 9500, drive: 1.05, duck: 0.9, reverb: 1.5, reverbTime: 3, reverbDamp: 0.6, drumTone: 6000, level: 0.94 },
+  kit: { dusty: true, kick: { level: 0.3, tune: 0.85, room: 0.3 }, snare: { level: 0.24, room: 0.6, tune: 0.9 }, hat: { level: 0.05 }, crash: { level: 0.1, decay: 2.4 }, riser: { len: 1, level: 0.05 } },
+  instruments: {
+    piano: { type: 'felt', level: 0.6, hard: 0.55, hammer: 0.5, cutoff: 6500, release: 0.35, loose: 0.007, spread: 0.3, reverb: 0.4 },
+    harp: { type: 'pluck', level: 0.46, damp: 0.12, bright: 0.45, pick: 0.45, ring: 6, cutoff: 6000, release: 0.5, loose: 0.004, pan: -0.3, spread: 0.4, reverb: 0.5, finger: 0.2, body: [[180, 4, 0.6], [360, 5, 0.4]] },
+    horn: { type: 'wind', roll: 0.5, air: 0.03, vib: 5, attack: 0.1, level: 0.3, cutoff: 2600, release: 0.16, loose: 0.01, pan: -0.2, reverb: 0.8 },
+    violins: { type: 'bow', players: 5, dark: 0.05, vib: 15, attack: 0.12, air: 0.03, level: 0.32, cutoff: 6500, release: 0.18, loose: 0.01, reverb: 0.6 },
+    violas: { type: 'bow', players: 4, dark: 0.1, vib: 10, attack: 0.4, air: 0.03, level: 0.15, cutoff: 3200, release: 0.3, reverb: 0.6 },
+    cellos: { type: 'bow', players: 3, dark: 0.12, vib: 9, attack: 0.14, air: 0.03, level: 0.24, cutoff: 1800, release: 0.2, reverb: 0.4 },
+  },
+  chords: {
+    C: ['C2', 'C3', 'G3', 'C4', 'E4', 'G4'], GB: ['B1', 'G3', 'B3', 'D4', 'G4', 'B4'], Am: ['A1', 'A2', 'E3', 'A3', 'C4', 'E4'], F: ['F2', 'C3', 'F3', 'A3', 'C4', 'F4'], CE: ['E2', 'C3', 'G3', 'C4', 'E4', 'G4'],
+    Dm: ['D2', 'D3', 'A3', 'D4', 'F4', 'A4'], G: ['G1', 'D3', 'G3', 'B3', 'D4', 'G4'], Bb: ['Bb1', 'D3', 'F3', 'Bb3', 'D4', 'F4'], A: ['A1', 'E3', 'A3', 'C#4', 'E4', 'A4'],
+    D: ['D2', 'D3', 'A3', 'D4', 'F#4', 'A4'], AC: ['C#2', 'A3', 'C#4', 'E4', 'A4', 'C#5'], Bm: ['B1', 'B2', 'F#3', 'B3', 'D4', 'F#4'], Gx: ['G1', 'D3', 'G3', 'B3', 'D4', 'G4'], DF: ['F#1', 'D3', 'A3', 'D4', 'F#4', 'A4'], Em: ['E2', 'E3', 'B3', 'E4', 'G4', 'B4'],
+  },
+  sections: [
+    { name: 'one window', bars: 8, prog: A, parts: { piano: { notes: TUNE_C, line: ROOT.line } } },
+    { name: 'the next one', bars: 8, prog: A, parts: { piano: { notes: TUNE_C, line: ROOT.line }, harp: HARP, violas: { notes: PAD_C } } },
+    { name: 'the street', bars: 8, prog: H, parts: { horn: { notes: HORN }, harp: HARP, violas: { notes: PAD_H }, cellos: ROOT }, drums: HEART, fill: { riser: 'X...............' } },
+    { name: 'every light', bars: 8, prog: D, parts: { violins: { notes: TUNE_D }, piano: { notes: TUNE_D }, horn: { notes: HORN_D }, harp: HARP_UP, violas: { notes: PAD_D }, cellos: WALK }, drums: { ...FULL, crash: ['X...............', ...Array(7).fill('................')] } },
+    { name: 'every light, from the hill', bars: 8, prog: D, parts: { violins: { notes: TUNE_D }, horn: { notes: HORN_D }, harp: HARP_UP, violas: { notes: PAD_D }, cellos: WALK }, drums: FULL },
+    { name: 'left on', bars: 4, prog: ['D', 'Bm', 'Gx', 'G'], parts: { piano: { notes: line(16, 0.55, 'F#5/6 E5/2 D5/8', 'B4/4 D5/4 F#5/8', 'D5/12 B4/4', 'G4/16'), line: ROOT.line }, violas: { notes: pad('D4 A4', 'D4 F#4', 'D4 G4', 'B3 D4') }, harp: { ...HARP, vel: 0.4 } } },
   ],
 };
 
@@ -5388,6 +5672,75 @@ return {
 
 })();
 
+tracks["juniper-road"] = (() => {
+// Juniper Road — an acoustic folk tune in G for two steel-string guitars, upright bass and a wooden flute. The thumb never stops: root, fifth, root, fifth.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const TUNE = line(16, 0.75,
+  'D5/2 B4/2 D5/4 G5/4! E5/2 D5/2-', 'A4/4 D5/6! A4/2- F#4/4', 'G4/2 A4/2 B4/4 D5/4! E5/4', 'D5/6 E5/2 G4/8',
+  'D5/2 B4/2 D5/4 G5/4! A5/2 B5/2!', 'A5/4! G5/4 E5/4 C5/4-', 'E5/4 D5/2 C5/2 B4/4 G4/4-', 'A4/10 B4/2- C5/2 C#5/2');
+const FLUTE = line(16, 0.75,
+  'E5/4 G5/4 B5/6! A5/2-', 'G5/8 E5/4 D5/4-', 'D5/4 G5/4 B5/4 D6/4!', 'A5/12 F#5/4-',
+  'B5/4! A5/2- G5/2 E5/8', 'G5/4 E5/4 D5/4 C5/4-', 'C5/4 E5/4 A5/4! G5/4', 'F#5/6 E5/2- D5/8');
+const HIGH = line(16, 0.5, // the second guitar under the flute
+  './8 G4/2 B4/2 E5/4', './8 G4/2 C5/2 E5/4', './8 G4/2 B4/2 D5/4', './8 F#4/2 A4/2 D5/4',
+  './8 G4/2 B4/2 E5/4', './8 G4/2 C5/2 E5/4', './8 G4/2 C5/2 E5/4', './4 A4/2 D5/2 F#5/4 D5/4');
+const FLUTE_LAST = line(16, 0.55, // long notes above the tune
+  'B5/12 ./4', 'A5/12 ./4', 'G5/12 ./4', 'E5/8 G5/8', 'B5/8 D6/8', 'C6/12 ./4', 'G5/8 E5/8', 'F#5/12 ./4');
+const PICK = { line: [[0, 0, 7, 0.8], [8, 0, 7, 0.7]], arp: ['...21.0...2.1.3.', '...21.0..3..2.1.'], len: 6, vel: 0.5 };
+const BASS = { line: [[0, 0, 7, 0.85], [8, 0, 5, 0.65], [14, 0, 2, 0.45]] };
+const A = ['G', 'DF', 'Em', 'C', 'G', 'Am', 'C', 'D'];
+const B = ['Em', 'C', 'G', 'D', 'Em', 'C', 'Am', 'D'];
+const FEET = { kick: ['X.......x.......', 'X.......x.....o.'], rim: '....x.......x...', hat: 'x.o.x.o.x.o.x.oo' };
+
+return {
+  id: 'juniper-road',
+  title: 'Juniper Road',
+  mood: ['folk', 'acoustic'],
+  use: 'walking map, hill country, campsite, first morning of a journey',
+  key: 'G major',
+  bpm: 98,
+  swing: 0.08,
+  humanize: 0.005,
+  feel: { rim: 0.008, hat: 0.002, loose: 0.005 },
+  master: { tone: 9500, drive: 1, duck: 1, reverb: 1, reverbTime: 1.6, reverbDamp: 0.6, drumTone: 6500, level: 0.88 },
+  kit: { dusty: true, kick: { level: 0.2, tune: 0.95 }, rim: { level: 0.2, room: 0.4 }, hat: { level: 0.07 } },
+  instruments: {
+    pick: { type: 'pluck', level: 0.42, damp: 0.12, bright: 0.65, pick: 0.16, ring: 7, cutoff: 7000, release: 0.18, loose: 0.005, pan: -0.38, reverb: 0.3, body: [[98, 6, 0.9], [200, 8, 0.7], [420, 5, 0.4]] },
+    lead: { type: 'pluck', level: 0.66, damp: 0.08, bright: 0.75, pick: 0.13, ring: 8, cutoff: 8000, release: 0.16, loose: 0.007, late: 0.006, pan: 0.34, reverb: 0.38 },
+    flute: { type: 'wind', level: 0.42, roll: 1, air: 0.16, vib: 12, attack: 0.06, cutoff: 6500, release: 0.09, loose: 0.01, pan: 0.05, reverb: 0.6 },
+    bass: { type: 'pluck', level: 0.36, damp: 0.45, bright: 0.2, pick: 0.35, ring: 2.4, cutoff: 900, release: 0.07, loose: 0.004, body: [[62, 3, 1], [120, 4, 0.7], [260, 5, 0.3]], finger: 0.3 },
+  },
+  chords: {
+    G: ['G2', 'D3', 'G3', 'B3', 'D4'], DF: ['F#2', 'D3', 'A3', 'D4', 'F#4'], Em: ['E2', 'E3', 'G3', 'B3', 'D4'], C: ['C3', 'E3', 'G3', 'D4', 'E4'],
+    Am: ['A2', 'E3', 'G3', 'C4', 'E4'], D: ['D3', 'A3', 'D4', 'F#4', 'A4'],
+  },
+  sections: [
+    { name: 'gate', bars: 4, prog: ['G', 'C', 'G', 'D'], parts: { pick: PICK } },
+    { name: 'the road', bars: 8, prog: A, parts: { pick: PICK, lead: { notes: TUNE } } },
+    { name: 'with company', bars: 8, prog: A, parts: { pick: PICK, lead: { notes: TUNE }, bass: { ...BASS, octave: -1 } }, drums: FEET },
+    { name: 'ridge', bars: 8, prog: B, parts: { pick: PICK, lead: { notes: HIGH }, flute: { notes: FLUTE }, bass: { ...BASS, octave: -1 } }, drums: FEET },
+    { name: 'shade', bars: 4, prog: ['Em', 'C', 'G', 'D'], parts: { pick: PICK, flute: { notes: line(16, 0.5, 'G5/12 ./4', 'E5/12 ./4', 'D5/12 ./4', 'A4/12 ./4') } } },
+    { name: 'all the way', bars: 8, prog: A, parts: { pick: PICK, lead: { notes: TUNE }, flute: { notes: FLUTE_LAST }, bass: { ...BASS, octave: -1 } }, drums: FEET },
+    { name: 'ridge again', bars: 8, prog: B, parts: { pick: PICK, lead: { notes: HIGH }, flute: { notes: FLUTE }, bass: { ...BASS, octave: -1 } }, drums: FEET },
+    { name: 'porch', bars: 4, prog: ['C', 'D', 'G', 'G'], parts: { pick: PICK, lead: { notes: line(16, 0.6, 'E5/8 G5/8', 'F#5/8 D5/8', 'B4/4 D5/4 G5/8', './16') } } },
+  ],
+};
+
+})();
+
 tracks["kantrum-surin"] = (() => {
 // Surin Nights — an original tune in the style of kantrum (southern Isan, Khmer-Thai): a bowed tro fiddle with slides,
 // skor drums in a steady trot, ching and chap, a plucked kse diev-like drone, on an A minor pentatonic.
@@ -5606,6 +5959,76 @@ return {
     { name: 'flute', bars: 8, prog: PROG, parts: { khlui: { notes: THEME }, khim: KHIM, drone: DRONE } },
     { name: 'sun rises', bars: 8, prog: PROG, parts: { khlui: { notes: ANSWER }, khim: KHIM, ranat: { notes: ROLL }, drone: DRONE } },
     { name: 'quiet', bars: 4, prog: PROG, parts: { khlui: { notes: THEME }, drone: DRONE } },
+  ],
+};
+
+})();
+
+tracks["kite-season"] = (() => {
+// Kite Season — in the manner of northern Thai (Lanna) ensembles: a plucked sueng, a khlui flute and a bowed salo share one pentatonic tune.
+// They play it heterophonically: the same melody at the same time, each in its own hand. The ching opens, the chap closes on the strong beat.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const TUNE = line(16, 0.75,
+  'E5/4 G5/4 A5/4! G5/4', 'E5/4 D5/2- C5/2 D5/8', 'C5/4 D5/4 E5/4 G5/4', 'A5/6! G5/2- E5/8',
+  'G5/4 A5/4 C6/6! A5/2-', 'G5/4 E5/4 D5/4 E5/4', 'C5/4 A4/4 C5/2 D5/2 E5/4', 'D5/4 C5/2- A4/2 C5/8');
+const LOW = line(16, 0.75,
+  'A4/6 C5/2- D5/8', 'E5/4! D5/4 C5/4 A4/4', 'G4/6 A4/2- C5/8', 'D5/4 E5/2! D5/2- C5/4 A4/4',
+  'A4/4 C5/4 E5/4 G5/4', 'A5/6! G5/2- E5/8', 'D5/4 E5/2 D5/2- C5/4 A4/4', 'G4/4 A4/4 C5/8');
+const DUSK = line(16, 0.7, // the same five notes, but A is home now
+  'A4/8 E5/8!', 'D5/4 C5/4 A4/8', 'C5/4 D5/4 E5/8', 'G5/6! E5/2- D5/8', 'E5/4 G5/4 A5/8!', 'G5/4 E5/4 D5/4 C5/4', 'D5/6 E5/2- C5/4 G4/4', 'A4/14 ./2');
+// the sueng cannot hold a note, so it re-strikes in eighths and leans on the next scale step before moving on
+const SCALE = ['G4', 'A4', 'C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6'];
+const restrike = bars => bars.map(b => b.flatMap(([at, n, len, v]) => Array.from({ length: Math.floor(len / 2) }, (_, k) => {
+  const last = k > 0 && k === Math.floor(len / 2) - 1, i = SCALE.indexOf(n);
+  return [at + k * 2, last ? SCALE[i + 1] : n, 2, k ? v - 0.2 : v];
+})));
+const DRONE = { line: [[0, 0, 6, 0.7], [6, 7, 4, 0.45], [8, 12, 6, 0.55], [14, 7, 2, 0.4]] };
+const CHING = { ching: { notes: [[[8, 'E7', 8, 0.6]]] }, chap: { notes: [[[0, 'D7', 1, 0.7]]] } };
+const DRUM = { tom: ['l.....m.l...m.m.', 'l.....m.l.m.h.m.'] };
+const SOFT = { tom: ['l.......l.......', 'l.......l...m...'] };
+const C = ['C'], Am = ['Am'];
+
+return {
+  id: 'kite-season',
+  title: 'Kite Season',
+  mood: ['lanna', 'folk'],
+  use: 'mountain village, cold season fair, rice terrace, kite festival',
+  key: 'C pentatonic',
+  bpm: 96,
+  humanize: 0.006,
+  feel: { tom: 0.004, loose: 0.006 },
+  master: { tone: 9000, drive: 1, duck: 1, reverb: 1, reverbTime: 1.8, reverbDamp: 0.6, drumTone: 3500, level: 0.88 },
+  kit: { tom: { from: 150, to: 92, decay: 0.3, level: 0.2, skin: 0.16 } },
+  instruments: {
+    sueng: { type: 'pluck', level: 0.5, damp: 0.16, bright: 0.8, pick: 0.1, ring: 2.2, cutoff: 7500, release: 0.08, loose: 0.008, pan: -0.35, reverb: 0.25, body: [[240, 6, 1], [520, 7, 0.8], [980, 6, 0.4]] },
+    khlui: { type: 'wind', roll: 0.95, air: 0.24, vib: 16, vibRate: 5.6, attack: 0.05, level: 0.38, cutoff: 6500, release: 0.07, slide: -0.7, late: 0.01, loose: 0.015, pan: 0.15, reverb: 0.55 },
+    salo: { type: 'bow', dark: 0.02, vib: 18, vibRate: 5.8, air: 0.1, attack: 0.06, level: 0.34, cutoff: 4800, release: 0.07, slide: -1.2, late: 0.02, loose: 0.015, pan: 0.42, reverb: 0.45 },
+    drone: { type: 'pluck', level: 0.5, damp: 0.25, bright: 0.45, pick: 0.15, ring: 4, cutoff: 3200, release: 0.2, loose: 0.006, pan: -0.12, reverb: 0.25 },
+    ching: { type: 'mallet', modes: [[1, 1, 3.2], [1.503, 0.5, 2.4], [2.61, 0.3, 1]], stick: 0.1, level: 0.17, cutoff: 11000, release: 0.5, pan: 0.3, reverb: 0.4 },
+    chap: { type: 'mallet', modes: [[1, 1, 0.12], [1.47, 0.8, 0.09], [2.3, 0.6, 0.06]], stick: 0.5, level: 0.17, cutoff: 10000, release: 0.02, pan: 0.3, reverb: 0.2 },
+  },
+  chords: { C: ['C2', 'G3', 'C4'], Am: ['A1', 'E3', 'A3'] },
+  sections: [
+    { name: 'string and paper', bars: 4, prog: C, parts: { drone: DRONE, sueng: { notes: restrike(TUNE.slice(0, 4)) } } },
+    { name: 'first wind', bars: 8, prog: C, parts: { drone: DRONE, sueng: { notes: restrike(TUNE) }, khlui: { notes: TUNE }, ...CHING }, drums: DRUM },
+    { name: 'the long tail', bars: 8, prog: C, parts: { drone: DRONE, sueng: { notes: restrike(LOW) }, salo: { notes: LOW }, ...CHING }, drums: DRUM },
+    { name: 'dusk', bars: 8, prog: Am, parts: { drone: { line: [[0, 0, 14, 0.7], [8, 7, 7, 0.45]] }, khlui: { notes: DUSK } }, drums: SOFT },
+    { name: 'dusk, two voices', bars: 8, prog: Am, parts: { drone: { line: [[0, 0, 14, 0.7], [8, 7, 7, 0.45]] }, salo: { notes: DUSK }, sueng: { notes: restrike(DUSK) }, ...CHING }, drums: SOFT },
+    { name: 'everyone up the hill', bars: 16, prog: C, parts: { drone: DRONE, sueng: { notes: restrike([...TUNE, ...LOW]) }, khlui: { notes: [...TUNE, ...LOW] }, salo: { notes: [...TUNE, ...LOW], octave: -1 }, ...CHING }, drums: DRUM },
+    { name: 'line cut', bars: 2, prog: C, parts: { drone: { line: [[0, 0, 15, 0.7], [2, 12, 13, 0.5]] }, khlui: { notes: line(16, 0.6, 'G5/4 E5/4 D5/8', 'C5/14 ./2') } } },
   ],
 };
 
@@ -6020,6 +6443,83 @@ return {
 
 })();
 
+tracks["last-table"] = (() => {
+// Last Table — a slow jazz ballad in F, AABA, for clarinet, felt piano and upright bass with brushes. Twelve steps to the bar: every beat is a triplet.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const VOICE = {
+  Fmaj9: 'A3 C4 E4 G4', D7b9: 'F#3 C4 Eb4 A4', Gm9: 'F3 Bb3 D4', C13: 'E3 Bb3 D4 A4', Am7: 'G3 C4 E4', C7b9: 'E3 Bb3 Db4 G4', F13: 'Eb3 A3 D4 G4',
+  Bbmaj9: 'D3 A3 C4 F4', Eb13: 'Db3 G3 C4 F4', F69: 'A3 D4 G4', Cm9: 'Eb3 Bb3 D4 G4', Bbm9: 'Db3 Ab3 C4 F4', Abmaj9: 'G3 Bb3 C4 Eb4', Am7b5: 'Eb3 G3 C4', G13: 'F3 B3 E4 A4',
+};
+// 'A B' is two chords in the bar, one name is the whole bar with a soft second touch
+const comp = (...bars) => bars.map(b => {
+  const [x, y] = b.split(' ');
+  const hits = y ? [[0, x, 5.5, 0.55], [6, y, 5.5, 0.5]] : [[0, x, 7, 0.55], [8, x, 3.5, 0.36]];
+  return hits.flatMap(([at, name, len, vel]) => VOICE[name].split(' ').map((n, k) => [at + k * 0.05, n, len, vel - k * 0.02]));
+});
+const KEYS_A = comp('Fmaj9 D7b9', 'Gm9 C13', 'Am7 D7b9', 'Gm9 C7b9', 'Fmaj9 F13', 'Bbmaj9 Eb13', 'Gm9 C7b9', 'F69 C13');
+const KEYS_B = comp('Cm9 F13', 'Bbmaj9', 'Bbm9 Eb13', 'Abmaj9', 'Am7b5 D7b9', 'Gm9', 'G13', 'C13 C7b9');
+const BASS_A = line(12, 0.75,
+  'F1/5 C2/1- D2/5 A1/1-', 'G1/5 D2/1- C2/5 G1/1-', 'A1/5 E2/1- D2/5 A1/1-', 'G1/5 D2/1- C2/3 E1/3-',
+  'F1/5 C2/1- F1/3 A1/3', 'Bb1/5 F2/1- Eb2/5 Bb1/1-', 'G1/5 D2/1- C2/3 E1/3', 'F1/6 C2/3- E1/3-');
+const BASS_B = line(12, 0.75,
+  'C2/5 G1/1- F1/5 C2/1-', 'Bb1/6 F2/3- D2/3-', 'Bb1/5 F1/1- Eb2/5 Bb1/1-', 'Ab1/6 Eb2/3- C2/3-',
+  'A1/5 Eb2/1- D2/5 A1/1-', 'G1/6 D2/3- Bb1/3-', 'G1/5 D2/1- G1/3 B1/3', 'C2/6 C2/3 G1/3-');
+const HEAD = line(12, 0.75,
+  'C5/3 A4/2- C5/1- Eb5/3! D5/2 C5/1-', 'Bb4/5 A4/1- D5/6', 'E5/3! C5/2- E5/1 F#5/5! Eb5/1-', 'D5/6 Bb4/3- G4/3-',
+  'C5/3 A4/2- C5/1- G5/3! F5/2 Eb5/1-', 'D5/6 C5/3 F5/3', 'D5/3 Bb4/2- A4/1- G4/3 Db5/3!', 'C5/9 ./3');
+const HEAD_2 = line(12, 0.75,
+  './1 A4/1- C5/1 E5/2 C5/1- Eb5/3! D5/1 C5/1- A4/1-', 'Bb4/3 D5/2 F5/1 A5/5! G5/1-', 'E5/3 G5/2 E5/1- F#5/2! A5/1 Eb5/3', 'D5/4 C5/1- Bb4/1- G4/6-',
+  'A4/1- C5/1 E5/1 G5/3! F5/1 Eb5/1 D5/1- C5/3-', 'D5/3 F5/2 A5/1 G5/3! F5/3-', 'D5/3 Bb4/2- A4/1- G4/3 Db5/3!', 'C5/3 A4/9');
+const BRIDGE = line(12, 0.62, // the piano takes the middle eight
+  'G5/3! F5/2 Eb5/1- D5/3 G4/3-', 'F5/9 D5/3-', 'F5/3! Eb5/2 Db5/1- C5/3 F4/3-', 'Eb5/9 C5/3-',
+  'G5/3! Eb5/2 C5/1- F#5/3 A4/3-', 'Bb4/3 D5/3 A5/6!', 'B4/3 E5/3 A5/3! G5/3-', 'E5/3 D5/3 Db5/3 Bb4/3-');
+const BRUSH = { kick: ['o...........', 'o.....o.....'], snare: 'o..x..o..x..', hat: ['...x.o...x.o', '...x.....x.o'] };
+
+return {
+  id: 'last-table',
+  title: 'Last Table',
+  mood: ['jazz', 'ballad'],
+  use: 'bar after closing, slow dance, detective at home, end of the night',
+  key: 'F major',
+  bpm: 49,
+  displayBpm: 65,
+  stepsPerBar: 12,
+  humanize: 0.006,
+  feel: { snare: 0.01, hat: 0.004, loose: 0.007 },
+  master: { tone: 7000, drive: 1.1, duck: 1, reverb: 1.3, reverbTime: 2.1, reverbDamp: 0.9, drumTone: 4500, level: 1 },
+  kit: { dusty: true, kick: { level: 0.2 }, snare: { level: 0.19, room: 0.4, tune: 1.25 }, hat: { level: 0.08 } },
+  instruments: {
+    clarinet: { type: 'wind', odd: 0.9, roll: 0.32, air: 0.09, vib: 9, vibRate: 4.8, attack: 0.06, level: 0.44, cutoff: 4200, release: 0.08, late: 0.025, loose: 0.015, pan: 0.12, reverb: 0.5 },
+    keys: { type: 'felt', level: 0.42, hard: 0.42, hammer: 0.5, cutoff: 4000, release: 0.22, loose: 0.008, pan: -0.2, spread: 0.25, reverb: 0.35 },
+    solo: { type: 'felt', level: 0.6, hard: 0.55, hammer: 0.5, cutoff: 5500, release: 0.25, loose: 0.01, late: 0.015, pan: -0.05, spread: 0.2, reverb: 0.4 },
+    bass: { type: 'pluck', level: 0.42, damp: 0.42, bright: 0.22, pick: 0.35, ring: 3, cutoff: 1000, release: 0.08, loose: 0.006, body: [[62, 3, 1], [120, 4, 0.7], [260, 5, 0.3]], finger: 0.4 },
+  },
+  chords: {},
+  sections: [
+    { name: 'chairs up', bars: 2, parts: { keys: { notes: comp('Gm9', 'C13 C7b9') } } },
+    { name: 'head', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, clarinet: { notes: HEAD } }, drums: BRUSH },
+    { name: 'head, looser', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, clarinet: { notes: HEAD_2 } }, drums: BRUSH },
+    { name: 'bridge', bars: 8, parts: { keys: { notes: KEYS_B }, bass: { notes: BASS_B }, solo: { notes: BRIDGE } }, drums: BRUSH },
+    { name: 'last head', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, clarinet: { notes: HEAD } }, drums: BRUSH },
+    { name: 'lights', bars: 2, parts: { keys: { notes: comp('Gm9 C7b9', 'F69') }, bass: { notes: line(12, 0.7, 'G1/6 C2/6', 'F1/12') }, clarinet: { notes: line(12, 0.6, 'D5/3 Bb4/3 G4/6', 'A4/12') } } },
+  ],
+};
+
+})();
+
 tracks["last-train-glow"] = (() => {
 // Last Train Glow — lofi in C minor: dusty Rhodes ninths, a heavy swung beat, vinyl crackle and a sax melody.
 
@@ -6405,6 +6905,78 @@ return {
     { name: 'bridge', bars: 8, prog: PROG_B, parts: { keys: KEYS, bass: BASS, lead: { notes: BRIDGE, octave: -1 }, pad: PAD }, drums: DRUMS, fill: FILL },
     { name: 'theme, again', bars: 8, prog: PROG_A, parts: { keys: KEYS, bass: BASS, lead: { notes: THEME }, pad: PAD }, drums: DRUMS, fill: FILL },
     { name: 'outro', bars: 4, prog: PROG_A, parts: { keys: KEYS, bass: BASS } },
+  ],
+};
+
+})();
+
+tracks["letters-to-the-tide"] = (() => {
+// Letters to the Tide — a neoclassical piece in D minor, 3/4, for felt piano and cello. The piano has the tune, the cello answers in F, then they change places.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const TUNE = line(12, 0.72,
+  'A4/6 D5/4 E5/2-', 'F5/8! E5/2- D5/2-', 'C5/6 A4/6-', 'G4/4 C5/4 E5/4',
+  'D5/6! Bb4/4 C5/2-', 'A4/8 F4/4-', 'D5/4 C5/4 Bb4/4', 'C#5/4 E5/4 A4/4-');
+const TUNE_2 = line(12, 0.76,
+  'A4/4 D5/2 F5/2 E5/2 D5/2-', 'F5/6! A5/4! F5/2-', 'E5/4 C5/4 A4/4-', 'G4/2 C5/2 D5/2 E5/2 G5/4!',
+  'D5/6 Bb5/4! A5/2-', 'F5/8 D5/4-', 'D5/4 F5/2 E5/2 D5/4', 'E5/4 C#5/4 A4/4-');
+const CELLO_B = line(12, 0.75,
+  'C4/4 F4/4 A4/4!', 'G4/8 E4/4', 'F4/4! E4/4 D4/4', 'E4/8 C4/4-',
+  'D4/4 F4/4 Bb4/4!', 'A4/6 G4/2- F4/4', 'G4/4 Bb4/2! A4/2 G4/4', 'E4/6 F4/2- E4/2 C#4/2-');
+const DROPS = line(12, 0.45,
+  './12', './6 C5/2 E5/2 G5/2', './12', './6 E5/2 C5/2 A4/2',
+  './12', './6 C5/2 F5/2 A5/2', './8 D5/4', './6 A4/2 C#5/2 E5/2');
+const CELLO_TUNE = line(12, 0.8,
+  'A3/6 D4/4 E4/2-', 'F4/8! E4/2- D4/2-', 'C4/6 A3/6', 'G3/4 C4/4 E4/4',
+  'D4/6! Bb3/4 C4/2-', 'A3/8 F3/4', 'D4/4 C4/4 Bb3/4', 'C#4/4 E4/4 A3/4');
+const OVER = line(12, 0.5,
+  'F5/12', 'A5/8 F5/4', 'E5/8 F5/4', 'E5/6 D5/2 C5/4',
+  'Bb5/8 G5/4', 'F5/6 E5/2 D5/4', 'F5/8 D5/4', 'E5/6 C#5/6');
+const ROCK = { arp: '0.1.2.3.2.1.', len: 5, vel: 0.42 };
+const PEDAL = { line: [[0, 0, 12, 0.62]] };
+const A = ['Dm', 'Bb', 'F', 'C', 'Gm', 'DmF', 'Bb', 'A7'];
+const B = ['F', 'CE', 'Dm', 'Am', 'Bb', 'FA', 'Gm', 'A7'];
+
+return {
+  id: 'letters-to-the-tide',
+  title: 'Letters to the Tide',
+  mood: ['neoclassical', 'waltz'],
+  use: 'empty beach, reading a letter, memory scene, quiet ending',
+  key: 'D minor',
+  bpm: 84,
+  stepsPerBar: 12,
+  humanize: 0.008,
+  master: { tone: 7500, drive: 0.9, reverb: 1.5, reverbTime: 3, reverbDamp: 0.7, level: 1 },
+  instruments: {
+    left: { type: 'felt', level: 0.42, hard: 0.35, hammer: 0.6, cutoff: 3600, release: 0.3, loose: 0.008, pan: -0.1, spread: 0.25, reverb: 0.35 },
+    piano: { type: 'felt', level: 0.62, hard: 0.5, hammer: 0.6, cutoff: 6000, release: 0.35, loose: 0.008, late: 0.012, pan: 0.1, spread: 0.25, reverb: 0.45 },
+    cello: { type: 'bow', level: 0.46, attack: 0.11, vib: 14, vibRate: 5, dark: 0.09, air: 0.05, cutoff: 4200, release: 0.14, loose: 0.01, pan: -0.25, reverb: 0.6 },
+  },
+  chords: {
+    Dm: ['D2', 'A2', 'D3', 'F3', 'A3'], Bb: ['Bb1', 'F2', 'D3', 'F3', 'Bb3'], F: ['F2', 'C3', 'F3', 'A3', 'C4'], C: ['C2', 'G2', 'D3', 'E3', 'G3'],
+    Gm: ['G2', 'D3', 'G3', 'Bb3', 'D4'], DmF: ['F2', 'A2', 'D3', 'F3', 'A3'], A7: ['A1', 'E2', 'G2', 'C#3', 'E3'],
+    CE: ['E2', 'C3', 'G3', 'C4', 'E4'], Am: ['A2', 'E3', 'A3', 'C4', 'E4'], FA: ['A2', 'F3', 'A3', 'C4', 'F4'],
+  },
+  sections: [
+    { name: 'low water', bars: 4, prog: ['Dm', 'Bb', 'Dm', 'A7'], parts: { left: { ...ROCK, line: PEDAL.line } } },
+    { name: 'dear you', bars: 8, prog: A, parts: { left: { ...ROCK, ...PEDAL }, piano: { notes: TUNE } } },
+    { name: 'second page', bars: 8, prog: A, parts: { left: { ...ROCK, ...PEDAL }, piano: { notes: TUNE_2 } } },
+    { name: 'the answer', bars: 8, prog: B, parts: { left: { ...ROCK, ...PEDAL }, cello: { notes: CELLO_B } } },
+    { name: 'the answer, closer', bars: 8, prog: B, parts: { left: { ...ROCK, ...PEDAL }, cello: { notes: CELLO_B }, piano: { notes: DROPS } } },
+    { name: 'changed places', bars: 8, prog: A, parts: { left: { ...ROCK, ...PEDAL }, cello: { notes: CELLO_TUNE }, piano: { notes: OVER } } },
+    { name: 'tide out', bars: 4, prog: ['Dm', 'Bb', 'Gm', 'Dm'], parts: { left: { ...ROCK, ...PEDAL }, cello: { notes: line(12, 0.55, 'A3/12', 'D4/12', 'Bb3/12', 'A3/12') }, piano: { notes: line(12, 0.5, './12', 'F5/8 D5/4', './12', 'D5/12') } } },
   ],
 };
 
@@ -7716,6 +8288,62 @@ return {
     { name: 'drone in', bars: 12, prog: ['Dsus2', 'Dsus2', 'Asus2', 'Gsus2'], parts: { bell: { notes: BELL3 }, marimba: { notes: MARIMBA4 }, pad: PAD, bass: DRONE }, drums: PULSE },
     { name: 'thinning', bars: 12, prog: ['Dsus2', 'Dsus2', 'Asus2', 'Gsus2'], parts: { marimba: { notes: MARIMBA4 }, pad: PAD, bass: DRONE } },
     { name: 'last bell', bars: 3, prog: ['Dsus2', 'Asus2', 'Gsus2'], parts: { bell: { notes: BELL3 }, pad: PAD } },
+  ],
+};
+
+})();
+
+tracks["nine-lamps"] = (() => {
+// Nine Lamps — a process piece for two marimbas. Both play the same nine-note pattern; every section the second one starts it a step later.
+// A vibraphone counts in fives over the twelve-step bar, so its line only meets the downbeat every fifth bar.
+
+const LAMP = '012.31.20.13';
+const later = k => LAMP.slice(-k || LAMP.length) + (k ? LAMP.slice(0, -k) : '');
+// a pattern of any length laid across bars of twelve
+const across = (pattern, bars) => Array.from({ length: bars }, (_, b) => Array.from({ length: 12 }, (_, s) => pattern[(b * 12 + s) % pattern.length]).join(''));
+const FIVES = across('4..2.', 10);
+const swell = (...names) => names.map(n => n.split(' ').map(x => [0, x, 11.5, 0.6]));
+
+const HOME = ['E', 'E', 'Cs', 'Cs', 'A', 'A', 'Fs', 'B'];
+const AWAY = ['C', 'C', 'G', 'G', 'A', 'A', 'B', 'B'];
+const one = { arp: LAMP, len: 3, vel: 0.62 };
+const two = k => ({ arp: later(k), len: 3, vel: 0.55 });
+const BASS = { line: [[0, 0, 5, 0.8], [6, 0, 2, 0.5], [9, 7, 3, 0.55]] };
+const PULSE = { kick: 'X.....x.....', hat: 'x..x..x..x..' };
+const CHOIR_HOME = swell('B3 G#4', 'B3 F#4', 'C#4 G#4', 'B3 E4', 'C#4 G#4', 'B3 E4', 'A3 C#4', 'A3 D#4');
+const CHOIR_AWAY = swell('G3 E4', 'G3 D4', 'B3 D4', 'A3 D4', 'C#4 E4', 'B3 E4', 'B3 F#4', 'A3 D#4');
+
+return {
+  id: 'nine-lamps',
+  title: 'Nine Lamps',
+  mood: ['minimalism', 'puzzle'],
+  use: 'machine room, light puzzle, map that slowly opens, time-lapse',
+  key: 'E major',
+  bpm: 96,
+  displayBpm: 128,
+  stepsPerBar: 12,
+  humanize: 0.003,
+  master: { tone: 9000, drive: 1, duck: 0.9, reverb: 1.1, reverbTime: 2.4, reverbDamp: 0.5, drumTone: 6500, level: 1 },
+  kit: { dusty: true, kick: { level: 0.24, tune: 0.9 }, hat: { level: 0.06 } },
+  instruments: {
+    left: { type: 'mallet', level: 0.4, cutoff: 6000, release: 0.25, pan: -0.55, reverb: 0.3 },
+    right: { type: 'mallet', level: 0.4, cutoff: 6000, release: 0.25, pan: 0.55, reverb: 0.3, stick: 0.25 },
+    vibes: { type: 'mallet', modes: [[1, 1, 1.7], [4, 0.16, 0.5], [10.2, 0.03, 0.1]], stick: 0.12, level: 0.24, cutoff: 7000, release: 0.5, tremolo: 0.25, tremoloRate: 5.1, reverb: 0.6 },
+    choir: { type: 'wind', odd: 0.85, roll: 0.5, air: 0.08, vib: 5, attack: 0.5, cutoff: 1800, level: 0.26, release: 0.35, spread: 0.5, reverb: 0.7 },
+    bass: { type: 'pluck', level: 0.4, damp: 0.42, bright: 0.25, pick: 0.35, ring: 2.6, cutoff: 1000, release: 0.08, body: [[62, 3, 1], [120, 4, 0.7], [260, 5, 0.3]], finger: 0.3 },
+  },
+  chords: {
+    E: ['E2', 'E4', 'F#4', 'G#4', 'B4'], Cs: ['C#2', 'E4', 'F#4', 'G#4', 'C#5'], A: ['A1', 'E4', 'G#4', 'B4', 'C#5'], Fs: ['F#1', 'E4', 'F#4', 'A4', 'C#5'], B: ['B1', 'D#4', 'F#4', 'A4', 'C#5'],
+    C: ['C2', 'E4', 'G4', 'B4', 'D5'], G: ['G1', 'D4', 'F#4', 'A4', 'B4'],
+  },
+  sections: [
+    { name: 'one lamp', bars: 8, prog: ['E', 'E', 'E', 'E', 'Cs', 'Cs', 'Cs', 'Cs'], parts: { left: one } },
+    { name: 'its reflection', bars: 8, prog: HOME, parts: { left: one, right: two(1), bass: { line: [[0, 0, 11, 0.7]] } } },
+    { name: 'three apart', bars: 8, prog: HOME, parts: { left: one, right: two(3), bass: BASS, choir: { notes: CHOIR_HOME } }, drums: PULSE },
+    { name: 'counting fives', bars: 10, prog: ['E', 'E', 'Cs', 'Cs', 'A', 'A', 'Fs', 'Fs', 'B', 'B'], parts: { left: one, right: two(4), bass: BASS, vibes: { arp: FIVES, len: 5, vel: 0.7 } }, drums: PULSE },
+    { name: 'other colour', bars: 8, prog: AWAY, parts: { left: one, right: two(6), choir: { notes: CHOIR_AWAY }, vibes: { arp: FIVES.slice(0, 8), len: 5, vel: 0.6 }, bass: { line: [[0, 0, 11, 0.75]] } } },
+    { name: 'all nine', bars: 16, prog: HOME, parts: { left: one, right: { arp: [...Array(8).fill(later(7)), ...Array(8).fill(later(10))], len: 3, vel: 0.6 }, bass: BASS, choir: { notes: CHOIR_HOME }, vibes: { arp: across('4..2.', 16), len: 5, vel: 0.7 } }, drums: { ...PULSE, rim: '...o.....o..' } },
+    { name: 'together again', bars: 8, prog: ['Cs', 'Cs', 'A', 'A', 'E', 'E', 'E', 'E'], parts: { left: one, right: two(0) } },
   ],
 };
 
@@ -9844,6 +10472,79 @@ return {
 
 })();
 
+tracks["second-blanket"] = (() => {
+// Second Blanket — a sleepy lofi tune in B minor: electric piano, vibraphone, wooden flute, upright bass and dusty drums at half speed.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const VOICE = { G: 'F#3 A3 B3 D4', Fs: 'E3 A3 C#4', Em: 'D3 G3 B3 E4', A: 'G3 C#4 F#4', FsAlt: 'E3 A#3 D4', Bm: 'D3 A3 C#4 F#4', Am: 'G3 C4 E4', D: 'F#3 C4 E4' };
+const roll = (at, name, len, vel) => VOICE[name].split(' ').map((n, k) => [at + k * 0.11, n, len, vel - k * 0.02]);
+const comp = (...bars) => bars.map((b, i) => {
+  const [x, y] = b.split(' ');
+  return [...roll(0, x, y ? 7 : 9, 0.68), ...roll(y ? 8 : i % 2 ? 11 : 10, y || x, y ? 7 : 4, 0.48)];
+});
+const KEYS_A = comp('G', 'Fs', 'Em', 'A', 'G', 'FsAlt', 'Bm', 'Am D');
+const KEYS_B = comp('Em', 'Fs', 'G', 'A', 'Em', 'FsAlt', 'Bm', 'Bm');
+const BASS_A = line(16, 0.8,
+  'G1/7 D2/3- G1/4 A1/2-', 'F#1/7 C#2/3- F#1/4 F1/2-', 'E1/7 B1/3- E2/4 G1/2-', 'A1/7 E2/3- A1/4 G#1/2-',
+  'G1/7 D2/3- G1/6', 'F#1/7 A#1/3- E2/4 F#1/2-', 'B1/7 F#1/3- B1/6', 'A1/8 D2/6 G#1/2-');
+const BASS_B = line(16, 0.8,
+  'E1/10 B1/6-', 'F#1/10 C#2/6-', 'G1/10 D2/6-', 'A1/10 E2/4- C#2/2-', 'E1/10 B1/6-', 'F#1/10 A#1/6-', 'B1/10 F#1/6-', 'B1/7 A1/3- F#1/6-');
+const VIBES = line(16, 0.7,
+  './4 B4/2 D5/2 F#5/6! E5/2-', 'C#5/10 A4/3- B4/3-', 'D5/3 B4/1- G4/4 F#4/8', './4 E4/2- F#4/2 B4/4 C#5/4',
+  './4 B4/2 D5/2 F#5/4 A5/4!', 'F#5/3 E5/1- D5/4 A#4/8', 'C#5/3 D5/1- F#5/4! B4/8', 'E5/4 C5/4 B4/4 A4/4-');
+const FLUTE = line(16, 0.65,
+  'B5/6! A5/2- F#5/8', 'E5/4 A5/4 C#6/8!', 'B5/6 A5/2- D5/8', 'E5/4 F#5/4 B5/8!',
+  'G5/4 F#5/2- E5/2 B5/8!', 'A#5/6 F#5/2- E5/4 D5/4-', 'C#5/4 E5/4 F#5/8', 'B4/12 ./4');
+const STARS = line(16, 0.4, './10 E5/2 B5/4', './16', './10 F#5/2 B5/4', './16', './10 E5/2 G5/4', './16', './10 A5/2 F#5/4', './8 D5/2 F#5/2 A5/4');
+const BEAT = {
+  kick: ['X.........x.....', 'X......x..x.....', 'X.........x...o.', 'X..x......x.....'],
+  snare: ['........X.....o.', '........X.......', '........X..o....', '.......oX.....o.'],
+  hat: ['x...x.o.x...x...', 'x...x...x.o.x.x.'],
+};
+
+return {
+  id: 'second-blanket',
+  title: 'Second Blanket',
+  mood: ['lofi', 'sleepy'],
+  use: 'winter bedroom, save point, reading late, falling asleep to a menu',
+  key: 'B minor',
+  bpm: 74,
+  swing: 0.28,
+  humanize: 0.004,
+  feel: { snare: 0.02, hat: -0.003, loose: 0.005 },
+  master: { wobble: true, crackle: 0.09, tone: 5600, drive: 1.2, duck: 0.68, reverb: 1.3, reverbTime: 2.2, reverbDamp: 1, echoSteps: 3, echoFeedback: 0.32, drumTone: 5200, level: 0.95 },
+  kit: { dusty: true, kick: { level: 0.33 }, snare: { level: 0.38, room: 0.35, tune: 0.94 }, hat: { level: 0.11 } },
+  instruments: {
+    keys: { type: 'tine', level: 0.42, bark: 0.8, bell: 0.05, cutoff: 3000, release: 0.2, loose: 0.007, late: 0.008, autopan: 0.35, autopanRate: 0.9, reverb: 0.25, duck: true },
+    vibes: { type: 'mallet', modes: [[1, 1, 1.4], [4, 0.14, 0.4], [10.2, 0.025, 0.08]], stick: 0.12, level: 0.56, cutoff: 5000, release: 0.35, tremolo: 0.22, tremoloRate: 4.2, loose: 0.008, late: 0.014, pan: 0.2, reverb: 0.5, echo: 0.15, duck: true },
+    flute: { type: 'wind', roll: 1.15, air: 0.2, vib: 10, vibRate: 4.6, attack: 0.09, level: 0.37, cutoff: 4500, release: 0.12, late: 0.015, loose: 0.01, pan: -0.15, reverb: 0.7, echo: 0.12 },
+    bass: { type: 'pluck', level: 0.42, damp: 0.46, bright: 0.18, pick: 0.35, ring: 2.6, cutoff: 850, release: 0.07, loose: 0.004, late: 0.008, body: [[62, 3, 1], [120, 4, 0.7], [260, 5, 0.3]], finger: 0.3 },
+  },
+  chords: {},
+  sections: [
+    { name: 'cold floor', bars: 4, tone: 1400, toneTime: 0.02, parts: { keys: { notes: KEYS_A.slice(4) } } },
+    { name: 'first blanket', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, vibes: { notes: VIBES } }, drums: BEAT },
+    { name: 'breathing', bars: 8, parts: { keys: { notes: KEYS_B }, bass: { notes: BASS_B }, flute: { notes: FLUTE }, vibes: { notes: STARS } }, drums: { hat: BEAT.hat, rim: '........x.......' } },
+    { name: 'second blanket', bars: 8, parts: { keys: { notes: KEYS_A }, bass: { notes: BASS_A }, vibes: { notes: VIBES } }, drums: BEAT, fill: { snare: '........X..o.oxx' } },
+    { name: 'breathing, deeper', bars: 8, parts: { keys: { notes: KEYS_B }, bass: { notes: BASS_B }, flute: { notes: FLUTE }, vibes: { notes: STARS } }, drums: BEAT },
+    { name: 'asleep', bars: 4, tone: 1200, toneTime: 4, parts: { keys: { notes: KEYS_A.slice(0, 4) }, vibes: { notes: VIBES.slice(0, 4) } } },
+  ],
+};
+
+})();
+
 tracks["shadow-vent"] = (() => {
 // Shadow Vent — stealth in E minor: muted pizzicato pulse, a low tense pad, ticking hats, sparse bass hits, a vibraphone motif.
 
@@ -11218,6 +11919,68 @@ return {
     { name: 'gather', bars: 8, prog: PROG, parts: { khim: { notes: MEL }, ranat: { notes: ROLL }, drone: DRONE } },
     { name: 'sing', bars: 8, prog: PROG, parts: { khim: { notes: MEL }, khlui: { notes: FLUTE }, ranat: { notes: ROLL }, drone: DRONE } },
     { name: 'fade', bars: 4, prog: PROG, parts: { khim: { notes: MEL, octave: 1 }, drone: DRONE } },
+  ],
+};
+
+})();
+
+tracks["third-witness"] = (() => {
+// The Third Witness — a mystery cue in E minor, 7/8 counted 2+2+3: plucked bass, marimba, felt piano, clarinet and low strings that lean in slowly.
+
+// a bar is 'note/length ...': '.' rests, '!' is louder, '-' softer, '/4+8' rings on 8 steps into the next bar
+const line = (steps, vel, ...bars) => bars.map(b => {
+  let at = 0;
+  const out = [];
+  for (const x of b.split(' ')) {
+    const [, note, len, over, mark] = /^([^/]+)\/(\d+)(?:\+(\d+))?([!-]?)$/.exec(x);
+    if (note !== '.') out.push([at, note, +len + +(over || 0), vel + (mark === '!' ? 0.15 : mark === '-' ? -0.18 : 0)]);
+    at += +len;
+  }
+  if (at !== steps) throw new Error('Bar is ' + at + ' steps, not ' + steps + ': ' + b);
+  return out;
+});
+
+const CLUE = line(14, 0.7,
+  './4 B4/2 G5/2 F#5/6!', 'E5/14', './4 B4/2 G5/2 E5/6', './14', './4 C5/2 A5/2! F#5/6', 'E5/4 C5/10-', 'D#5/4 F#5/4 A5/6!', 'C6/4! B5/10-');
+const VOICE = line(14, 0.72,
+  'E5/6 C5/2- A4/6', 'B4/8 G4/6-', 'C5/6 E5/2 A5/6!', 'F#5/4 D#5/4 B4/6-', 'E5/6 F#5/2- A5/6!', 'G5/8 E5/6-', 'G5/4! E5/4 C5/6-', 'B4/14');
+const STRINGS_A = [['E3', 'B3'], ['E3', 'G3'], ['E3', 'G3'], ['C3', 'G3'], ['E3', 'A3'], ['C3', 'F#3'], ['D#3', 'A3'], ['F#3', 'B3']].map(v => v.map(n => [0, n, 13.5, 0.7]));
+const STRINGS_B = [['E3', 'C4'], ['E3', 'B3'], ['E3', 'C4'], ['D#3', 'A3'], ['E3', 'C4'], ['E3', 'B3'], ['E3', 'G3'], ['D#3', 'A3']].map(v => v.map(n => [0, n, 13.5, 0.75]));
+const STEPS = { line: [[0, 0, 3, 0.9], [4, 7, 2, 0.55], [8, 0, 1.6, 0.8], [10, 12, 1.6, 0.6], [12, 7, 2, 0.55]] };
+const WATCH = { arp: ['0.1.2.1.0.2.1.', '0.1.2.1.0.12.1'], len: 2, vel: 0.5 };
+const A = ['Em', 'Em', 'C', 'C', 'Am', 'Am', 'B7', 'B7'];
+const B = ['Am', 'Em', 'Fs', 'B7', 'Am', 'Em', 'C', 'B7'];
+const CREEP = { rim: '....x...x.....', hat: 'x.o.x.o.x.o.o.' };
+const CHASE = { kick: ['X.......X.....', 'X.....x.X.....'], rim: '....x.......x.', hat: 'x.x.x.x.x.x.x.', tom: ['..............', '..........h.m.'] };
+
+return {
+  id: 'third-witness',
+  title: 'The Third Witness',
+  mood: ['stealth', 'mystery'],
+  use: 'searching a room, interrogation, evidence board, being followed',
+  key: 'E minor',
+  bpm: 112,
+  stepsPerBar: 14,
+  humanize: 0.004,
+  feel: { rim: 0.004, loose: 0.004 },
+  master: { tone: 7500, drive: 1.15, duck: 0.9, reverb: 1.2, reverbTime: 2.2, reverbDamp: 0.8, echoSteps: 6, echoFeedback: 0.3, drumTone: 6000, level: 0.85 },
+  kit: { dusty: true, kick: { level: 0.3 }, rim: { level: 0.24, room: 0.5 }, hat: { level: 0.07 }, tom: { from: 140, to: 70, level: 0.25 } },
+  instruments: {
+    bass: { type: 'pluck', level: 0.4, damp: 0.4, bright: 0.3, pick: 0.3, ring: 2, cutoff: 1400, release: 0.05, loose: 0.003, body: [[62, 3, 1], [120, 4, 0.7], [260, 5, 0.4]], finger: 0.4 },
+    marimba: { type: 'mallet', level: 0.38, cutoff: 5000, release: 0.15, loose: 0.004, pan: -0.42, reverb: 0.35 },
+    piano: { type: 'felt', level: 0.48, hard: 0.5, hammer: 0.6, cutoff: 5000, release: 0.3, loose: 0.007, pan: 0.25, reverb: 0.55, echo: 0.2 },
+    clarinet: { type: 'wind', odd: 0.9, roll: 0.35, air: 0.09, vib: 8, attack: 0.06, level: 0.44, cutoff: 3800, release: 0.08, loose: 0.01, pan: 0.15, reverb: 0.55 },
+    strings: { type: 'bow', players: 4, dark: 0.12, vib: 9, attack: 0.45, air: 0.05, level: 0.17, cutoff: 2600, release: 0.25, spread: 0.5, reverb: 0.5 },
+  },
+  chords: { Em: ['E2', 'B3', 'E4', 'G4'], C: ['C2', 'C4', 'E4', 'G4'], Am: ['A1', 'C4', 'E4', 'F#4'], B7: ['B1', 'A3', 'D#4', 'F#4'], Fs: ['F#1', 'A3', 'C4', 'E4'] },
+  sections: [
+    { name: 'no lights', bars: 4, prog: ['Em'], parts: { bass: STEPS } },
+    { name: 'the desk', bars: 8, prog: A, parts: { bass: STEPS, piano: { notes: CLUE } }, drums: CREEP },
+    { name: 'the drawer', bars: 8, prog: A, parts: { bass: STEPS, piano: { notes: CLUE }, marimba: WATCH, strings: { notes: STRINGS_A } }, drums: CREEP },
+    { name: 'what they said', bars: 8, prog: B, parts: { bass: STEPS, clarinet: { notes: VOICE }, marimba: WATCH, strings: { notes: STRINGS_B } }, drums: CHASE },
+    { name: 'footsteps', bars: 4, prog: ['Em', 'Em', 'B7', 'B7'], parts: { bass: STEPS, strings: { notes: [STRINGS_A[0], STRINGS_A[1], STRINGS_A[6], STRINGS_A[7]] } }, drums: { rim: '....x...x.....' } },
+    { name: 'it fits', bars: 16, prog: [...A, ...B], parts: { bass: STEPS, piano: { notes: [...CLUE, ...line(14, 0.4, ...Array(8).fill('./14'))] }, clarinet: { notes: [...line(14, 0.4, ...Array(8).fill('./14')), ...VOICE] }, marimba: WATCH, strings: { notes: [...STRINGS_A, ...STRINGS_B] } }, drums: CHASE },
+    { name: 'door left open', bars: 4, prog: ['Em', 'C', 'Em', 'Em'], parts: { marimba: WATCH, piano: { notes: line(14, 0.5, './4 B4/2 G5/2 F#5/6', 'E5/14', './14', './14') }, strings: { notes: [STRINGS_A[0], STRINGS_A[2], STRINGS_A[1], STRINGS_A[0]] } } },
   ],
 };
 

@@ -2,7 +2,7 @@
 
 Original music for games and web pages, written as code. Every sound is synthesized live with the Web Audio API: no samples, no audio files, no dependencies, no build step.
 
-Each track is a small JavaScript data file (chords, patterns, melody). The engine is one file, about 650 lines.
+Each track is a small JavaScript data file (chords, patterns, melody). The engine is one file, about 700 lines.
 
 ## Tracks
 
@@ -186,6 +186,16 @@ Each track is a small JavaScript data file (chords, patterns, melody). The engin
 | 176 | Hymn for the Night Bus | lofi, hymn | 58 | last bus home, quiet reflection, small chapel scene, slow ending |
 | 177 | Bar of Seven | lofi, odd-meter | 100 | puzzle level, clockwork scene, quirky workshop, balkan cafe |
 | 178 | Blue Kettle | lofi, soul-jazz | 76 | rainy kitchen, late study, quiet cafe, long focus |
+| 179 | Letters to the Tide | neoclassical, waltz | 84 | empty beach, reading a letter, memory scene, quiet ending |
+| 180 | Juniper Road | folk, acoustic | 98 | walking map, hill country, campsite, first morning of a journey |
+| 181 | Nine Lamps | minimalism, puzzle | 128 | machine room, light puzzle, map that slowly opens, time-lapse |
+| 182 | Last Table | jazz, ballad | 65 | bar after closing, slow dance, detective at home, end of the night |
+| 183 | Second Blanket | lofi, sleepy | 74 | winter bedroom, save point, reading late, falling asleep to a menu |
+| 184 | Kite Season | lanna, folk | 96 | mountain village, cold season fair, rice terrace, kite festival |
+| 185 | The Clockmaker's Cat | waltz, playful | 152 | curiosity shop, tinkering screen, stealing a biscuit, puzzle hint |
+| 186 | The Third Witness | stealth, mystery | 112 | searching a room, interrogation, evidence board, being followed |
+| 187 | Blue Shutters | bossa nova, calm | 136 | seaside cafe, holiday town, hotel desk, slow afternoon |
+| 188 | Every Light Left On | epic, ending | 80 | credits, coming home, final cutscene, looking back over the map |
 
 Jingles play once and stop by themselves (`loop: false`): **Victory**, **Defeat**, **Level Up** and **Treasure** (`jingle-victory`, `jingle-defeat`, `jingle-level-up`, `jingle-treasure`).
 
@@ -294,15 +304,18 @@ Instrument types: `epiano` (two-operator FM; raise `ratio` for bells) and `synth
 
 Thai-style voices: `roll: 0.075` on any instrument re-strikes a long note every 0.075 s (ranat and khim sustain, with `rollVel` for the repeat volume), `glide: { from: -1.5, time: 0.07 }` slides up into each note from that many semitones below (saw u, bowed fiddle), and `breath: { level: 0.06, freq: 3, q: 3 }` mixes in band-passed air noise (khlui flute, pi).
 
-Modelled voices: three instrument types compute each note from a small physical model the first time it is played, then reuse it. They sound closer to real instruments than the oscillator voices; [Blue Kettle](tracks/blue-kettle.js) is written for them.
+Modelled voices: six instrument types compute each note from a small physical model the first time it is played, then reuse it. They sound closer to real instruments than the oscillator voices; [Blue Kettle](tracks/blue-kettle.js) and tracks 179 to 188 are written for them.
 
 | Type    | Instrument                      | Main options                                                        |
 | ------- | ------------------------------- | ------------------------------------------------------------------- |
 | `tine`  | electric piano                  | `bark` (how hard it growls), `bell`, `autopan` (stereo swing)       |
 | `pluck` | nylon guitar, upright bass      | `damp`, `bright`, `pick` (position), `ring` (seconds), `body` (resonances as `[freq, q, gain]`), `finger` |
 | `felt`  | felt piano                      | `hard`, `hammer`                                                    |
+| `bow`   | violin, cello, string section   | `players` (more than 1 is a section), `dark`, `vib` (cents), `vibRate`, `attack`, `air` |
+| `wind`  | flute, clarinet, horn           | `odd` (0 flute or horn, 0.9 clarinet), `roll` (how fast the overtones fade), `air`, `vib`, `attack` |
+| `mallet` | marimba, vibraphone, glockenspiel | `modes` (partials as `[ratio, gain, seconds]`), `stick`          |
 
-All three take `level`, `cutoff`, `release`, `pan` and `spread` (low notes left, high notes right). On any instrument, `late` and `loose` set its timing in seconds: a fixed lag and a random spread.
+All six take `level`, `cutoff`, `release`, `pan` and `spread` (low notes left, high notes right). On any instrument, `late` and `loose` set its timing in seconds: a fixed lag and a random spread.
 
 For the rest of the band: `kit: { dusty: true }` swaps in worn drum hits with four takes each and `rim` is an extra lane; `feel: { snare: 0.016, hat: -0.004, loose: 0.004 }` moves drum lanes off the grid; `master.rain` adds rain, `master.reverbDamp` darkens the reverb tail; and `tone` / `toneTime` on a section close or open the master filter.
 

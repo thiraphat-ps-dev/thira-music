@@ -48,12 +48,12 @@ const toBuffer = chans => {
   return b;
 };
 // same loudness for every note: RMS of the first quarter second, and a short fade so the buffer end never clicks
-const finish = chans => {
+const finish = (chans, rise = 0) => {
   const n = Math.min(chans[0].length, MODEL_RATE / 4), end = chans[0].length, fade = Math.min(2400, end);
   let e = 0;
   for (const c of chans) for (let i = 0; i < n; i++) e += c[i] * c[i];
   const k = 0.2 / Math.sqrt(e / (n * chans.length) || 1);
-  for (const c of chans) { for (let i = 0; i < end; i++) c[i] *= k; for (let i = 0; i < fade; i++) c[end - 1 - i] *= i / fade; }
+  for (const c of chans) { for (let i = 0; i < end; i++) c[i] *= k; for (let i = 0; i < fade; i++) c[end - 1 - i] *= i / fade; for (let i = 0, r = Math.min(end, Math.floor(rise * MODEL_RATE)); i < r; i++) c[i] *= 0.5 - 0.5 * Math.cos(Math.PI * i / r); }
   return toBuffer(chans);
 };
 // adds resonances [frequency, Q, gain] to a signal: the wooden body of a guitar or a bass
@@ -65,7 +65,58 @@ const addBody = (x, modes) => {
     for (let i = 0; i < x.length; i++) { const y = b * (dry[i] - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = dry[i]; y2 = y1; y1 = y; x[i] += y * gain; }
   }
 };
+// a held note: one cycle built from its harmonics, read by one or more players with their own tuning, vibrato and seat
+const sustained = (d, m, harmonic) => {
+  const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 53 + 11), len = Math.floor(sr * (d.seconds ?? 6)), size = 2048;
+  const soft = new Float32Array(size + 1), full = new Float32Array(size + 1), players = d.players ?? 1;
+  for (let n = 1; n <= 40 && n * f < sr * 0.42; n++) {
+    const a = harmonic(n, n * f), ph = rnd() * 6.28;
+    for (let i = 0; i <= size; i++) { const y = a * Math.sin(2 * Math.PI * n * i / size + ph); full[i] += y; soft[i] += y * Math.exp(-(n - 1) * 0.3); }
+  }
+  const chans = players > 1 ? [new Float32Array(len), new Float32Array(len)] : [new Float32Array(len)];
+  for (let p = 0; p < players; p++) {
+    const tune = players > 1 ? (rnd() - 0.5) * (d.detune ?? 16) : 0, rate = (d.vibRate ?? 5.2) * (0.94 + rnd() * 0.12), depth = (d.vib ?? 12) * 0.000578;
+    const wait = 0.18 + rnd() * 0.15, turn = players > 1 ? rnd() * 6.28 : 0, base = f * size / sr * Math.pow(2, tune / 1200), seat = players > 1 ? p / (players - 1) : 0.5;
+    const gains = players > 1 ? [Math.cos(seat * Math.PI / 2), Math.sin(seat * Math.PI / 2)] : [1];
+    for (let i = 0, at = rnd() * size; i < len; i++) {
+      const t = i / sr, v = Math.sin(2 * Math.PI * rate * t + turn) * Math.max(0, Math.min(1, (t - wait) / 0.5));
+      at += base * (1 + v * depth); if (at >= size) at -= size;
+      const k = at | 0, fr = at - k, open = Math.min(1, 0.25 + t / 0.16) * (0.85 + 0.15 * v);
+      const y = (soft[k] + (soft[k + 1] - soft[k]) * fr) * (1 - open) + (full[k] + (full[k + 1] - full[k]) * fr) * open;
+      for (let c = 0; c < chans.length; c++) chans[c][i] += y * gains[c] * (1 + 0.05 * v);
+    }
+  }
+  if (d.air) { // breath or rosin: noise tuned to the note, strongest as the note starts
+    let pk = 0; for (let i = 0; i < 2400; i++) pk = Math.max(pk, Math.abs(chans[0][i]));
+    const w = 2 * Math.PI * Math.min(sr * 0.4, f * 2) / sr, al = Math.sin(w) / 3, a1 = -2 * Math.cos(w) / (1 + al), a2 = (1 - al) / (1 + al), b = al / (1 + al);
+    for (const c of chans) for (let i = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0; i < len; i++) { const x = rnd() * 2 - 1, y = b * (x - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; c[i] += y * pk * d.air * (1 + 2.5 * Math.exp(-i / (sr * 0.05))); }
+  }
+  return finish(chans, d.attack ?? 0.07);
+};
 const MODELS = {
+  // bowed string, one player or a section: a saw-like string heard through the resonances of the body
+  bow(d, m) {
+    const peaks = [[280, 1], [480, 0.9], [1150, 0.7], [2600, 0.55]], dark = d.dark ?? 0.06;
+    return sustained(d, m, (n, f) => Math.exp(-(n - 1) * dark) / n * peaks.reduce((a, [p, g]) => a + g * Math.exp(-Math.pow(Math.log2(f / p) / 0.45, 2)), 0.45));
+  },
+  // wind: `odd` takes the even harmonics away (0 flute or horn, 0.9 clarinet), `roll` is how fast the upper ones fade
+  wind(d, m) {
+    const odd = d.odd ?? 0, roll = d.roll ?? 1.1;
+    return sustained({ air: 0.12, vib: 8, ...d }, m, n => Math.exp(-(n - 1) * roll) * (n % 2 ? 1 : 1 - odd));
+  },
+  // struck bar: a few decaying partials [ratio, gain, seconds]. The default is a marimba; long high partials give vibraphone, kalimba or bells
+  mallet(d, m) {
+    const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 41 + 3), modes = d.modes || [[1, 1, 0.45], [3.93, 0.22, 0.12], [9.2, 0.07, 0.05]];
+    const long = Math.max(...modes.map(x => x[2])), scale = Math.pow(2, (60 - m) / 24), out = new Float32Array(Math.floor(sr * Math.min(d.seconds ?? 5, long * scale * 6)));
+    for (const [r, g, T] of modes) {
+      if (f * r > sr * 0.42) continue;
+      const w = 2 * Math.PI * f * r / sr, k = 2 * Math.cos(w), fade = Math.exp(-1 / (T * scale * sr));
+      let s1 = 0, s2 = -Math.sin(w), a = g;
+      for (let i = 0; i < out.length; i++) { out[i] += s1 * a; const y = k * s1 - s2; s2 = s1; s1 = y; a *= fade; }
+    }
+    for (let i = 0, y = 0; i < 700 && i < out.length; i++) { y += 0.25 * (rnd() * 2 - 1 - y); out[i] += y * (d.stick ?? 0.35) * Math.exp(-i / 90); }
+    return finish([out], 0.0008);
+  },
   // plucked string (Karplus-Strong): a burst of noise circulating in a delay line that loses its highs first
   pluck(d, m) {
     const f = mtof(m), sr = MODEL_RATE, rnd = seeded(m * 97 + 5), damp = d.damp ?? 0.35, t60 = (d.ring ?? 3.5) * Math.pow(2, (52 - m) / 24);
@@ -166,6 +217,7 @@ const modelled = (d, m, layer) => {
   const c = modelCache.get(d), key = m + ':' + layer;
   return c[key] || (c[key] = MODELS[d.type](d, m, layer));
 };
+const layerOf = (d, vel) => (d.type === 'tine' ? (vel < 0.5 ? 0 : vel < 0.8 ? 1 : 2) : 0);
 const dustyHit = (lane, open) => {
   const c = dustyCache[lane + !!open] || (dustyCache[lane + !!open] = [1, 2, 3, 4].map(k => toBuffer([DUSTY[lane](seeded(k * 1009), open)])));
   return c[Math.floor(Math.random() * c.length)];
@@ -350,7 +402,7 @@ class Session {
   // modelled note: softer notes are also darker, and the damper falls when the note ends
   model(d, ch, t, m, dur, vel) {
     const ctx = this.ctx, src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), amp = ctx.createGain(), rel = d.release ?? 0.12;
-    src.buffer = modelled(d, m, d.type === 'tine' ? (vel < 0.5 ? 0 : vel < 0.8 ? 1 : 2) : 0);
+    src.buffer = modelled(d, m, layerOf(d, vel));
     src.detune.value = (Math.random() - 0.5) * 5;
     if (d.slide) { src.detune.setValueAtTime(d.slide * 100, t); src.detune.linearRampToValueAtTime(0, t + 0.06); }
     lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = (d.cutoff ?? 5000) * (0.35 + 0.65 * Math.min(1, vel));
@@ -549,6 +601,18 @@ class Session {
     }
   }
 
+  /** Every modelled note of the track in playing order: a dry run of the sequencer that only writes down what it would play. */
+  modelledNotes() {
+    const list = new Map(), ins = this.tr.instruments, dry = Object.create(this);
+    if (!Object.values(ins).some(d => MODELS[d.type])) return [];
+    dry.marks = []; dry.tone = { frequency: { setTargetAtTime() {} } }; dry.drum = () => {};
+    dry.play = (name, t, m, dur, vel = 1) => {
+      const d = ins[name];
+      if (d && MODELS[d.type]) { const layer = layerOf(d, vel); list.set(name + m + ':' + layer, [d, m, layer]); }
+    };
+    for (let i = 0; i < this.totalBars * this.spb; i++) dry.scheduleStep(i, 0);
+    return [...list.values()];
+  }
   start(t0) { this.step = 0; this.next = t0; this.marks = []; }
   /** Stops the sources that run for the whole track (LFOs, crackle). */
   dispose(at) { for (const o of this.loops) try { o.stop(at); } catch (e) {} this.loops = []; }
@@ -586,8 +650,11 @@ export function createPlayer({ context = null, destination = null, fadeIn = 0 } 
       s.start(ctx.currentTime + 0.12);
       // loop: false plays the track once (jingles), then stops by itself
       const limit = track.loop === false ? s.totalBars * s.spb : Infinity;
+      // compute the notes a few milliseconds at a time, ahead of the music, so a full chord never stalls the page
+      const ahead = s.modelledNotes();
       const pump = () => {
         s.pump(ctx.currentTime + 0.15, limit);
+        for (const t0 = performance.now(); ahead.length && performance.now() - t0 < 8;) modelled(...ahead.shift());
         if (s.step >= limit && ctx.currentTime > s.next + (track.tail ?? 1.5) && session === s) this.stop(0.3);
       };
       pump(); timer = setInterval(pump, 25);

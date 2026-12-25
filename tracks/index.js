@@ -180,6 +180,16 @@ import breakbeatLullaby from './breakbeat-lullaby.js';
 import hymnForTheNightBus from './hymn-for-the-night-bus.js';
 import barOfSeven from './bar-of-seven.js';
 import blueKettle from './blue-kettle.js';
+import lettersToTheTide from './letters-to-the-tide.js';
+import juniperRoad from './juniper-road.js';
+import nineLamps from './nine-lamps.js';
+import lastTable from './last-table.js';
+import secondBlanket from './second-blanket.js';
+import kiteSeason from './kite-season.js';
+import clockmakersCat from './clockmakers-cat.js';
+import thirdWitness from './third-witness.js';
+import blueShutters from './blue-shutters.js';
+import everyLightLeftOn from './every-light-left-on.js';
 
 export default [
   deskLamp, pixelParade, lastWave, paperLanterns, hollowStairs, deadLot,
@@ -219,4 +229,5 @@ export default [
   
   tramLine9, twoChordsOneWindow, rainDelay, elevatorToThe40th, phoneBooth, fleaMarketDusk, nightShiftVending, breakbeatLullaby, hymnForTheNightBus, barOfSeven,
   blueKettle,
+  lettersToTheTide, juniperRoad, nineLamps, lastTable, secondBlanket, kiteSeason, clockmakersCat, thirdWitness, blueShutters, everyLightLeftOn,
 ];
